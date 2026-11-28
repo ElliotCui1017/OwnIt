@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { chromium } from "playwright-core";
 import { buildServer } from "../src/server.js";
 
-const directory=mkdtempSync(join(tmpdir(),"ownit-scan-")),project=join(directory,"desk");
+const directory=mkdtempSync(join(process.env.RUNNER_TEMP ?? tmpdir(),"ownit-scan-")),project=join(directory,"desk");
 const files={
   "README.md":"# Service desk\nThe desk reads a policy before opening.",
   "main.js":"import { access } from './policy/access.js';\nexport function open(n){return access(n);}",
@@ -34,13 +34,18 @@ server.listen(0,"127.0.0.1");await once(server,"listening");
 const root="http://127.0.0.1:"+server.address().port;
 let browser;
 try {
-  browser=await chromium.launch({channel:"chrome"});
+  browser=await chromium.launch({channel:"chrome",headless:!process.argv.includes("--desktop")});
   const page=await browser.newPage({viewport:{width:360,height:850}}),errors=[];
   page.on("pageerror",e=>errors.push(e.message));
+  async function chooseFolder() {
+    const chooser=page.waitForEvent("filechooser");
+    await page.locator("#pickFolder").click();
+    await (await chooser).setFiles(project);
+  }
   const get=async p=>(await fetch(root+p)).json();
   await page.goto(root+"/?projects=1");
   await page.getByRole("link",{name:/Build a path from local files/}).click();
-  await page.locator("#folder").setInputFiles(project);
+  await chooseFolder();
   await page.waitForFunction(()=>!document.querySelector("#suggest").disabled);
   await page.locator("#scanGoal").fill("Explain access policy");
   await page.locator("#suggest").click();
@@ -73,14 +78,14 @@ try {
   await page.getByRole("link",{name:"Back to project path"}).click();
   await page.getByRole("link",{name:"Check project files again"}).click();
   writeFileSync(join(project,"policy/access.js"),files["policy/access.js"].replace(">=",">"));
-  await page.locator("#folder").setInputFiles(project);
+  await chooseFolder();
   await page.locator("#saveScan").click();
   await page.getByRole("button",{name:"Map the revised excerpts"}).waitFor();
   const observed=(await get(route)).units;
   assert.equal(observed.at(-1).session,session);
   assert.equal(observed.filter(u=>u.sourceReview).length,1);
   await page.locator("[data-unit]").last().getByRole("link",{name:"Edit unit material"}).click();
-  await page.locator("#folder").setInputFiles(project);
+  await chooseFolder();
   await page.locator("[data-proposal]").waitFor();
   assert.ok(await page.locator("[data-goal]").isEditable()===false);
   await page.locator("#confirmPlan").click();

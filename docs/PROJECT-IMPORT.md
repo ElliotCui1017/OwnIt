@@ -45,6 +45,8 @@ V1.10.0 的一次英文讲解让人容易以为收到 `finish_reason: stop` 就�
 
 从最初的 Understanding Debt，到面向责任的停止条件、修订和迁移、材料授权、双语学习，再到 V1.10.0 的项目路径，持续保留的是「谁在什么条件下对哪个决定给出过什么解释」。这次把建立路径的工作提前到选定责任与材料时。建议能否帮一位真实接手者选中首要风险、缩短学习时间，或在数周后独立完成一次修改，仍需要自愿的真实使用来回答。[发展过程与历史验收](PROJECT-PATHS.md) · [早期产品验收](PRODUCT-ACCEPTANCE.md)
 
+The first public Linux run passed the Node checks on all three platforms and timed out while headless Chrome was selecting the fixture directory. The folder regression now opens the visible picker button and supplies its directory through the browser chooser. The Linux job runs desktop Chrome under a virtual display with a runner-owned fixture directory. [First CI run](https://github.com/ElliotCui1017/OwnIt/actions/runs/46197283999)
+
 ## Managed rollback
 
 From the internal checkout run `./scripts/stable.ps1 -Revision v1.10.0` to return to the previous managed version. The launcher backs up SQLite before switching. The V1.10.0 client can open its existing sessions and manual paths. Use V1.11.0 to resume file-based plans and review their source versions. To return to this release use `./scripts/stable.ps1 -Revision v1.11.0`. [Release and backup procedure](../CONTRIBUTING.md)

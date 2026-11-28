@@ -63,4 +63,4 @@ jobs:
       - name: Project paths, source selection and consent
         run: node scripts/project-browser.js --replay-boundary
       - name: Local folder import, per-unit consent and revision scope
-        run: node scripts/scan-browser.js
+        run: xvfb-run --auto-servernum node scripts/scan-browser.js --desktop
