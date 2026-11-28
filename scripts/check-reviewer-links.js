@@ -4,7 +4,12 @@ import { existsSync, readFileSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const documents = [
   "README.md",
+  "README.zh-CN.md",
   "CONTRIBUTING.md",
+  "docs/BILINGUAL-VALIDATION.md",
+  "docs/LANGUAGES.md",
+  "docs/V19-RELEASE.md",
+  "docs/V191-RELEASE.md",
   "docs/SHOWCASE.md",
   "docs/DEMO.md",
   "docs/EXTERNAL-TRIAL.md",

@@ -104,7 +104,11 @@ test("an original explanation remains a return baseline; reusing it on a new cas
   [switched.basis.rules,switched.basis.facts]=[n.basis.facts,n.basis.rules];
   assert.equal(sameSupportingContext(n,switched,session,session),false);
   await prepareCheck(session,0,()=>assert.fail("Unexpected generation"));
-  let calls=0;await assess(session,0,f.answer,()=>{calls++;return grade;});
+  let calls=0;
+  await assess(session,0,f.answer,()=>{calls++;return grade;},undefined,undefined,undefined,undefined,"zh-CN");
   assert.equal(calls,1);assert.equal(n.history.at(-1).signal,"restatement");
+  assert.equal(n.history.at(-1).rationale,"这份回答复述了先前的讲解，尚未提供独立推导这项案例的证据。");
+  assert.equal(n.history.at(-1).answer,f.answer);
   assert.equal(n.history[0].signal,"reasoned");
+  assert.equal(n.history[0].rationale,grade.rationale);
 });

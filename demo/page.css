@@ -25,6 +25,8 @@ button { font: inherit; font-weight: 650; color: inherit; }
 .masthead { background: var(--panel); border-bottom: 1px solid var(--line); }
 .bar { min-height: 4rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
 .bar a { font-weight: 650; }
+#demoLanguage { font-size: .875rem; }
+#demoLanguage select { margin-left: .4rem; }
 .brand { display: flex; align-items: center; gap: .45rem; font-size: 1.4rem; text-decoration: none; letter-spacing: -.06em; }
 .brand svg { width: 1.9rem; height: auto; }
 .brand span { margin-left: -.43rem; color: #548448; }
@@ -73,4 +75,8 @@ footer { padding-block: .75rem 1.2rem; border-top: 1px solid var(--line); font-s
   .intro { padding-top: 1.6rem; gap: .75rem; }
   #steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workshop-facts table { table-layout: fixed; overflow-wrap: anywhere; }
+}
+@media (max-width: 32rem) {
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem 1rem; padding-block: .7rem; }
+  #demoLanguage { grid-column: 1 / -1; }
 }

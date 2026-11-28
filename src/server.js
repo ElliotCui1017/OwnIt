@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
+import { defaultLanguage, isLanguage, learningLanguageHeader } from "../public/languages.js";
 import { AppError, complete, configured } from "./agentaus.js";
 import { analyze, assess, field } from "./learning.js";
 import { openSourceExample,prepareCheck } from "./verification.js";
@@ -30,6 +31,9 @@ const assets = new Map(
     "/material-input.js": ["material-input.js","text/javascript"],
     "/sharing.js": ["sharing.js","text/javascript"],
     "/app.js": ["app.js", "text/javascript"],
+    "/languages.js": ["languages.js", "text/javascript"],
+    "/messages-zh.js": ["messages-zh.js", "text/javascript"],
+    "/i18n.js": ["i18n.js", "text/javascript"],
     "/style.css": ["style.css", "text/css"],
     "/sample.js": ["sample.js", "text/javascript"],
     "/mark.svg": ["mark.svg", "image/svg+xml"],
@@ -254,6 +258,9 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       if (req.headers.origin !== "http://" + req.headers.host)
         throw new AppError(403, "Open OwnIt in its local browser tab.");
       const input = await payload(req);
+      const requestedLanguage = req.headers[learningLanguageHeader];
+      const language = requestedLanguage ?? defaultLanguage;
+      if (!isLanguage(language)) throw new AppError(400, "Choose English or Simplified Chinese for learning.");
       const consent=path.match(/^\/api\/sharing\/([0-9a-f-]{36})$/);
       if(consent){
         if(input.revoke===true)return json(200,{revoked:gate.revoke(consent[1])});
@@ -282,12 +289,12 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
           throw new AppError(503, "Connect Agentaus in the OwnIt source folder and restart the local server. Your draft stays in this tab.");
         if(reviewSharing){
           if(req.headers["x-ownit-preview"]!=="1")throw new AppError(428,"Use the local sharing preview before sending material to Agentaus.");
-          await gate.authorize(res,args[1],args[2],headers,importScope);
+          await gate.authorize(res,args[1],args[2],headers,importScope,requestedLanguage);
         }
         if(res.destroyed)throw new AppError(409,"Sharing stopped when this connection closed.");
         const start=performance.now();
         measurement.calls++;
-        try {return await provider(...args);}
+        try {return await (provider === complete ? complete(args[0],args[1],args[2],undefined,language) : provider(...args));}
         finally {measurement.ms+=performance.now()-start;}
       };
       try {
@@ -440,7 +447,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
         if (match[2]) {
           const node=session.concepts[input.index], ref=node?.nextTask?.revisit?.reference;
           const origin=ref && readOptional(ref.id)?.concepts[ref.index]?.history[ref.attempt];
-          await assess(session,input.index,input.answer,ask,input.prediction,exposureFor(session,input.index),input.independence,origin);
+          await assess(session,input.index,input.answer,ask,input.prediction,exposureFor(session,input.index),input.independence,origin,language);
           const entry=session.concepts[input.index].history.at(-1);
           if (entry.crossApplication) {
             const current=exposureFor(session,input.index);

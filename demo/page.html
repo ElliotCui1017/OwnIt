@@ -5,50 +5,51 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Try OwnIt's three-minute interactive demo. Decide what to learn, get help, and see what evidence survives a change.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>OwnIt · The three-minute demo</title>
+  <title data-i18n="OwnIt · The three-minute demo">OwnIt · The three-minute demo</title>
   <style>/* STYLE */</style>
 </head>
 <body>
-  <a class="skip" href="#exercise">Skip to the exercise</a>
+  <a class="skip" href="#exercise" data-i18n="Skip to the exercise">Skip to the exercise</a>
   <header class="masthead">
-    <div class="shell bar"><a class="brand" href="#top"><!-- MARK -->OwnIt<span>.</span></a><a href="#trial">Try your own work</a></div>
+    <div class="shell bar"><a class="brand" href="#top"><!-- MARK -->OwnIt<span>.</span></a><a href="#trial" data-i18n="Try your own work">Try your own work</a><div id="demoLanguage"></div></div>
   </header>
   <main class="shell" id="top">
     <section class="intro" aria-labelledby="headline">
       <div>
-        <p class="eyebrow">Understanding Debt</p>
-        <h1 id="headline">Know enough to<br> make the call.</h1>
-        <p>AI can produce a recommendation in seconds. OwnIt helps you learn the part you need to stand behind, then keep that understanding when the work changes.</p>
+        <p class="eyebrow" data-i18n="Understanding Debt">Understanding Debt</p>
+        <h1 id="headline"><span data-i18n="Know enough to">Know enough to</span><br> <span data-i18n="make the call.">make the call.</span></h1>
+        <p data-i18n="AI can produce a recommendation in seconds. OwnIt helps you learn the part you need to stand behind, then keep that understanding when the work changes.">AI can produce a recommendation in seconds. OwnIt helps you learn the part you need to stand behind, then keep that understanding when the work changes.</p>
       </div>
       <aside class="mode">
-        <strong>Three-minute interactive demo</strong>
-        <p>Fictional examples, preset choices and saved Agentaus replies. No live AI calls. Choices reset when you reload.</p>
+        <strong data-i18n="Three-minute interactive demo">Three-minute interactive demo</strong>
+        <p data-i18n="Fictional examples, preset choices and saved Agentaus replies. No live AI calls. Choices reset when you reload.">Fictional examples, preset choices and saved Agentaus replies. No live AI calls. Choices reset when you reload.</p>
       </aside>
     </section>
-    <section id="exercise" class="exercise" aria-label="Interactive exercise" tabindex="-1">
-      <nav id="steps" aria-label="Demo steps">
-        <button type="button" data-step="0">Choose a goal</button>
-        <button type="button" data-step="1">Get unstuck</button>
-        <button type="button" data-step="2">Adapt and stop</button>
-        <button type="button" data-step="3">Revisit the evidence</button>
+    <section id="exercise" class="exercise" aria-label="Interactive exercise" data-i18n-attrs="aria-label" tabindex="-1">
+      <nav id="steps" aria-label="Demo steps" data-i18n-attrs="aria-label">
+        <button type="button" data-step="0" data-i18n="Choose a goal">Choose a goal</button>
+        <button type="button" data-step="1" data-i18n="Get unstuck">Get unstuck</button>
+        <button type="button" data-step="2" data-i18n="Adapt and stop">Adapt and stop</button>
+        <button type="button" data-step="3" data-i18n="Revisit the evidence">Revisit the evidence</button>
       </nav>
       <div id="lesson"></div>
       <noscript><p>Enable JavaScript to use the preset choices. This file runs locally in your browser.</p></noscript>
     </section>
     <section id="trial" class="trial">
       <div>
-        <p class="eyebrow">Actual study</p>
-        <h2>Bring one decision you need to own.</h2>
-        <p>Open the OwnIt V1.8.1 source folder with Node.js 24 or later and run <code>npm start</code>. For live learning, copy <code>.env.example</code> to <code>.env</code>, set <code>AGENTAUS_API_KEY</code> there and restart. Open <code>http://127.0.0.1:4328/?import=1</code>. Review the exact material before approving each send.</p>
-        <a id="repository" hidden>Open the source repository</a>
+        <p class="eyebrow" data-i18n="Actual study">Actual study</p>
+        <h2 data-i18n="Bring one decision you need to own.">Bring one decision you need to own.</h2>
+        <p><span data-i18n="Open the OwnIt source folder with Node.js 24 or later and run">Open the OwnIt source folder with Node.js 24 or later and run</span> <code>npm start</code><span data-i18n=". For live learning, copy">. For live learning, copy</span> <code>.env.example</code> <span data-i18n="to">to</span> <code>.env</code><span data-i18n=", set">, set</span> <code>AGENTAUS_API_KEY</code> <span data-i18n="there and restart. Open">there and restart. Open</span> <code>http://127.0.0.1:4328/?import=1</code><span data-i18n=". Review the exact material before approving each send.">. Review the exact material before approving each send.</span></p>
+        <p data-i18n="In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.">In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.</p>
+        <a id="repository" data-i18n="Open the source repository" hidden>Open the source repository</a>
       </div>
       <div>
-        <h3>Share what happened</h3>
-        <p>Keep a private note during the first visit and return to it after your next relevant decision. Share only the summary you choose with the person who invited you.</p>
-        <button type="button" id="feedback">Download feedback prompts</button>
+        <h3 data-i18n="Share what happened">Share what happened</h3>
+        <p data-i18n="Keep a private note during the first visit and return to it after your next relevant decision. Share only the summary you choose with the person who invited you.">Keep a private note during the first visit and return to it after your next relevant decision. Share only the summary you choose with the person who invited you.</p>
+        <button type="button" id="feedback" data-i18n="Download feedback prompts">Download feedback prompts</button>
       </div>
     </section>
-    <footer>OwnIt V1.8.1 · Static companion</footer>
+    <footer data-i18n="OwnIt · Static companion">OwnIt · Static companion</footer>
   </main>
   <script type="application/json" id="recordings">RECORDINGS</script>
   <script>/* SCRIPT */</script>

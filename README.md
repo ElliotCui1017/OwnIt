@@ -1,22 +1,28 @@
 # OwnIt
 
+[简体中文使用指南](README.zh-CN.md)
+
 [Screening snapshot · V1.8.1](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
+
+[V1.9.1 release notes](docs/V191-RELEASE.md) · [Language support](docs/LANGUAGES.md)
 
 OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assisted work can do and what you can explain, predict or safely change. Bring a function, analysis or decision memo and say what you are responsible for. Learn the decision that matters, leave a check for work you delegate, and stop when your evidence covers your goal. When the work changes, reopen the original answer and see which decisions need a fresh check.
 
 ## Start with the three-minute demo
 
-Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use **Download raw file** on the linked page, then open the downloaded file. The standalone demo runs without installation, a server or a key. Switch goals, work through a fictional decision, and see what happens when evidence is set aside. The labels distinguish preset choices from historical Agentaus replies. [Standalone demo](docs/try/index.html) · [Three-minute speaking notes](docs/DEMO.md)
+Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use **Download raw file** on the linked page, then open the downloaded file. The standalone demo runs without installation, a server or a key. Select English or Simplified Chinese in the header, switch goals, work through a fictional decision, and see what happens when evidence is set aside. The labels distinguish preset choices from historical Agentaus replies. [Standalone demo](docs/try/index.html) · [Three-minute speaking notes](docs/DEMO.md)
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download the V1.8.1 screening source](https://github.com/ElliotCui1017/OwnIt/archive/a0e41ba2e833013c51cd4814d22e0c1dceed46b6.zip)
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.9.1](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.9.1.zip)
 
 ```sh
 npm start
 ```
 
 Open the address printed in the terminal. The default [workspace](http://127.0.0.1:4328/) and the [longer workshop replay](http://127.0.0.1:4328/?demo=1) both open before you connect a key. If port 4328 is occupied, set `PORT` and open the new address printed in the terminal. For a first live session and a later return, use the [external trial guide](docs/EXTERNAL-TRIAL.md).
+
+Use the header language menu to choose English or Simplified Chinese for the interface. English is the default and supported language for new Agentaus responses. A scripted live trial used Chinese material and a Chinese answer with English AI output. When an English technical term is unfamiliar, choose **Help me understand → Unpack a term or sentence**, then add the term as written and ask in either language. The usual sharing preview shows your question and the learning language before you send. Simplified Chinese AI output is experimental. [Language support and validation](docs/LANGUAGES.md)
 
 ### Connect Agentaus to study your own work
 
@@ -48,4 +54,4 @@ In two synthetic comparisons, ordinary Agentaus chat identified the central rule
 
 ## Development
 
-`npm test` runs the Node and local HTTP checks. Run `node scripts/check-reviewer-links.js` and `node scripts/build-static-demo.js --check` to verify reviewer links and the checked-in demo. Install development dependencies with `npm ci` and use an installed Chrome for `node scripts/static-demo-browser.js` and `npm run test:browser:v18`. These checks use offline fixtures and saved responses. [Contributions and release workflow](CONTRIBUTING.md)
+`npm test` runs the Node and local HTTP checks. Run `node scripts/check-reviewer-links.js` and `node scripts/build-static-demo.js --check` to verify reviewer links and the checked-in demo. Install development dependencies with `npm ci` and use an installed Chrome for `npm run test:browser:bilingual`. It checks language preferences, consent, failed-response recovery, past sessions and the offline demo using fixtures and saved responses. [Contributions and release workflow](CONTRIBUTING.md) · [GitHub Actions](https://github.com/ElliotCui1017/OwnIt/actions/workflows/quality.yml)

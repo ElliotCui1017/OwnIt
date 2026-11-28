@@ -28,7 +28,11 @@ import { showChangeReplay } from "./change-replay.js";
 import { materialEditor,sourceReferences } from "./material-input.js";
 import { readSharedResponse } from "./sharing.js";
 import { bindContinuity, profileView } from "./continuity-view.js";
+import { languageControls, learningLanguage, learningLanguageControl, localTaskText, startLocalization, translate, ui, uiError } from "./i18n.js";
+import { chineseLearningUnavailable, learningLanguageHeader } from "./languages.js";
 const $ = (selector) => document.querySelector(selector);
+startLocalization();
+$("#languageSettings").innerHTML = languageControls();
 const main = $("#main"),
   dialog = $("#dialog"),
   dialogBody = $("#dialogBody");
@@ -44,7 +48,7 @@ const stateBadge = (state) =>
   '<span class="state ' +
   html(state) +
   '">' +
-  html(stateLabel[state]) +
+  html(ui(stateLabel[state])) +
   "</span>";
 const goals = [
   "Maintain this code safely",
@@ -113,11 +117,16 @@ const notice = (message) => {
 };
 function errorbox(message, anchor) {
   const surface = dialog.open ? dialogBody : main;
-  const box = surface.querySelector(".error") || document.createElement("p");
+  const box = surface.querySelector("#error") || document.createElement("div");
   box.id = "error";
   box.className = "error";
   box.setAttribute("role", "alert");
-  box.textContent = message;
+  box.textContent = uiError(message);
+  if (message === chineseLearningUnavailable) {
+    box.insertAdjacentHTML("beforeend", `<div class="language-recovery">
+      ${learningLanguageControl()}<p>${ui("Choose English to continue with your draft. When you try again, review and confirm the new sharing preview.")}</p>
+    </div>`);
+  }
   if (!box.isConnected) {
     if (anchor?.isConnected) anchor.after(box);
     else surface.append(box);
@@ -130,7 +139,7 @@ async function api(path, body) {
       ? {}
       : {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-OwnIt-Preview":"1" },
+          headers: { "Content-Type": "application/json", "X-OwnIt-Preview":"1", [learningLanguageHeader]: learningLanguage() },
           body: JSON.stringify(body),
         };
   let r;
@@ -138,12 +147,12 @@ async function api(path, body) {
     r = await fetch(path, options);
   } catch {
     throw Error(
-      "The local server is unavailable. Restart OwnIt and try again.",
+      ui("The local server is unavailable. Restart OwnIt and try again."),
     );
   }
   if(r.headers.get("content-type")?.startsWith("application/x-ndjson"))return readSharedResponse(r);
   const data = await r.json();
-  if (!r.ok) throw Error(data.error || "Request failed.");
+  if (!r.ok) throw Error(data.error || ui("Request failed."));
   return data;
 }
 function modal(title, content) {
@@ -164,31 +173,31 @@ dialog.addEventListener("cancel", (e) => {
 });
 $("#guideNav").onclick = () =>
   modal(
-    "Field guide",
-    `<section class="guide-item"><h3>Understanding debt</h3><p>A gap between what your artifact can do and what you can explain, predict or safely change. Your goal determines which gaps deserve attention.</p></section>
-<section class="guide-item"><h3>Read your evidence</h3><p><b>Unverified</b> means there is too little evidence. <b>Partial understanding</b> records correct reasoning with something missing. A <b>misconception</b> needs an explicit conflicting claim. A correct outcome can still lack a mechanism. A task with missing information is held for clarification. A disputed check keeps your prior evidence. A second opinion from the same model can repeat the same mistake. <b>Transfer supported</b> records a model judgment on one changed task. Use <b>Question this judgment</b> to set a disputed record aside.</p></section>
-<section class="guide-item"><h3>Study a decision, then transfer it</h3><p>Start with a core concept or its prerequisite. Explain your reasoning, inspect the quoted evidence and work through a short lesson. Try a new situation to see whether the reasoning transfers. Earlier judgments stay visible.</p></section>
-<section class="guide-item"><h3>Your workspace</h3><p>Your local server saves sessions on this device. Creating a map or submitting an answer sends the relevant source and learning context to Agentaus. Import only material you can share. Remove a local session from its workspace.</p><div class="actions"><a class="secondary" href="/?return=1">Follow your work over several days</a><a class="minor" href="/?example=1">Recorded cache case</a><a class="minor" href="/?transfer=1">See a transfer example</a><a class="minor" href="/?workshop=1">Open the guided workshop</a><a class="secondary" href="/?self=1">Learn OwnIt with OwnIt</a></div></section>`,
+    ui("Field guide"),
+    `<section class="guide-item"><h3>${ui("Understanding debt")}</h3><p>${ui("A gap between what your artifact can do and what you can explain, predict or safely change. Your goal determines which gaps deserve attention.")}</p></section>
+<section class="guide-item"><h3>${ui("Read your evidence")}</h3><p><b>${ui("Unverified")}</b> ${ui("means there is too little evidence.")} <b>${ui("Partial understanding")}</b> ${ui("records correct reasoning with something missing. A")} <b>${ui("misconception")}</b> ${ui("needs an explicit conflicting claim. A correct outcome can still lack a mechanism. A task with missing information is held for clarification. A disputed check keeps your prior evidence. A second opinion from the same model can repeat the same mistake.")} <b>${ui("Transfer supported")}</b> ${ui("records a model judgment on one changed task. Use")} <b>${ui("Question this judgment")}</b> ${ui("to set a disputed record aside.")}</p></section>
+<section class="guide-item"><h3>${ui("Study a decision, then transfer it")}</h3><p>${ui("Start with a core concept or its prerequisite. Explain your reasoning, inspect the quoted evidence and work through a short lesson. Try a new situation to see whether the reasoning transfers. Earlier judgments stay visible.")}</p></section>
+<section class="guide-item"><h3>${ui("Your workspace")}</h3><p>${ui("Your local server saves sessions on this device. Creating a map or submitting an answer sends the relevant source and learning context to Agentaus. Import only material you can share. Remove a local session from its workspace.")}</p><div class="actions"><a class="secondary" href="/?return=1">${ui("Follow your work over several days")}</a><a class="minor" href="/?example=1">${ui("Recorded cache case")}</a><a class="minor" href="/?transfer=1">${ui("See a transfer example")}</a><a class="minor" href="/?workshop=1">${ui("Open the guided workshop")}</a><a class="secondary" href="/?self=1">${ui("Learn OwnIt with OwnIt")}</a></div></section>`,
   );
 function showSetup() {
-  modal("Connect Agentaus", `<ol>
-    <li>Get an Agentaus API key through your account or the person who provides your access.</li>
-    <li>In the OwnIt source folder, copy <code>.env.example</code> to <code>.env</code>. Fill in the value after <code>AGENTAUS_API_KEY=</code> in that file.</li>
-    <li>Stop OwnIt in the terminal with <kbd>Ctrl</kbd>+<kbd>C</kbd>, then run <code>npm start</code> in the same folder. If you use the Windows stable launcher, use the restart steps in the source README.</li>
-    <li>Refresh this tab. Your import draft is kept here and you can inspect the sharing preview before sending.</li>
-    </ol><p>Keep the key in the local configuration file. <a href="/?demo=1">Watch the three-minute demo</a> while you set up.</p>`);
+  modal(ui("Connect Agentaus"), `<ol>
+    <li>${ui("Get an Agentaus API key through your account or the person who provides your access.")}</li>
+    <li>${ui("In the OwnIt source folder, copy")} <code>.env.example</code> ${ui("to")} <code>.env</code>${ui(". Fill in the value after")} <code>AGENTAUS_API_KEY=</code> ${ui("in that file.")}</li>
+    <li>${ui("Stop OwnIt in the terminal with")} <kbd>Ctrl</kbd>+<kbd>C</kbd>${ui(", then run")} <code>npm start</code> ${ui("in the same folder. If you use the Windows stable launcher, use the restart steps in the source README.")}</li>
+    <li>${ui("Refresh this tab. Your import draft is kept here and you can inspect the sharing preview before sending.")}</li>
+    </ol><p>${ui("Keep the key in the local configuration file.")} <a href="/?demo=1">${ui("Watch the three-minute demo")}</a> ${ui("while you set up.")}</p>`);
 }
 $("#profileNav").onclick = async () => {
-  modal("My understanding profile","<p>Reading local evidence…</p>");
-  try { modal("My understanding profile",profileView(await api("/api/profile"),html)); }
+  modal(ui("My understanding profile"),("<p>" + ui("Reading local evidence…") + "</p>"));
+  try { modal(ui("My understanding profile"),profileView(await api("/api/profile"),html)); }
   catch (e) { errorbox(e.message); }
 };
 $("#savedNav").onclick = async () => {
-  modal("Saved sessions", "<p>Loading local sessions…</p>");
+  modal(ui("Saved sessions"), ("<p>" + ui("Loading local sessions…") + "</p>"));
   try {
     const { sessions } = await api("/api/workspace");
     modal(
-      "Saved sessions",
+      ui("Saved sessions"),
       sessions.length
         ? sessions
             .map(
@@ -202,7 +211,7 @@ $("#savedNav").onclick = async () => {
                 " ↗</small></button>",
             )
             .join("")
-        : "<p>Analyze an artifact to save your first session on this device.</p>",
+        : ("<p>" + ui("Analyze an artifact to save your first session on this device.") + "</p>"),
     );
     dialogBody.querySelectorAll("[data-id]").forEach(
       (b) =>
@@ -216,7 +225,7 @@ $("#savedNav").onclick = async () => {
         }),
     );
   } catch (e) {
-    modal("Saved sessions", '<p class="error">' + html(e.message) + "</p>");
+    modal(ui("Saved sessions"), '<p class="error">' + html(uiError(e.message)) + "</p>");
   }
 };
 $("#homeNav").onclick = () => {
@@ -227,7 +236,8 @@ function lock(value) {
   if(value)timer.stop();
   pending = value;
   if(value){
-    lockedControls=[...document.querySelectorAll("button:enabled,input:enabled,select:enabled,textarea:enabled")];
+    lockedControls=[...document.querySelectorAll("button:enabled,input:enabled,select:enabled,textarea:enabled")]
+      .filter(control => !control.matches("[data-ownit-interface],[data-ownit-learning]"));
     for(const control of lockedControls)control.disabled=true;
   }else{
     for(const control of lockedControls)if(control.isConnected)control.disabled=false;
@@ -237,18 +247,22 @@ function lock(value) {
 }
 async function submit(button, busyText, fn) {
   if (pending) return;
-  const old = button.innerHTML;
+  const label = document.createElement("span");
+  label.hidden = true;
+  label.append(...button.childNodes);
+  const waiting = document.createElement("span");
+  waiting.innerHTML = '<i class="spin"></i> ' + busyText;
+  button.append(label, waiting);
   const progress = document.createElement("p");
   progress.className = "hint request-status";
   progress.setAttribute("role", "status");
   progress.hidden = true;
   button.parentElement.after(progress);
   const timer = setTimeout(() => {
-    progress.textContent = "This request is still open. Keep this tab open.";
+    progress.textContent = ui("This request is still open. Keep this tab open.");
     progress.hidden = false;
   }, 8000);
   $("#error")?.remove();
-  button.innerHTML = '<i class="spin"></i> ' + busyText;
   lock(true);
   notice(busyText);
   try {
@@ -259,7 +273,7 @@ async function submit(button, busyText, fn) {
     clearTimeout(timer);
     progress.remove();
     lock(false);
-    if (button.isConnected) button.innerHTML = old;
+    if (button.isConnected) button.replaceChildren(...label.childNodes);
   }
 }
 function landing() {
@@ -278,17 +292,17 @@ function landing() {
     importAttempt = undefined;
   }
   session = undefined;
-  document.title = "OwnIt · Understanding lab";
+  document.title = ui("OwnIt · Understanding lab");
   const trial = initialLocation.get("trial") === "1";
-  main.innerHTML = `${trial || initialLocation.get("import") === "1" ? "" : `<section class="hero"><div class="hero-copy"><div class="eyebrow">OwnIt learning workspace</div><h1>Can you explain<br><em>the decision?</em></h1><p>Find the decisions you need to own, the details you can delegate, and the evidence behind each choice.</p><div class="actions"><a class="primary" href="#import">Use your own work →</a><a class="hero-link" href="/?demo=1">See a worked example</a></div></div><canvas class="terrain" aria-hidden="true"></canvas></section>`}
-<div class="section-title"><div><h2 id="import">Bring your work</h2><p>Paste a short decision memo, analysis or function you want to understand.</p></div></div>
-<div class="keynote" id="keynote" hidden><p>Connect Agentaus to study your own work.</p><div class="actions"><button class="minor" type="button" id="showSetup">Setup instructions</button><a href="/?demo=1">Watch the demo</a></div></div>
-<div class="import-grid"><section class="panel"><div class="panel-head"><h3><span class="glyph" aria-hidden="true">⌘</span> Your excerpt</h3><div class="tools"><button class="minor" id="sample">Fill with an example</button><button class="minor" id="quickStart">Start guided code</button><button class="minor" id="fileBtn">↑ Open file</button><input type="file" id="file" hidden></div></div><div class="code-wrap"><div class="filebar"><span aria-hidden="true">◇</span><input id="filename" maxlength="100" aria-label="Name of your work" placeholder="A name for your work"></div><div class="codebox"><pre class="numbers" aria-hidden="true"></pre><textarea class="source" id="source" aria-label="Artifact excerpt" placeholder="Paste the work you want to understand…" spellcheck="false" wrap="off" maxlength="12000"></textarea></div></div><div class="code-foot"><span id="origin"></span><span id="chars"></span><button class="minor" type="button" id="clearImport">Clear draft</button></div><details id="materialEditor" class="block"><summary>Include related sources</summary><p>Choose only the rules or excerpts needed for your goal. Unchecked entries stay in this form. The total limit is 12,000 characters.</p><div data-rows></div><button class="secondary" data-add>Add a related source</button></details></section>
-<section class="panel goal-card"><div class="panel-head"><h3><span class="glyph" aria-hidden="true">◎</span> Learning goal</h3></div><div class="panel-body"><p class="hint" id="goalHint">What do you want to do with this work?</p><div class="goal-list" role="radiogroup" aria-labelledby="goalHint">${goals.map((g) => '<label class="goal-choice"><input type="radio" name="goal" value="' + g + '"' + (draft.choice === g ? " checked" : "") + "> " + g + "</label>").join("")}</div><input class="text-input" id="custom" maxlength="240" placeholder="e.g. Explain why we chose this option" aria-label="Your learning goal" hidden><div><p class="hint">OwnIt uses your goal to suggest what to learn. Preview the selected fields before sharing. You can allow the source check alone, or also allow one map of the same material and goal. Your draft stays in this tab until you save it or clear it. Private visit notes stay local.</p><label class="share-check" id="trackChoice" ${trial?"hidden":""}><input id="trackImport" type="checkbox" ${trackImport?"checked":""}> Keep a local visit record for this work.</label>${trial ? '<label class="share-check"><input id="shareTrial" type="checkbox"> I have reviewed this excerpt and can send it to Agentaus.</label>' : ""}<div class="actions"><button class="primary wide" id="analyze">Find my learning priorities <span>→</span></button></div></div></div></section></div>`;
+  main.innerHTML = `${trial || initialLocation.get("import") === "1" ? "" : `<section class="hero"><div class="hero-copy"><div class="eyebrow">${ui("OwnIt learning workspace")}</div><h1>${ui("Can you explain")}<br><em>${ui("the decision?")}</em></h1><p>${ui("Find the decisions you need to own, the details you can delegate, and the evidence behind each choice.")}</p><div class="actions"><a class="primary" href="#import">${ui("Use your own work →")}</a><a class="hero-link" href="/?demo=1">${ui("See a worked example")}</a></div></div><canvas class="terrain" aria-hidden="true"></canvas></section>`}
+<div class="section-title"><div><h2 id="import">${ui("Bring your work")}</h2><p>${ui("Paste a short decision memo, analysis or function you want to understand.")}</p></div></div>
+<div class="keynote" id="keynote" hidden><p>${ui("Connect Agentaus to study your own work.")}</p><div class="actions"><button class="minor" type="button" id="showSetup">${ui("Setup instructions")}</button><a href="/?demo=1">${ui("Watch the demo")}</a></div></div>
+<div class="import-grid"><section class="panel"><div class="panel-head"><h3><span class="glyph" aria-hidden="true">⌘</span> ${ui("Your excerpt")}</h3><div class="tools"><button class="minor" id="sample">${ui("Fill with an example")}</button><button class="minor" id="quickStart">${ui("Start guided code")}</button><button class="minor" id="fileBtn">${ui("↑ Open file")}</button><input type="file" id="file" hidden></div></div><div class="code-wrap"><div class="filebar"><span aria-hidden="true">◇</span><input id="filename" maxlength="100" aria-label="${ui("Name of your work")}" placeholder="${ui("A name for your work")}"></div><div class="codebox"><pre class="numbers" aria-hidden="true"></pre><textarea class="source" id="source" aria-label="${ui("Artifact excerpt")}" placeholder="${ui("Paste the work you want to understand…")}" spellcheck="false" wrap="off" maxlength="12000"></textarea></div></div><div class="code-foot"><span id="origin"></span><span id="chars"></span><button class="minor" type="button" id="clearImport">${ui("Clear draft")}</button></div><details id="materialEditor" class="block"><summary>${ui("Include related sources")}</summary><p>${ui("Choose only the rules or excerpts needed for your goal. Unchecked entries stay in this form. The total limit is 12,000 characters.")}</p><div data-rows></div><button class="secondary" data-add>${ui("Add a related source")}</button></details></section>
+<section class="panel goal-card"><div class="panel-head"><h3><span class="glyph" aria-hidden="true">◎</span> ${ui("Learning goal")}</h3></div><div class="panel-body"><p class="hint" id="goalHint">${ui("What do you want to do with this work?")}</p><div class="goal-list" role="radiogroup" aria-labelledby="goalHint">${goals.map((g) => '<label class="goal-choice"><input type="radio" name="goal" value="' + g + '"' + (draft.choice === g ? " checked" : "") + "> " + ui(g) + "</label>").join("")}</div><input class="text-input" id="custom" maxlength="240" placeholder="${ui("e.g. Explain why we chose this option")}" aria-label="${ui("Your learning goal")}" hidden><div><p class="hint">${ui("OwnIt uses your goal to suggest what to learn. Preview the selected fields before sharing. You can allow the source check alone, or also allow one map of the same material and goal. Your draft stays in this tab until you save it or clear it. Private visit notes stay local.")}</p><label class="share-check" id="trackChoice" ${trial?"hidden":""}><input id="trackImport" type="checkbox" ${trackImport?"checked":""}> ${ui("Keep a local visit record for this work.")}</label>${trial ? ("<label class=\"share-check\"><input id=\"shareTrial\" type=\"checkbox\"> " + ui("I have reviewed this excerpt and can send it to Agentaus.") + "</label>") : ""}<div class="actions"><button class="primary wide" id="analyze">${ui("Find my learning priorities")} <span>→</span></button></div></div></div></section></div>`;
   if (trial) {
     main.insertAdjacentHTML(
       "afterbegin",
-      `<section class="trial-banner"><h2>Personal field trial</h2><p>Choose a short AI-assisted function you are allowed to share and one decision you feel unsure about. Answer in your own words, compare two checks and record your observations.</p></section>`,
+      `<section class="trial-banner"><h2>${ui("Personal field trial")}</h2><p>${ui("Choose a short AI-assisted function you are allowed to share and one decision you feel unsure about. Answer in your own words, compare two checks and record your observations.")}</p></section>`,
     );
   }
   terrain();
@@ -299,7 +313,7 @@ function landing() {
           ? importAttempt.id
           : crypto.randomUUID();
       importAttempt = { fingerprint: "guided", id: requestId };
-      submit(e.currentTarget, "Opening sample…", async () => {
+      submit(e.currentTarget, ui("Opening sample…"), async () => {
         const result = await api("/api/sessions", { guided: true, requestId });
         importAttempt = undefined;
         openSession(result, -1, true);
@@ -321,11 +335,11 @@ function landing() {
       (_, i) => i + 1,
     ).join("\n");
     $("#chars").textContent =
-      code.value.length.toLocaleString("en") + " / 12,000 chars";
+      code.value.length.toLocaleString("en") + (" " + ui("/ 12,000 chars"));
     $("#origin").textContent =
       code.value === sample.source
-        ? "Public sample · editable"
-        : "Local excerpt · editable";
+        ? ui("Public sample · editable")
+        : ui("Local excerpt · editable");
     $(".numbers").scrollTop = code.scrollTop;
   }
   code.value = draft.source;
@@ -368,7 +382,7 @@ function landing() {
     goal();
     $("#error")?.remove();
     code.focus();
-    notice("Import draft cleared.");
+    notice(ui("Import draft cleared."));
   };
   if(initialLocation.get("context")==="ownit")api("/api/code-study/return-context").then(bundle=>{
     if(!code.isConnected || code.value || filename.value || custom.value)return;
@@ -382,7 +396,7 @@ function landing() {
     filename.value = sample.name;
     sync();
     saveImportDraft();
-    notice("Public example loaded.");
+    notice(ui("Public example loaded."));
   };
   $("#fileBtn").onclick = () => $("#file").click();
   $("#file").onchange = async (e) => {
@@ -391,20 +405,20 @@ function landing() {
     lock(true);
     try {
       if (file.size > 48000)
-        throw Error("Choose a text excerpt of up to 12,000 characters.");
+        throw Error(ui("Choose a text excerpt of up to 12,000 characters."));
       const content = await file.text();
       if (
         content.length > 12000 ||
         content.includes("\0") ||
         content.includes("\uFFFD")
       )
-        throw Error("Choose a UTF-8 text file of up to 12,000 characters.");
+        throw Error(ui("Choose a UTF-8 text file of up to 12,000 characters."));
       code.value = content;
       filename.value = file.name.slice(0, 100);
       sync();
       saveImportDraft();
       $("#error")?.remove();
-      notice("File loaded locally.");
+      notice(ui("File loaded locally."));
     } catch (err) {
       errorbox(err.message);
     } finally {
@@ -417,10 +431,10 @@ function landing() {
   $("#analyze").onclick = (e) => {
     if ($("#shareTrial") && !$("#shareTrial").checked)
       return errorbox(
-        "Review the excerpt and confirm sharing before starting the trial.",
+        ui("Review the excerpt and confirm sharing before starting the trial."),
       );
     if (![draft.source, draft.goal].every(s => s.trim()))
-      return errorbox("Add some of your work and tell OwnIt what you want to be able to do.", e.currentTarget.parentElement);
+      return errorbox(ui("Add some of your work and tell OwnIt what you want to be able to do."), e.currentTarget.parentElement);
     const input = {
       name: draft.name.trim() || "Untitled work",
       source: draft.source, related:materials.selected(),
@@ -432,7 +446,7 @@ function landing() {
     const fingerprint = JSON.stringify(input);
     if (importAttempt?.fingerprint !== fingerprint)
       importAttempt = { fingerprint, id: crypto.randomUUID() };
-    submit(e.currentTarget, "Mapping decisions…", async () => {
+    submit(e.currentTarget, ui("Mapping decisions…"), async () => {
       const result = await api("/api/sessions", {
         ...input,
         requestId: importAttempt.id,
@@ -511,7 +525,7 @@ function openSession(s, selected = -1, focusTask = false) {
   study();
   window.scrollTo(0, 0);
   if (focusTask) $("#current-question")?.focus();
-  notice(s.concepts[index].history.length ? "Saved decision opened." : "Your first decision is ready.");
+  notice(s.concepts[index].history.length ? ui("Saved decision opened.") : ui("Your first decision is ready."));
 }
 function bindPlanControls(node) {
   const save = (button, label, input, message) =>
@@ -528,31 +542,31 @@ function bindPlanControls(node) {
     button.onclick = () => {
       const attempt = Number(button.dataset.dispute);
       const entry = node.history[attempt];
-      modal("Review this judgment",
+      modal(ui("Review this judgment"),
         `<p>${html(entry.task.question)}</p><blockquote>${html(entry.answer)}</blockquote>
-        <p>Set this assessment aside if the task, reference or judgment seems wrong. OwnIt keeps the original record and uses the remaining evidence for your plan.</p>
-        <label class="field-label" for="reviewReason">Your reason · saved locally</label><textarea class="answer" id="reviewReason" maxlength="500"></textarea>
-        <div class="actions"><button id="flagCheck" class="primary">Set aside</button>${entry.dispute ? '<button id="restoreCheck" class="secondary">Count this record again</button>' : ""}</div>`);
+        <p>${ui("Set this assessment aside if the task, reference or judgment seems wrong. OwnIt keeps the original record and uses the remaining evidence for your plan.")}</p>
+        <label class="field-label" for="reviewReason">${ui("Your reason · saved locally")}</label><textarea class="answer" id="reviewReason" maxlength="500"></textarea>
+        <div class="actions"><button id="flagCheck" class="primary">${ui("Set aside")}</button>${entry.dispute ? ("<button id=\"restoreCheck\" class=\"secondary\">" + ui("Count this record again") + "</button>") : ""}</div>`);
       $("#reviewReason").value = entry.dispute?.reason ?? "";
       const selection = { action: "dispute", index, attempt };
       $("#flagCheck").onclick = (e) => save(e.currentTarget, "Saving…",
-        { ...selection, reason: $("#reviewReason").value }, "Judgment set aside locally.");
+        { ...selection, reason: $("#reviewReason").value }, ui("Judgment set aside locally."));
       if ($("#restoreCheck")) $("#restoreCheck").onclick = (e) => save(e.currentTarget,
-        "Restoring…", { ...selection, restore: true }, "Judgment restored.");
+        "Restoring…", { ...selection, restore: true }, ui("Judgment restored."));
     };
   });
   $("#adjust").onclick = () => {
     modal(
-      "Choose how to handle this debt",
+      ui("Choose how to handle this debt"),
       `<p>${html(node.title)} · ${html(session.goal)}</p>
-      <label class="field-label" for="treatment">Your decision</label><select class="text-input" id="treatment">
-      <option value="suggested">Use suggested priority</option>${Object.entries(
+      <label class="field-label" for="treatment">${ui("Your decision")}</label><select class="text-input" id="treatment">
+      <option value="suggested">${ui("Use suggested priority")}</option>${Object.entries(
         treatmentLabels,
       )
-        .map(([k, v]) => '<option value="' + k + '">' + v + "</option>")
+        .map(([k, v]) => '<option value="' + k + '">' + ui(v) + "</option>")
         .join("")}</select>
-      <label class="field-label" for="reason">Why this fits your goal</label><textarea class="answer" id="reason" maxlength="500"></textarea>
-      <div class="actions"><button id="savePolicy" class="primary">Save decision</button></div>`,
+      <label class="field-label" for="reason">${ui("Why this fits your goal")}</label><textarea class="answer" id="reason" maxlength="500"></textarea>
+      <div class="actions"><button id="savePolicy" class="primary">${ui("Save decision")}</button></div>`,
     );
     $("#treatment").value = node.override?.treatment ?? "suggested";
     $("#reason").value = node.override?.reason ?? "";
@@ -566,15 +580,15 @@ function bindPlanControls(node) {
           treatment: $("#treatment").value,
           reason: $("#reason").value,
         },
-        "Your decision is saved.",
+        ui("Your decision is saved."),
       );
   };
   $("#changeGoal").onclick = () => {
     modal(
-      "Review your learning goal",
-      `<p>Agentaus will reconsider the existing concepts using your excerpt and new goal. You will get a new plan for the same decisions. Previous answers stay in your history.</p>
-      <label for="revisedGoal" class="field-label">Learning goal</label><input class="text-input" id="revisedGoal" maxlength="240">
-      <div class="actions"><button class="primary" id="saveGoal">Update learning plan</button></div>`,
+      ui("Review your learning goal"),
+      `<p>${ui("Agentaus will reconsider the existing concepts using your excerpt and new goal. You will get a new plan for the same decisions. Previous answers stay in your history.")}</p>
+      <label for="revisedGoal" class="field-label">${ui("Learning goal")}</label><input class="text-input" id="revisedGoal" maxlength="240">
+      <div class="actions"><button class="primary" id="saveGoal">${ui("Update learning plan")}</button></div>`,
     );
     $("#revisedGoal").value = session.goal;
     $("#revisedGoal").oninput=()=>{$("#saveGoal").disabled=!$("#revisedGoal").value.trim() || $("#revisedGoal").value.trim()===session.goal;};
@@ -582,21 +596,21 @@ function bindPlanControls(node) {
     $("#saveGoal").onclick = (e) =>
       save(
         e.currentTarget,
-        "Reconsidering priorities…",
+        ui("Reconsidering priorities…"),
         { action: "goal", goal: $("#revisedGoal").value },
-        "Updated debt plan saved.",
+        ui("Updated debt plan saved."),
       );
   };
   if ($("#debrief"))
     $("#debrief").onclick = () => {
       modal(
-        "Finish your personal trial",
-        `<p>Record what happened, including an unchanged answer or an interrupted trial. Your observations stay on this device.</p>
-      <label for="feelChange" class="field-label">How did you reason through each task, if you attempted it?</label><textarea class="text-input" id="feelChange" maxlength="800"></textarea>
-      <label for="feelJudgment" class="field-label">Which judgment would you dispute, if any?</label><textarea class="text-input" id="feelJudgment" maxlength="800"></textarea>
-      <label for="feelFriction" class="field-label">Where did you hesitate or get stuck in OwnIt?</label><textarea class="text-input" id="feelFriction" maxlength="800"></textarea>
-      <p class="hint">If a prompt does not apply, enter “None”.</p>
-      <div class="actions"><button class="primary" id="saveDebrief">Save debrief locally</button></div>`,
+        ui("Finish your personal trial"),
+        `<p>${ui("Record what happened, including an unchanged answer or an interrupted trial. Your observations stay on this device.")}</p>
+      <label for="feelChange" class="field-label">${ui("How did you reason through each task, if you attempted it?")}</label><textarea class="text-input" id="feelChange" maxlength="800"></textarea>
+      <label for="feelJudgment" class="field-label">${ui("Which judgment would you dispute, if any?")}</label><textarea class="text-input" id="feelJudgment" maxlength="800"></textarea>
+      <label for="feelFriction" class="field-label">${ui("Where did you hesitate or get stuck in OwnIt?")}</label><textarea class="text-input" id="feelFriction" maxlength="800"></textarea>
+      <p class="hint">${ui("If a prompt does not apply, enter “None”.")}</p>
+      <div class="actions"><button class="primary" id="saveDebrief">${ui("Save debrief locally")}</button></div>`,
       );
       const notes = session.trial.debrief;
       $("#feelChange").value = notes?.change ?? "";
@@ -612,15 +626,15 @@ function bindPlanControls(node) {
             disagreement: $("#feelJudgment").value,
             friction: $("#feelFriction").value,
           },
-          "Your debrief is saved locally.",
+          ui("Your debrief is saved locally."),
         );
     };
   $("#trialNotes").onclick = () => {
     modal(
-      "Local trial notes",
-      `<p>Your submitted answers are in Evidence history. Record which decision mattered, where you got stuck, and whether the judgment seems fair. These notes stay in the local session.</p>
-      <label class="field-label" for="reflection">Participant observations</label><textarea id="reflection" class="answer" maxlength="2500" placeholder="What I expected · What changed · Friction or disagreement"></textarea>
-      <div class="actions"><button class="primary" id="saveNotes">Save notes locally</button></div>`,
+      ui("Local trial notes"),
+      `<p>${ui("Your submitted answers are in Evidence history. Record which decision mattered, where you got stuck, and whether the judgment seems fair. These notes stay in the local session.")}</p>
+      <label class="field-label" for="reflection">${ui("Participant observations")}</label><textarea id="reflection" class="answer" maxlength="2500" placeholder="${ui("What I expected · What changed · Friction or disagreement")}"></textarea>
+      <div class="actions"><button class="primary" id="saveNotes">${ui("Save notes locally")}</button></div>`,
     );
     $("#reflection").value = session.reflection?.text ?? "";
     $("#saveNotes").onclick = (e) =>
@@ -628,7 +642,7 @@ function bindPlanControls(node) {
         e.currentTarget,
         "Saving…",
         { action: "reflection", text: $("#reflection").value },
-        "Local observations saved.",
+        ui("Local observations saved."),
       );
   };
 }
@@ -653,23 +667,23 @@ function study() {
   );
   const trial = session.trial;
   const trialStep = trial?.debrief
-    ? "3 / Debrief saved locally"
+    ? ui("3 / Debrief saved locally")
     : hasTransfer
-      ? "3 / Compare answers and record observations"
+      ? ui("3 / Compare answers and record observations")
       : last
-        ? "2 / Apply the lesson to a changed situation"
-        : "1 / Trace your first decision";
+        ? ui("2 / Apply the lesson to a changed situation")
+        : ui("1 / Trace your first decision");
   const task = promptFor(n);
   const aided = currentHelp(n).length > 0 || comparisonHelp(n);
   const draftKey = draftFor(session, index);
   const checking = task && !aided && (task.key || (last && transferOpen));
-  const checkLabel = aided ? "Practice with help" : task?.revisit ? "Return check · build your own example" : task?.kind === "Transfer" ? "Check a changed situation" :
-    task?.kind === "Independent" ? "Check your explanation" : "Try it in your own words";
+  const checkLabel = aided ? ui("Practice with help") : task?.revisit ? ui("Return check · build your own example") : task?.kind === "Transfer" ? ui("Check a changed situation") :
+    task?.kind === "Independent" ? ui("Check your explanation") : ui("Try it in your own words");
   const needsFresh = aided || Boolean(last?.coached && !task?.key);
   const withheld = last && ["unscorable", "unconfirmed"].includes(last.signal);
   const preparedScope=JSON.stringify([session.goal,targetOf(n),n.history.length]);
   const preparedIssue=n.preparedCase?.scope===preparedScope && n.preparedCase.issue;
-  const freshLabel = session.materials && !task?.application ? (targetOf(n)==="adapt" ? "Try my own changed condition" : "Try my own example") : needsFresh ? "Get a fresh independent check" : !task || withheld ? "Open a fresh check" : "Change the question";
+  const freshLabel = session.materials && !task?.application ? (targetOf(n)==="adapt" ? ui("Try my own changed condition") : ui("Try my own example")) : needsFresh ? ui("Get a fresh independent check") : !task || withheld ? ui("Open a fresh check") : ui("Change the question");
   history.replaceState(
     null,
     "",
@@ -683,38 +697,41 @@ function study() {
     session.source.slice(0, session.source.indexOf(n.sourceQuote)).split("\n")
       .length;
   document.title = session.name + " · OwnIt";
-  main.innerHTML = `<section class="study-head"><div><h1>${html(session.name)}</h1><details class="artifact-summary"><summary>Artifact summary</summary><p>${html(session.summary)}</p></details><div class="study-meta"><span>◎ ${html(session.goal)}</span>${session.codeStudy ? '<a href="/?self=1">Back to the OwnIt source path</a>' : ""}</div></div><details class="map-detail"><summary>See decision dependencies</summary>${dependencyDiagram(nodes, index, html, session.goal)}</details></section>
-<div class="section-title study-tools"><div><h2>Your decisions</h2>${next>=0 ? visitChoice() : ""}<p>${next < 0 ? "You can stop here for this goal." : "Next for your goal · " + html(nodes[next].title) + (next !== index ? ` <button class="minor" data-node="${next}">Open decision</button>` : "")}</p></div><div class="actions"><button class="secondary" id="continuity">${session.continuity ? "View saved comparison" : "Compare with earlier work"}</button><button class="secondary" id="summary">My learning summary</button><button class="secondary" id="changeGoal">Review goal</button><button class="secondary" id="new">+ New artifact</button></div></div>
-${session.tracking ? '<div class="actions"><button class="minor" id="timeVisit">Start focus timer</button><button class="minor" id="visitRecord">Visit record</button></div>' : ""}
-${trial ? '<section class="trial-banner row"><p><b>Personal trial</b> · ' + trialStep + '</p><button id="debrief" class="secondary">' + (trial.debrief ? "Review debrief" : "Record observations") + "</button></section>" : ""}
-<div class="study-grid"><aside class="panel"><div class="panel-head"><h3>Decisions</h3></div><div class="map-list">${nodes.map((c, i) => nodeCard(c, i, index, next, nodes, html, session.goal, session.continuity?.[i])).join("")}</div><p class="map-foot">Deferred and delegated items stay on your map. You can return to them at any time.</p></aside>
-<section class="panel study-content"><h2>${html(n.title)}</h2>${focusPanel(n, session.goal, html, session.continuity?.[index])}${n.basis ? '<details class="block"><summary>Source basis</summary><strong>Original rules and conditions</strong>'+sourceReferences(session,n.basis.rules.map(r=>r.line),html)+(n.basis.facts.length?'<strong>Facts in the material</strong>'+sourceReferences(session,n.basis.facts.map(f=>f.line),html):'')+(last?'<p>Model interpretation · '+html(n.basis.interpretation)+'</p>':'')+'</details>' : session.materials ? '<details class="block"><summary>Source basis · '+html(n.basisType)+'</summary><p>Mapped from these source lines. Inferences depend on their stated conditions.</p>'+sourceReferences(session,n.basisLines,html)+'</details>' : ""}<figure class="source-anchor"><figcaption>${session.exercise === "workshop" ? "Fictional decision brief · all assumptions" : (session.exercise === "ownit" ? "Source around line " : "Source excerpt · line ") + anchorLine}</figcaption>${session.codeStudy ? '<p class="hint">'+html(session.summary)+'</p><pre class="anchor">'+html(session.source)+'</pre>' : session.exercise === "workshop" ? briefView(excerpt, html) : '<pre class="anchor">' + html(excerpt) + '</pre><details><summary>Inspect full artifact</summary><pre class="anchor">' + html(session.source) + '</pre></details>'}</figure>
-<details class="block"><summary>Priority and delegation</summary>${debtPanel(n, html)}</details>
-${last?.dispute ? `<p class="hint">This judgment is set aside. Your reason: ${html(last.dispute.reason)}</p>` : ""}
-${last ? `<div class="feedback" ${checking ? "hidden" : ""}><span class="eyebrow">${html(evidenceName(last))}</span><h3>${last.coached ? "What your practice showed" : "What your answer showed"}</h3><blockquote>“${html(last.quote)}”</blockquote><p>${html(last.rationale)}</p>${outcome(last, html)}${reference(last, html)}${sourceReferences(session,last.review?.basisLines,html)}<button class="minor" data-dispute="${n.history.length - 1}">${last.dispute ? "Set aside · review decision" : "Question this judgment"}</button><h3>${last.dispute ? "Lesson from the disputed assessment" : last.signal === "unscorable" || last.signal === "unconfirmed" ? "Next check" : last.state === "demonstrated" || last.state === "supported" ? "Boundary to remember" : "Targeted lesson"}</h3><p>${html(last.lesson)}</p></div>` : ""}
+  const artifactSummary = session.materials
+    ? `<p>${ui("Materials used to map decisions for your goal")}</p><ul>${session.materials.map(material => `<li>${html(material.label)}</li>`).join("")}</ul><p>${ui("Inspect each decision’s source basis below.")}</p>`
+    : `<p>${html(session.summary)}</p>`;
+  main.innerHTML = `<section class="study-head"><div><h1>${html(session.name)}</h1><details class="artifact-summary"><summary>${ui("Artifact summary")}</summary>${artifactSummary}</details><div class="study-meta"><span>◎ ${html(session.goal)}</span>${session.codeStudy ? ("<a href=\"/?self=1\">" + ui("Back to the OwnIt source path") + "</a>") : ""}</div></div><details class="map-detail"><summary>${ui("See decision dependencies")}</summary>${dependencyDiagram(nodes, index, html, session.goal)}</details></section>
+<div class="section-title study-tools"><div><h2>${ui("Your decisions")}</h2>${next>=0 ? visitChoice() : ""}<p>${next < 0 ? ui("You can stop here for this goal.") : (ui("Next for your goal ·") + " ") + html(nodes[next].title) + (next !== index ? ` <button class="minor" data-node="${next}">${ui("Open decision")}</button>` : "")}</p></div><div class="actions"><button class="secondary" id="continuity">${session.continuity ? ui("View saved comparison") : ui("Compare with earlier work")}</button><button class="secondary" id="summary">${ui("My learning summary")}</button><button class="secondary" id="changeGoal">${ui("Review goal")}</button><button class="secondary" id="new">${ui("+ New artifact")}</button></div></div>
+${session.tracking ? ("<div class=\"actions\"><button class=\"minor\" id=\"timeVisit\">" + ui("Start focus timer") + "</button><button class=\"minor\" id=\"visitRecord\">" + ui("Visit record") + "</button></div>") : ""}
+${trial ? ("<section class=\"trial-banner row\"><p><b>" + ui("Personal trial") + "</b> · ") + trialStep + '</p><button id="debrief" class="secondary">' + (trial.debrief ? ui("Review debrief") : ui("Record observations")) + "</button></section>" : ""}
+<div class="study-grid"><aside class="panel"><div class="panel-head"><h3>${ui("Decisions")}</h3></div><div class="map-list">${nodes.map((c, i) => nodeCard(c, i, index, next, nodes, html, session.goal, session.continuity?.[i])).join("")}</div><p class="map-foot">${ui("Deferred and delegated items stay on your map. You can return to them at any time.")}</p></aside>
+<section class="panel study-content"><h2>${html(n.title)}</h2>${focusPanel(n, session.goal, html, session.continuity?.[index])}${n.basis ? ("<details class=\"block\"><summary>" + ui("Source basis") + "</summary><strong>" + ui("Original rules and conditions") + "</strong>")+sourceReferences(session,n.basis.rules.map(r=>r.line),html)+(n.basis.facts.length?("<strong>" + ui("Facts in the material") + "</strong>")+sourceReferences(session,n.basis.facts.map(f=>f.line),html):'')+(last?("<p>" + ui("Model interpretation ·") + " ")+html(n.basis.interpretation)+'</p>':'')+'</details>' : session.materials ? ("<details class=\"block\"><summary>" + ui("Source basis ·") + " ")+html(n.basisType)+("</summary><p>" + ui("Mapped from these source lines. Inferences depend on their stated conditions.") + "</p>")+sourceReferences(session,n.basisLines,html)+'</details>' : ""}<figure class="source-anchor"><figcaption>${session.exercise === "workshop" ? ui("Fictional decision brief · all assumptions") : (session.exercise === "ownit" ? (ui("Source around line") + " ") : (ui("Source excerpt · line") + " ")) + anchorLine}</figcaption>${session.codeStudy ? '<p class="hint">'+html(session.summary)+'</p><pre class="anchor">'+html(session.source)+'</pre>' : session.exercise === "workshop" ? briefView(excerpt, html, ui) : '<pre class="anchor">' + html(excerpt) + ("</pre><details><summary>" + ui("Inspect full artifact") + "</summary><pre class=\"anchor\">") + html(session.source) + '</pre></details>'}</figure>
+<details class="block"><summary>${ui("Priority and delegation")}</summary>${debtPanel(n, html)}</details>
+${last?.dispute ? `<p class="hint">${ui("This judgment is set aside. Your reason:")} ${html(last.dispute.reason)}</p>` : ""}
+${last ? `<div class="feedback" ${checking ? "hidden" : ""}><span class="eyebrow">${html(ui(evidenceName(last)))}</span><h3>${last.coached ? ui("What your practice showed") : ui("What your answer showed")}</h3><blockquote>“${html(last.quote)}”</blockquote><p>${html(last.rationale)}</p>${outcome(last, html)}${reference(last, html)}${sourceReferences(session,last.review?.basisLines,html)}<button class="minor" data-dispute="${n.history.length - 1}">${last.dispute ? ui("Set aside · review decision") : ui("Question this judgment")}</button><h3>${last.dispute ? ui("Lesson from the disputed assessment") : last.signal === "unscorable" || last.signal === "unconfirmed" ? ui("Next check") : last.state === "demonstrated" || last.state === "supported" ? ui("Boundary to remember") : ui("Targeted lesson")}</h3><p>${html(last.lesson)}</p></div>` : ""}
 ${evidenceSummary(session.revisits?.[index],html)}
-${met ? '<p class="goal-met"><b>You have enough evidence for this target.</b> '+(briefVisit()?'You can finish this visit here. ':'')+'  <button class="minor" id="finishDecision">See what to do next →</button></p>' : ""}
+${met ? ("<p class=\"goal-met\"><b>" + ui("You have enough evidence for this target.") + "</b> ")+(briefVisit()?(ui("You can finish this visit here.") + " "):'')+("  <button class=\"minor\" id=\"finishDecision\">" + ui("See what to do next →") + "</button></p>") : ""}
 ${tutorPanel(n, html, checking)}${!checking && n.coaching?.at(-1)?.basisLines ? sourceReferences(session,n.coaching.at(-1).basisLines,html):""}
-${session.materials && !task?.application && n.history.length<20 && task?.mode!=="prepared" && !met ? (preparedIssue ? '<p class="hint">A new case could not be verified. Your current question and draft are saved. Ask the tutor for a worked example whenever you like.</p>' : '<button class="secondary" id="prepared">Give me a case to reason through</button>') : ""}
-${aided ? '<p class="hint">Any answer to this question will be saved as practice with help. Ready to try on your own? Open a fresh check below.</p>' : ""}
-${n.history.length >= 20 ? "<p>This decision has reached its 20-check limit. You can review every answer below.</p>" : !task || (last?.coached && !session.exercise && !task.key && !aided && !transferOpen) ? "" : carried && !transferOpen ? '<button id="transfer" class="secondary">Try this decision anyway</button>' : last && !transferOpen && !aided ? `<button id="transfer" class="${met ? 'secondary' : 'primary'}">${met ? 'Try another situation (optional)' : 'Try a new situation →'}</button>` : `<div class="block ${checking ? "verification" : ""}"><h3>${checkLabel}</h3>${checking ? '<p class="hint">Use the source and your own reasoning. If you need help, you can ask at any time and turn this question into practice.</p>' : ""}${task.application?.mode==="construct" && task.application.reason!=="chosen" ? '<p class="hint">The suggested cases could not be verified. You can use your own pair below without waiting for another generation.</p>' : ""}${task.context ? '<p class="question verbatim">' + html(task.context) + "</p>" : ""}<p class="question" id="current-question" tabindex="-1">${html(task.question)}</p>${task.predictionOptions ? `<label class="field-label" for="prediction">What do you predict?</label><select class="text-input" id="prediction"><option value="">Choose a result</option>${task.predictionOptions.map(({value,label}) => `<option value="${html(value)}">${html(label)}</option>`).join("")}</select>` : ""}${task.revisit ? '<label class="field-label" for="independence">How did you work this out?</label><select id="independence" class="text-input"><option value="">Choose when ready</option><option value="own">My own reasoning, using the artifact only</option><option value="help">I consulted earlier answers, a person or an assistant</option></select>' : ""}<label for="answer">Your reasoning</label><textarea id="answer" class="answer" maxlength="2500" placeholder="${task.predictionOptions ? "Which facts led to your choice?" : "What happens, and which facts explain why?"}"></textarea><p class="hint">Agentaus receives your response, the excerpt and task context. ${task.revisit ? "The review also uses earlier reasoning on this decision to check for a repeated example." : task.predictionOptions ? "OwnIt checks the selected outcome locally." : "Feedback on this task comes from Agentaus."}</p><div class="actions"><button id="judge" class="primary">${aided ? "Save practice answer" : "Assess my answer"} →</button><button class="minor" id="askInstead">Use this as a tutor question</button></div></div>`}
+${session.materials && !task?.application && n.history.length<20 && task?.mode!=="prepared" && !met ? (preparedIssue ? ("<p class=\"hint\">" + ui("A new case could not be verified. Your current question and draft are saved. Ask the tutor for a worked example whenever you like.") + "</p>") : ("<button class=\"secondary\" id=\"prepared\">" + ui("Give me a case to reason through") + "</button>")) : ""}
+${aided ? ("<p class=\"hint\">" + ui("Any answer to this question will be saved as practice with help. Ready to try on your own? Open a fresh check below.") + "</p>") : ""}
+${n.history.length >= 20 ? ("<p>" + ui("This decision has reached its 20-check limit. You can review every answer below.") + "</p>") : !task || (last?.coached && !session.exercise && !task.key && !aided && !transferOpen) ? "" : carried && !transferOpen ? ("<button id=\"transfer\" class=\"secondary\">" + ui("Try this decision anyway") + "</button>") : last && !transferOpen && !aided ? `<button id="transfer" class="${met ? 'secondary' : 'primary'}">${met ? ui("Try another situation (optional)") : ui("Try a new situation →")}</button>` : `<div class="block ${checking ? "verification" : ""}"><h3>${checkLabel}</h3>${checking ? ("<p class=\"hint\">" + ui("Use the source and your own reasoning. If you need help, you can ask at any time and turn this question into practice.") + "</p>") : ""}${task.application?.mode==="construct" && task.application.reason!=="chosen" ? ("<p class=\"hint\">" + ui("The suggested cases could not be verified. You can use your own pair below without waiting for another generation.") + "</p>") : ""}${task.context ? '<p class="question verbatim">' + html(task.application?.mode === "construct" || task.learnerExample || session.exercise ? localTaskText(task.context) : task.context) + "</p>" : ""}<p class="question" id="current-question" tabindex="-1">${html(session.exercise || session.codeStudy || task.mode || task.application || task.learnerExample ? localTaskText(task.question) : task.question)}</p>${task.predictionOptions ? `<label class="field-label" for="prediction">${ui("What do you predict?")}</label><select class="text-input" id="prediction"><option value="">${ui("Choose a result")}</option>${task.predictionOptions.map(({value,label}) => `<option value="${html(value)}">${html(session.exercise ? localTaskText(label) : label)}</option>`).join("")}</select>` : ""}${task.revisit ? ("<label class=\"field-label\" for=\"independence\">" + ui("How did you work this out?") + "</label><select id=\"independence\" class=\"text-input\"><option value=\"\">" + ui("Choose when ready") + "</option><option value=\"own\">" + ui("My own reasoning, using the artifact only") + "</option><option value=\"help\">" + ui("I consulted earlier answers, a person or an assistant") + "</option></select>") : ""}<label for="answer">${ui("Your reasoning")}</label><textarea id="answer" class="answer" maxlength="2500" placeholder="${task.predictionOptions ? ui("Which facts led to your choice?") : ui("What happens, and which facts explain why?")}"></textarea><p class="hint">${ui("Agentaus receives your response, the excerpt and task context.")} ${task.revisit ? ui("The review also uses earlier reasoning on this decision to check for a repeated example.") : task.predictionOptions ? ui("OwnIt checks the selected outcome locally.") : ui("Feedback on this task comes from Agentaus.")}</p><div class="actions"><button id="judge" class="primary">${aided ? ui("Save practice answer") : ui("Assess my answer")} →</button><button class="minor" id="askInstead">${ui("Use this as a tutor question")}</button></div></div>`}
 
 
 ${n.history.length < 20 && !(session.materials && task?.mode===(targetOf(n)==="adapt"?"contrast":"example")) && (!task?.application || aided) && (!session.exercise || needsFresh || !task) ? `<div class="actions"><button id="fresh" class="${!met && (needsFresh || !task || withheld) ? "primary" : "minor"}">${freshLabel}</button></div>` : ""}
 ${
   n.history.length
-    ? `<details class="block"><summary>Evidence history (${n.history.length})</summary>${[
+    ? `<details class="block"><summary>${ui("Evidence history (")}${n.history.length})</summary>${[
         ...n.history,
       ]
         .reverse()
         .map(
           (h, offset) =>
             `<article class="evidence">
-              <div class="row">${stateBadge(assessedState(h))}<small>${html(h.coached ? "Practice with help" : h.task.kind)} · ${html(new Date(h.at).toLocaleDateString())}</small></div>
+              <div class="row">${stateBadge(assessedState(h))}<small>${html(ui(h.coached ? "Practice with help" : h.task.kind))} · ${html(new Date(h.at).toLocaleDateString())}</small></div>
               <p>${html(h.task.context)} ${html(h.task.question)}</p>
-              <blockquote>${html(h.answer)}</blockquote><p>${html(h.rationale)}</p>${outcome(h, html)}<small>${html(evidenceName(h))}</small>${reference(h, html)}
-              <button class="minor" data-dispute="${n.history.length - 1 - offset}">${h.dispute ? "Set aside · review decision" : "Question this judgment"}</button>
-              <details><summary>Quoted evidence and lesson</summary>
+              <blockquote>${html(h.answer)}</blockquote><p>${html(h.rationale)}</p>${outcome(h, html)}<small>${html(ui(evidenceName(h)))}</small>${reference(h, html)}
+              <button class="minor" data-dispute="${n.history.length - 1 - offset}">${h.dispute ? ui("Set aside · review decision") : ui("Question this judgment")}</button>
+              <details><summary>${ui("Quoted evidence and lesson")}</summary>
                 <blockquote>“${html(h.quote)}”</blockquote><p>${html(h.lesson)}</p>
               </details>
             </article>`,
@@ -723,7 +740,7 @@ ${
     : ""
 }
 </section></div>
-<div class="actions">${session.tracking?"":'<button class="secondary" id="visitRecord">Visit record</button>'}<button class="secondary" id="trialNotes">Local trial notes</button><button class="minor danger" id="remove">Delete local session</button></div>`;
+<div class="actions">${session.tracking?"":("<button class=\"secondary\" id=\"visitRecord\">" + ui("Visit record") + "</button>")}<button class="secondary" id="trialNotes">${ui("Local trial notes")}</button><button class="minor danger" id="remove">${ui("Delete local session")}</button></div>`;
   document.querySelectorAll("[data-node]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -765,14 +782,14 @@ ${
       const answer = $("#answer").value;
       const prediction = predictionField?.value;
       const independence=$("#independence")?.value;
-      if(task.revisit && !independence) return errorbox("Choose how you worked this out before submitting.");
+      if(task.revisit && !independence) return errorbox(ui("Choose how you worked this out before submitting."));
       if (predictionField && !prediction && answer.trim()) { $("#askTutor").click(); return; }
-      if (predictionField && !prediction) return errorbox("Choose a prediction, or select Help me understand.");
+      if (predictionField && !prediction) return errorbox(ui("Choose a prediction, or select Help me understand."));
       if (!answer.trim())
         return errorbox(
-          "Write your reasoning or say what you are unsure about.",
+          ui("Write your reasoning or say what you are unsure about."),
         );
-      submit(e.currentTarget, "Checking evidence…", async () => {
+      submit(e.currentTarget, ui("Checking evidence…"), async () => {
         session = await api("/api/sessions/" + session.id + "/answers", {
           revision: session.revision,
           index,
@@ -784,17 +801,17 @@ ${
         answers.delete(draftKey + "/open");
         transferOpen = false;
         study();
-        notice("Assessment and evidence saved.");
+        notice(ui("Assessment and evidence saved."));
         $(".feedback").scrollIntoView({ block: "nearest" });
       });
     };
   }
-  if($("#prepared"))$("#prepared").onclick=e=>submit(e.currentTarget,"Preparing a case…",async()=>{
-    if(answers.get(draftKey)?.trim())return errorbox("Your current question has a draft. Finish it, use it as a tutor question, or clear it before switching cases.");
+  if($("#prepared"))$("#prepared").onclick=e=>submit(e.currentTarget,ui("Preparing a case…"),async()=>{
+    if(answers.get(draftKey)?.trim())return errorbox(ui("Your current question has a draft. Finish it, use it as a tutor question, or clear it before switching cases."));
     session=await api("/api/sessions/"+session.id,{revision:session.revision,index,action:"prepared"});
     transferOpen=true;study();($("#current-question")??$("#askTutor")).focus();
   });
-  if ($("#fresh")) $("#fresh").onclick = e => submit(e.currentTarget, "Opening a fresh check…", async () => {
+  if ($("#fresh")) $("#fresh").onclick = e => submit(e.currentTarget, ui("Opening a fresh check…"), async () => {
     session = await api("/api/sessions/" + session.id, { revision: session.revision, index, action: "fresh" });
     transferOpen = true;
     study();
@@ -802,7 +819,7 @@ ${
   });
   bindContinuity({session, api, html, modal, submit, openSession, suggested:session.studyPrevious??revisionSource, suggestedKind:session.studyPrevious?"version":priorKind, dialog, errorbox, refresh: s=>{session=s;study();}});
   $("#summary").onclick = () => {
-    modal("My learning summary", learningSummary(session, html));
+    modal(ui("My learning summary"), learningSummary(session, html));
     if ($("#summaryNext")) $("#summaryNext").onclick = () => {
       dialog.close();
       main.querySelector('button.node[data-node="' + next + '"]').click();
@@ -810,24 +827,42 @@ ${
   };
   if ($("#finishDecision")) $("#finishDecision").onclick = () => $("#summary").click();
   $("#depth").onclick = () => {
-    modal("What do you need to do?", '<p>' + html(n.title) + '</p>' + Object.entries(targets).map(([k,v]) =>
-      '<button class="secondary depth-choice" data-target="' + k + '">' + html(v) + (targetOf(n) === k ? " · current" : "") + '</button>').join(""));
-    for (const b of dialogBody.querySelectorAll("[data-target]")) b.onclick = () => submit(b, "Saving…", async () => {
+    modal(ui("What do you need to do?"), '<p>' + html(n.title) + '</p>' + Object.entries(targets).map(([k,v]) =>
+      '<button class="secondary depth-choice" data-target="' + k + '">' + html(ui(v)) + (targetOf(n) === k ? (" " + ui("· current")) : "") + '</button>').join(""));
+    for (const b of dialogBody.querySelectorAll("[data-target]")) b.onclick = () => submit(b, ui("Saving…"), async () => {
       session = await api("/api/sessions/" + session.id, { revision: session.revision, index, action: "depth", target: b.dataset.target });
       dialog.close(); study(); $("#depth").focus();
     });
   };
   $("#askTutor").onclick = () => {
     const key = draftKey + "/help";
-    modal("What would you like to work through?", '<label class="field-label" for="tutorQuestion">Your question</label><textarea class="answer" id="tutorQuestion" maxlength="700" placeholder="I don’t understand why…"></textarea><div class="actions"><button class="minor" data-hint="Explain the basic idea in everyday words.">Start with the basics</button><button class="minor" data-hint="Show me a smaller, different example, one step at a time.">Show a small example</button></div><p class="hint">Agentaus receives your question and the work you are studying. Asking for help turns the current question into practice.</p><button class="primary" id="sendHelp">Explain it</button>');
+    modal(ui("What would you like to work through?"), `<label class="field-label" for="tutorQuestion">${ui("Your question")}</label>
+      <textarea class="answer" id="tutorQuestion" maxlength="700" placeholder="${ui("I don’t understand why…")}"></textarea>
+      <div class="actions">
+        <button class="minor" data-hint="Explain the basic idea in everyday words.">${ui("Start with the basics")}</button>
+        <button class="minor" data-hint="Show me a smaller, different example, one step at a time.">${ui("Show a small example")}</button>
+        <button class="minor" id="termPrompt">${ui("Unpack a term or sentence")}</button>
+      </div>
+      <p class="hint">${ui("You can ask in Chinese or English. Keep the technical term or sentence as written so you can find it again in the source.")}</p>
+      <p class="hint">${ui("Agentaus receives your question and the work you are studying. Asking for help turns the current question into practice.")}</p>
+      <button class="primary" id="sendHelp">${ui("Explain it")}</button>`);
     const q = $("#tutorQuestion");
     q.value = answers.get(key) || ($("#answer")?.value ?? "").slice(0,700);
     q.oninput = () => answers.set(key, q.value);
     for (const b of dialogBody.querySelectorAll("[data-hint]")) b.onclick = () => { q.value = b.dataset.hint; q.oninput(); q.focus(); };
+    $("#termPrompt").onclick = () => {
+      const starter = translate("Explain this term or sentence in plain language, and point out where it matters in the original source:") + "\n";
+      if (!q.value.startsWith(starter) && q.value.length + starter.length <= q.maxLength) {
+        q.value = starter + q.value;
+        q.oninput();
+      }
+      q.focus();
+      q.setSelectionRange(q.value.length, q.value.length);
+    };
     q.focus();
     $("#sendHelp").onclick = e => {
-      if (!q.value.trim()) return errorbox("Type a question or choose an example prompt.");
-      submit(e.currentTarget, "Preparing an explanation…", async () => {
+      if (!q.value.trim()) return errorbox(ui("Type a question or choose an example prompt."));
+      submit(e.currentTarget, ui("Preparing an explanation…"), async () => {
         session = await api("/api/sessions/" + session.id, { revision: session.revision, index, action: "coach", request: q.value });
         answers.delete(key); dialog.close(); study();
         $("#askTutor").focus(); $(".tutor").scrollIntoView({block:"center"});
@@ -836,15 +871,15 @@ ${
   };
   bindPlanControls(n);
   if($("#timeVisit")){
-    $("#timeVisit").textContent=timer.active()?"Pause focus timer":"Start focus timer";
+    $("#timeVisit").textContent=timer.active()?ui("Pause focus timer"):ui("Start focus timer");
     $("#timeVisit").onclick=e=>{
       if(timer.active())timer.stop();
-      else {timer.start(session.id);e.currentTarget.textContent="Pause focus timer";}
+      else {timer.start(session.id);e.currentTarget.textContent=ui("Pause focus timer");}
     };
   }
   if($("#revisit") && task?.revisit) $("#revisit").hidden=true;
-  if($("#revisit")) $("#revisit").onclick=e=>submit(e.currentTarget,"Opening return check…",async()=>{
-    if(answers.get(draftFor(session,index)) && !task?.revisit) return errorbox("Finish your saved draft or clear its text before opening a different check.");
+  if($("#revisit")) $("#revisit").onclick=e=>submit(e.currentTarget,ui("Opening return check…"),async()=>{
+    if(answers.get(draftFor(session,index)) && !task?.revisit) return errorbox(ui("Finish your saved draft or clear its text before opening a different check."));
     session=await api("/api/sessions/"+session.id,{revision:session.revision,index,action:"revisit"});
     transferOpen=true;study();$("#current-question")?.focus();
   });
@@ -852,7 +887,7 @@ ${
     await timer.stop();
     try {
       const log=await api("/api/visits/"+session.id);
-      modal("Visit record",visitView(log,session,html));
+      modal(ui("Visit record"),visitView(log,session,html));
       const save=(button,data)=>submit(button,"Saving…",async()=>{
         session=await api("/api/sessions/"+session.id,{revision:session.revision,...data});
         study();await $("#visitRecord").onclick();
@@ -863,12 +898,12 @@ ${
   };
   $("#remove").onclick = () => {
     modal(
-      "Delete this session?",
-      '<p>Remove this artifact and all its evidence from your local workspace. This cannot be undone.</p><div class="actions"><button id="cancel" class="secondary">Keep session</button><button id="confirm" class="minor danger">Delete session</button></div>',
+      ui("Delete this session?"),
+      ("<p>" + ui("Remove this artifact and all its evidence from your local workspace. This cannot be undone.") + "</p><div class=\"actions\"><button id=\"cancel\" class=\"secondary\">" + ui("Keep session") + "</button><button id=\"confirm\" class=\"minor danger\">" + ui("Delete session") + "</button></div>"),
     );
     $("#cancel").onclick = () => dialog.close();
     $("#confirm").onclick = (e) =>
-      submit(e.currentTarget, "Deleting…", async () => {
+      submit(e.currentTarget, ui("Deleting…"), async () => {
         await api("/api/sessions/" + session.id, {
           revision: session.revision,
           action: "delete",
@@ -877,32 +912,32 @@ ${
           if (k.startsWith(session.id + "/")) answers.delete(k);
         dialog.close();
         landing();
-        notice("Session deleted.");
+        notice(ui("Session deleted."));
       });
   };
 }
 async function startSelfStudy() {
   const chapters=await api("/api/code-study");
-  document.title = "Learn OwnIt with OwnIt";
+  document.title = ui("Learn OwnIt with OwnIt");
   main.innerHTML = `<section class="panel study-content">
-    <h1>Learn OwnIt with OwnIt</h1>
-    <p>Trace how the real project decides what you still need to learn. Start with the earlier queue, open the revision to compare it, then study what a later check can establish.</p>
-    <label><input type="checkbox" id="studyTrack"> Keep a local visit record for new source sessions.</label>
-    ${chapters.map(c=>`<section class="block"><h3>${html(c.name)}</h3><small>${html(c.version)} · ${html(c.commit)} · ${html(c.file)} · ${html(c.symbol)}</small><p>${html(c.intro)}</p><button class="secondary" data-chapter="${html(c.key)}" ${!c.id && c.previous && !chapters.find(p=>p.key===c.previous)?.id?"disabled":""}>${c.id?"Continue":"Open"} this excerpt</button></section>`).join("")}
-    <p><a href="/?import=1&amp;context=ownit">Read the return check with its input and reference logic</a> · opens two editable local excerpts from V1.4.</p>
-    <p class="hint">The source and starting questions open locally. Your answers, requests for help and version comparisons use Agentaus. You can stop after the decision you came to understand.</p>
-    <details><summary>Earlier guided exercise · assessment and storage</summary>
-    <p>Start with your own prediction and explanation. You can compare it with a changed case and record your observations after both attempts.</p>
-    <p class="hint">Opening the exercise creates a local session. Submitting an answer sends the bundled source and your response to Agentaus.</p>
-    <div class="actions"><button id="startSelf" class="primary">Open the OwnIt exercise</button><a class="secondary" href="/">Workspace</a></div></details>
+    <h1>${ui("Learn OwnIt with OwnIt")}</h1>
+    <p>${ui("Trace how the real project decides what you still need to learn. Start with the earlier queue, open the revision to compare it, then study what a later check can establish.")}</p>
+    <label><input type="checkbox" id="studyTrack"> ${ui("Keep a local visit record for new source sessions.")}</label>
+    ${chapters.map(c=>`<section class="block"><h3>${html(c.name)}</h3><small>${html(c.version)} · ${html(c.commit)} · ${html(c.file)} · ${html(c.symbol)}</small><p>${html(c.intro)}</p><button class="secondary" data-chapter="${html(c.key)}" ${!c.id && c.previous && !chapters.find(p=>p.key===c.previous)?.id?"disabled":""}>${c.id?"Continue":"Open"} ${ui("this excerpt")}</button></section>`).join("")}
+    <p><a href="/?import=1&amp;context=ownit">${ui("Read the return check with its input and reference logic")}</a> ${ui("· opens two editable local excerpts from V1.4.")}</p>
+    <p class="hint">${ui("The source and starting questions open locally. Your answers, requests for help and version comparisons use Agentaus. You can stop after the decision you came to understand.")}</p>
+    <details><summary>${ui("Earlier guided exercise · assessment and storage")}</summary>
+    <p>${ui("Start with your own prediction and explanation. You can compare it with a changed case and record your observations after both attempts.")}</p>
+    <p class="hint">${ui("Opening the exercise creates a local session. Submitting an answer sends the bundled source and your response to Agentaus.")}</p>
+    <div class="actions"><button id="startSelf" class="primary">${ui("Open the OwnIt exercise")}</button><a class="secondary" href="/">${ui("Workspace")}</a></div></details>
   </section>`;
-  for(const button of main.querySelectorAll("[data-chapter]")) button.onclick=()=>submit(button,"Opening source…",async()=>{
+  for(const button of main.querySelectorAll("[data-chapter]")) button.onclick=()=>submit(button,ui("Opening source…"),async()=>{
     const saved=await api("/api/sessions",{codeStudy:button.dataset.chapter,track:$("#studyTrack").checked});
     openSession(saved,-1,true);
     if(saved.studyPrevious && !saved.continuity) $("#continuity").click();
   });
   const requestId = crypto.randomUUID();
-  $("#startSelf").onclick = (e) => submit(e.currentTarget, "Opening exercise…", async () => {
+  $("#startSelf").onclick = (e) => submit(e.currentTarget, ui("Opening exercise…"), async () => {
     const result = await api("/api/sessions", { exercise: "ownit", shareConfirmed: true, requestId });
     openSession(result, 0, true);
   });
@@ -915,7 +950,7 @@ function showReturn(data,trial=false){
   bindVisitChoice(()=>showReturn(data,trial));
 }
 if(initialLocation.get("return")==="1"){
-  document.title="Return to your work · OwnIt";
+  document.title=ui("Return to your work · OwnIt");
   api("/api/return").then(data=>{showReturn(data,true);}).catch(e=>errorbox(e.message));
 } else if (initialLocation.get("transfer")==="1") {
   showTransferReplay(main,html).catch(e=>errorbox(e.message));
@@ -927,8 +962,8 @@ if(initialLocation.get("return")==="1"){
   showRecording(main, html).catch((e) => errorbox(e.message));
 } else if (initialLocation.get("workshop") === "1") {
   const requestId = crypto.randomUUID();
-  main.innerHTML = '<section class="panel study-content"><span class="eyebrow">Fictional business case</span><h1>One room, two workshops</h1><p>North Quay Studio can run Print or Clay next week. Use its one-page brief to decide which workshop leaves more money. Ask for an example whenever a term is unfamiliar.</p><p class="hint">Opening the brief is local. Asking for teaching or submitting an answer sends the relevant context to Agentaus.</p><button class="primary" id="startWorkshop">Open the workshop brief</button></section>';
-  $("#startWorkshop").onclick = e => submit(e.currentTarget, "Opening…", async () =>
+  main.innerHTML = ("<section class=\"panel study-content\"><span class=\"eyebrow\">" + ui("Fictional business case") + "</span><h1>" + ui("One room, two workshops") + "</h1><p>" + ui("North Quay Studio can run Print or Clay next week. Use its one-page brief to decide which workshop leaves more money. Ask for an example whenever a term is unfamiliar.") + "</p><p class=\"hint\">" + ui("Opening the brief is local. Asking for teaching or submitting an answer sends the relevant context to Agentaus.") + "</p><button class=\"primary\" id=\"startWorkshop\">" + ui("Open the workshop brief") + "</button></section>");
+  $("#startWorkshop").onclick = e => submit(e.currentTarget, ui("Opening…"), async () =>
     openSession(await api("/api/sessions", { exercise: "workshop", requestId }), 0));
 } else if (initialLocation.get("self") === "1") {
   startSelfStudy().catch(e=>errorbox(e.message));
@@ -959,8 +994,8 @@ if(initialLocation.get("return")==="1"){
             $("#trackChoice").hidden=false;
             if(draft.track===undefined)$("#trackImport").checked=true;
           }
-          $("#import").textContent = priorKind==="version" ? "Import a new version" : "Apply earlier learning to new work";
-          $("#import").nextElementSibling.textContent = priorKind==="version" ? "Paste the revised excerpt for "+previous.name+". You can keep or edit the earlier goal." : "Paste the new work. You can compare it with "+previous.name+" after mapping it.";
+          $("#import").textContent = priorKind==="version" ? ui("Import a new version") : ui("Apply earlier learning to new work");
+          $("#import").nextElementSibling.textContent = priorKind==="version" ? (ui("Paste the revised excerpt for") + " ")+previous.name+ui(". You can keep or edit the earlier goal.") : (ui("Paste the new work. You can compare it with") + " ")+previous.name+(" " + ui("after mapping it."));
           if (priorKind==="version" && !$("#filename").value) {
             $("#filename").value = previous.name;
             $("#filename").dispatchEvent(new Event("input"));

@@ -3,10 +3,13 @@ import { resolveScope,located } from "./materials.js";
 import { comparisonHelp, currentHelp, promptFor } from "../public/checks.js";
 import { distinctCheck } from "./verification.js";
 import { AppError, complete } from "./agentaus.js";
+import { hasSixWords, reasoningSpans } from "./language-text.js";
 import { planFields, planInstruction, readPlan } from "./planning.js";
 import { currentState } from "../public/priority.js";
 import { reviewEvidence } from "./review.js";
 import { exercises, predictionTask } from "./exercises.js";
+import { translate } from "../public/i18n.js";
+import { defaultLanguage } from "../public/languages.js";
 import {
   array,
   enumeration,
@@ -133,7 +136,7 @@ export async function analyze(input, ask = complete) {
 export const latest = (concept) => concept.history.at(-1);
 export const stateOf = currentState;
 export { promptFor };
-export async function assess(session, index, rawAnswer, ask = complete, prediction, exposure, independence, origin) {
+export async function assess(session, index, rawAnswer, ask = complete, prediction, exposure, independence, origin, language = defaultLanguage) {
   const concept = session.concepts[index];
   if (!Number.isInteger(index) || !concept)
     throw new AppError(400, "Select an existing concept.");
@@ -189,6 +192,7 @@ export async function assess(session, index, rawAnswer, ask = complete, predicti
       task:assessmentTask,
       prediction: choice?.label,
       answer,
+      ...(/\p{Script=Han}/u.test(answer) ? { answerSegments: reasoningSpans(answer).map((text, i) => ({ number: i + 1, text })) } : {}),
       previousLesson: latest(concept)?.lesson ?? "",
     },
     scoped ? sourceGradeSchema : gradeSchema,
@@ -207,7 +211,7 @@ export async function assess(session, index, rawAnswer, ask = complete, predicti
     (judgement.reference === "situation" && (!task.context || judgement.sourceLine !== 0)) ||
     !Object.hasOwn(signalState, judgement.signal) ||
     !validText(judgement.lesson) ||
-    judgement.lesson.trim().split(/\s+/u).length < 6 ||
+    !hasSixWords(judgement.lesson) ||
     ![
       "quote",
       "rationale",
@@ -240,7 +244,7 @@ export async function assess(session, index, rawAnswer, ask = complete, predicti
     concept.coaching?.some(t => [t.explanation,t.example].some(p => norm(answer) === norm(p)));
   // A whole explanation already supplied on screen provides no fresh reasoning.
   const answerText = norm(answer);
-  const echoedTask = answerText.split(" ").length >= 6 &&
+  const echoedTask = hasSixWords(answerText) &&
     [task.context, task.question].some((part) => norm(part).includes(answerText));
   const priorExamples=[];
   if(scoped && task.mode && task.mode!=="source") priorExamples.push(...concept.history.slice(-3).map(h=>h.answer+" "+h.lesson));
@@ -285,6 +289,7 @@ export async function assess(session, index, rawAnswer, ask = complete, predicti
   const originalRule=task.mode==="source" && judgement.reference==="source";
   const basisSource=learnerFacts ? "Case supplied in this answer" : originalRule || !task.context ? "Artifact" :
     isTransfer ? "Changed situation" : "Check scenario";
+  const feedback = text => translate(text, language);
   concept.history.push({
     task,
     answer,
@@ -312,19 +317,21 @@ export async function assess(session, index, rawAnswer, ask = complete, predicti
     testedChange: concept.pendingChange ?? (task.kind === "Transfer" ? previous?.change : null) ?? null,
     quote,
     rationale: mismatch
-      ? "The selected prediction differs from the result for the stated inputs."
+      ? feedback("The selected prediction differs from the result for the stated inputs.")
       : taskFailed
-      ? "Judgment withheld. " + (held ? basis : incompleteBasis ? (review?.basisIssue ?? "The judgment did not establish its basis across the required sources.") : offTarget ? "The review did not ground the decision in the selected rule." : review.basis)
+      ? feedback("Judgment withheld.") + " " + (held ? basis : incompleteBasis
+        ? feedback(review?.basisIssue ?? "The judgment did not establish its basis across the required sources.")
+        : offTarget ? feedback("The review did not ground the decision in the selected rule.") : review.basis)
       : copied
-        ? "This answer repeats an earlier explanation. It supplies no independent trace for this case."
+        ? feedback("This answer repeats an earlier explanation. It supplies no independent trace for this case.")
         : disputed
-          ? (echoedTask ? "The submitted explanation already appears in the question or situation." : "The two Agentaus judgments disagree about the answer. Prior evidence stays in force.")
+          ? feedback(echoedTask ? "The submitted explanation already appears in the question or situation." : "The two Agentaus judgments disagree about the answer. Prior evidence stays in force.")
           : rationale,
     lesson:
       mismatch
-        ? predictionCheck.witness + (judgement.signal !== "reasoned" && !held ? " " + lesson : " Compare the inputs to the rule one step at a time.")
+        ? predictionCheck.witness + " " + (judgement.signal !== "reasoned" && !held ? lesson : feedback("Compare the inputs to the rule one step at a time."))
         : taskFailed || disputed
-        ? "Use the next question to trace the decision from the stated inputs. Compare your result with the condition that produced it."
+        ? feedback("Use the next question to trace the decision from the stated inputs. Compare your result with the condition that produced it.")
         : lesson,
     transferContext: next?.task.context ?? (upcoming ? transferContext : null),
     transferQuestion: next?.task.question ?? (upcoming ? transferQuestion : null),

@@ -2,7 +2,7 @@
 
 ## Standalone walkthrough
 
-Download and open [the demo HTML](try/index.html) in your browser. Use the following path for a short review.
+Download and open the demo HTML in your browser. Choose English or Simplified Chinese in the header. The choices and status labels follow that preference. The original brief, tutor reply and evidence excerpts are available in the language in which they were recorded. [Downloadable demo file](try/index.html)
 
 | Time | What to do and say |
 | --- | --- |

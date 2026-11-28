@@ -1,0 +1,86 @@
+{
+  "source": "只有在申请数量小于或等于可用库存扣除已承诺库存后的剩余数量时，才接受申请。\n现在申请领取七件，库存有十一件，其中四件已承诺给其他订单。",
+  "goal": "Explain whether this request for seven units can be accepted.",
+  "answer": "可以接受申请。十一件库存减去预留的四件，剩七件。申请的七件等于剩余数量，所以没有超过上限。",
+  "tutorQuestion": "Explain when equality is acceptable without giving away the current case result.",
+  "assessment": {
+    "signal": "reasoned",
+    "grounded": true,
+    "quote": "申请的七件等于剩余数量，所以没有超过上限。",
+    "basisQuote": "只有在申请数量小于或等于可用库存扣除已承诺库存后的剩余数量时，才接受申请。",
+    "rationale": "The learner correctly computed available stock as 11 - 4 = 7 and applied the rule that 7 <= 7 satisfies the acceptance condition, giving the right decision with the correct mechanism.",
+    "lesson": "Available stock is inventory minus committed units: 11 - 4 = 7. A request is accepted only if it is less than or equal to that remainder. Here 7 <= 7, so accept. Boundary test: if the request were 8, then 8 > 7 and it must be rejected."
+  },
+  "responses": {
+    "scope": {
+      "status": "sufficient",
+      "finding": "The request can be accepted. Source 1 states an application is accepted only when the requested quantity is less than or equal to the remaining quantity after subtracting committed inventory from available inventory. Source 2 gives requested = 7, available = 11, committed = 4, so remaining = 11 - 4 = 7, and 7 <= 7 satisfies the rule.",
+      "needed": ""
+    },
+    "map": {
+      "concepts": [
+        {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "Determines whether the seven-unit request is accepted; an error could over-commit stock or wrongly reject a valid request.",
+          "effort": "small",
+          "effortReason": "Applying the rule needs one subtraction and one comparison using the three given numbers.",
+          "title": "Acceptance of seven-unit request",
+          "sourceLine": 1,
+          "importance": "core",
+          "why": "The stated goal is to explain whether the request can be accepted, so the learner must own the acceptance rule itself.",
+          "requires": [],
+          "basis": {
+            "rules": [
+              {
+                "line": 1,
+                "quote": "只有在申请数量小于或等于可用库存扣除已承诺库存后的剩余数量时，才接受申请。"
+              }
+            ],
+            "facts": [
+              {
+                "line": 2,
+                "quote": "现在申请领取七件，库存有十一件，其中四件已承诺给其他订单。"
+              }
+            ],
+            "interpretation": "The rule defines an acceptance condition: a request is accepted only when the requested quantity is less than or equal to the remaining stock after committed inventory is deducted from total inventory. The decision is a direct comparison between the requested amount and the net available amount.",
+            "method": "decide"
+          }
+        }
+      ]
+    },
+    "tutor": {
+      "foundation": "Equality satisfies the acceptance rule",
+      "explanation": "The rule accepts a request when the requested quantity is less than or equal to the remaining quantity, which is available inventory minus committed inventory. Equality — where the requested amount exactly matches the remaining amount — is the boundary case that is still accepted; only amounts greater than the remaining are rejected.",
+      "example": "A library has 10 copies of a book, with 3 already reserved for other borrowers, leaving 7 available. A request for exactly 7 copies equals the remaining quantity, so it is accepted; a request for 8 would exceed it and be rejected.",
+      "citations": [
+        {
+          "line": 1,
+          "quote": "只有在申请数量小于或等于可用库存扣除已承诺库存后的剩余数量时，才接受申请。"
+        }
+      ],
+      "sourceQuote": "只有在申请数量小于或等于可用库存扣除已承诺库存后的剩余数量时，才接受申请。"
+    },
+    "assessment": {
+      "answerability": "determinate",
+      "reference": "source",
+      "sourceLine": 1,
+      "basis": "The rule states acceptance requires requested quantity <= (inventory - committed). Available = 11 - 4 = 7. Requested 7 <= 7, so the request is accepted. The learner computed the available remainder and applied the comparison correctly.",
+      "signal": "reasoned",
+      "rationale": "The learner correctly computed available stock as 11 - 4 = 7 and applied the rule that 7 <= 7 satisfies the acceptance condition, giving the right decision with the correct mechanism.",
+      "lesson": "Available stock is inventory minus committed units: 11 - 4 = 7. A request is accepted only if it is less than or equal to that remainder. Here 7 <= 7, so accept. Boundary test: if the request were 8, then 8 > 7 and it must be rejected.",
+      "quote": "申请的七件等于剩余数量，所以没有超过上限。"
+    },
+    "review": {
+      "quality": "sound",
+      "evidence": "supports",
+      "sourceLine": 1,
+      "basis": "Available inventory is 11 minus 4 committed = 7; the request for 7 is not greater than 7, so the rule's condition is met and the application is accepted.",
+      "answerSpan": 2,
+      "basisLines": [
+        1,
+        2
+      ]
+    }
+  }
+}

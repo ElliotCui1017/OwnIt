@@ -6,7 +6,7 @@ Keep the source evidence, learner input, hypothetical changes and model interpre
 
 ## Development and release
 
-`main` is the long-term product branch. Verify changes against a disposable database and an extracted source distribution before promoting a revision to the managed host. The stable app is V1.8.1 at `5396a11`. V1.8.0 at `2a015f1` remains a managed rollback. V1.1 Final at `7ee0237` remains the screening fallback.
+`main` is the long-term product branch. Verify changes against a disposable database and an extracted source distribution before promoting a revision to the managed host. The current release is `v1.9.1`. Local versions `v1.9.0`, `v1.8.1` and `v1.8.0` are managed rollback points. [V1.9.1 release record](docs/V191-RELEASE.md)
 
 For a source distribution, use PowerShell 7.4+ in a Git checkout. The packager selects committed source, examples, tests, experiments and the public reviewer documents. It excludes Git history, local environment files, personal SQLite databases, installed dependencies and internal delivery notes. Use a fresh destination.
 

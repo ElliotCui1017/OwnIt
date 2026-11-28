@@ -55,7 +55,8 @@ jobs:
         run: node --input-type=module -e "import assert from 'node:assert/strict'; import { existsSync } from 'node:fs'; assert(!process.env.AGENTAUS_API_KEY && !existsSync('.env'));"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: google-chrome --version
-      - run: node scripts/static-demo-browser.js
+      - name: Bilingual workspace, saved history and offline demo
+        run: npm run test:browser:bilingual
       - run: npm run test:browser:v12
       - run: npm run test:browser:v14
       - run: npm run test:browser:v18

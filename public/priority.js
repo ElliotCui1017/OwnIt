@@ -1,4 +1,5 @@
 import { goalEvidence } from "./targets.js";
+import { ui } from "./i18n.js";
 export const stateLabel = {
   assisted: "Practised with help",
   unverified: "Unverified",
@@ -43,7 +44,7 @@ export function briefVisit(){
   try{return globalThis.sessionStorage?.getItem("ownit-brief-visit")==="yes";}catch{return false;}
 }
 export function visitChoice(){
-  return '<label class="hint"><input type="checkbox" id="briefVisit" '+(briefVisit()?'checked':'')+'> I have about 10 minutes · suggest one manageable step</label>';
+  return '<label class="hint"><input type="checkbox" id="briefVisit" '+(briefVisit()?'checked':'')+'> '+ui("I have about 10 minutes · suggest one manageable step")+'</label>';
 }
 export function bindVisitChoice(refresh){
   const choice=document.getElementById("briefVisit");

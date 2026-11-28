@@ -7,6 +7,23 @@ export const obj = (properties) => ({
   required: Object.keys(properties),
   additionalProperties: false,
 });
+export function matchesContract(value, schema) {
+  if (schema.enum && !schema.enum.includes(value)) return false;
+  if (schema.type === "object") {
+    if (!value || Array.isArray(value) || typeof value !== "object") return false;
+    if (schema.required?.some(key => !Object.hasOwn(value, key))) return false;
+    return Object.entries(value).every(([key, item]) => {
+      if (Object.hasOwn(schema.properties, key)) return matchesContract(item, schema.properties[key]);
+      return schema.additionalProperties !== false;
+    });
+  }
+  if (schema.type === "array") return Array.isArray(value) &&
+    (schema.minItems === undefined || value.length >= schema.minItems) &&
+    (schema.maxItems === undefined || value.length <= schema.maxItems) &&
+    value.every(item => matchesContract(item, schema.items));
+  if (schema.type === "integer") return Number.isInteger(value);
+  return typeof value === schema.type;
+}
 export const signalState = Object.freeze({
   reasoned: "demonstrated",
   partial: "partial",

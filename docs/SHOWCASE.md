@@ -19,4 +19,4 @@ The early experiments exposed answer leakage, missing dependencies and assessmen
 
 ## Review a pinned version
 
-The screening snapshot is V1.8.1 at `a0e41ba`. Its source and demo are publicly readable. To try the actual app, download that snapshot and start it from an extracted folder. The local replay opens without a key. Live tutoring requires your own Agentaus key and a sharing decision. [Screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [External trial guide](EXTERNAL-TRIAL.md)
+The screening snapshot is V1.8.1 at `a0e41ba`. For the current bilingual interface and demo, download the V1.9.1 source. Start it from an extracted folder. The local replay opens without a key. Live tutoring requires your own Agentaus key and a sharing decision. [Screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [External trial guide](EXTERNAL-TRIAL.md) · [V1.9.1 release record](V191-RELEASE.md)

@@ -1,3 +1,4 @@
+import { ui } from "./i18n.js";
 import { goalEvidence } from "./targets.js";
 import {
   stateLabel,
@@ -53,13 +54,13 @@ export function dependencyDiagram(nodes, selected, escape, goal) {
       point = points[i];
     const evidence = goalEvidence(node, goal);
     const status = evidence.last
-      ? stateLabel[evidence.state]
-      : "Not assessed";
-    return `<g class="vertex ${evidence.state} ${i === selected ? "picked" : ""}" data-node="${i}" tabindex="0" role="button" aria-label="Inspect concept ${i + 1}: ${label}" transform="translate(${point.x} ${point.y})">
-      <title>${label} · ${status} · ${treatmentLabels[treatmentOf(node)]}</title><circle r="14"/><text text-anchor="middle" dy=".34em">${i + 1}</text></g>`;
+      ? ui(stateLabel[evidence.state])
+      : ui("Not assessed");
+    return `<g class="vertex ${evidence.state} ${i === selected ? "picked" : ""}" data-node="${i}" tabindex="0" role="button" aria-label="${ui("Inspect concept")} ${i + 1}: ${label}" transform="translate(${point.x} ${point.y})">
+      <title>${label} · ${status} · ${ui(treatmentLabels[treatmentOf(node)])}</title><circle r="14"/><text text-anchor="middle" dy=".34em">${i + 1}</text></g>`;
   });
-  return `<figure class="dependency"><figcaption>Prerequisite map</figcaption>
-    <svg viewBox="0 0 320 ${height}" aria-label="Dependencies from left to right">
+  return `<figure class="dependency"><figcaption>${ui("Prerequisite map")}</figcaption>
+    <svg viewBox="0 0 320 ${height}" aria-label="${ui("Dependencies from left to right")}">
       <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z"/></marker></defs>
       ${edges.join("")}${vertices.join("")}
     </svg></figure>`;

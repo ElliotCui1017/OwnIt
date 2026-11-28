@@ -16,11 +16,11 @@ const normal = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 function statesDecision(facts, decision) {
   if (!textOK(decision)) return false;
   // Readers see facts verbatim. Reject an action label copied into that text even if the model approved it.
-  const label=normal(decision.split(/[(:;—]/u)[0]).trim();
+  const label=normal(decision.split(/[(:;—（：；]/u)[0]).trim();
   if (label.length<=1) return false;
   if (!label.includes(" ")) {
     // A verb can also name the process ("ready for release"). A standalone verdict is stronger evidence.
-    return facts.split(/[.!?;:,]/u).some(clause=>normal(clause).trim()===label);
+    return facts.split(/[.!?;:,。！？；：，]/u).some(clause=>normal(clause).trim()===label);
   }
   return (" "+normal(facts)+" ").includes(" "+label+" ");
 }

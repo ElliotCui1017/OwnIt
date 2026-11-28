@@ -31,7 +31,7 @@ export function sharingGate() {
       if(!finish)throw new AppError(409,"This preview has expired or already been used.");
       finish(allow===true,includeMap===true);
     },
-    async authorize(res,data,schema,headers,importScope){
+    async authorize(res,data,schema,headers,importScope,learningLanguage){
       if(res.destroyed)throw new AppError(409,"The preview was closed.");
       const serialized=JSON.stringify(data);
       if(/-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|\b(?:sk-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{24,})|\b(?:password|api[_-]?key|secret[_-]?key)\s*[:=]\s*[\\"']+[A-Za-z0-9_+/=-]{12,}/i.test(serialized))
@@ -61,7 +61,8 @@ export function sharingGate() {
         }
         pending.set(id,finish);res.once("close",close);
         if(!res.headersSent)res.writeHead(200,{...headers,"Content-Type":"application/x-ndjson; charset=utf-8"});
-        res.write(JSON.stringify({preview:{id,purpose:purpose(schema),canIncludeMap,warnings,data}})+"\n");
+        res.write(JSON.stringify({preview:{id,purpose:purpose(schema),canIncludeMap,warnings,data,
+          ...(learningLanguage ? {learningLanguage} : {})}})+"\n");
       });
     }
   };

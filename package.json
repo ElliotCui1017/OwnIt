@@ -1,7 +1,7 @@
 {
   "name": "ownit-understanding-lab",
   "private": true,
-  "version": "1.8.1",
+  "version": "1.9.1",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "test:browser:bilingual": "node scripts/bilingual-browser.js && node scripts/bilingual-compat-browser.js && node scripts/static-demo-browser.js",
     "test:browser:v18": "node scripts/basis-browser.js --supplied && node scripts/supplied-case.js",
     "test:browser:v17": "node scripts/basis-browser.js && node scripts/basis-journey.js --ferry",
     "test:browser:v16": "node scripts/basis-browser.js --context16",

@@ -8,10 +8,11 @@ if (Test-Path -LiteralPath $destinationPath) { throw "Choose a new ZIP filename.
 $paths = @('.gitignore','.env.example','README.md','CONTRIBUTING.md','package.json','package-lock.json',
   'src','public','study','tests','scripts','experiments')
 $reviewerDocs = @('docs/DEMO.md','docs/SHOWCASE.md','docs/PRODUCT-ACCEPTANCE.md',
-  'docs/EXTERNAL-TRIAL.md','docs/FEEDBACK.txt','docs/PROJECT-UPDATE.md','docs/try/index.html')
+  'docs/EXTERNAL-TRIAL.md','docs/FEEDBACK.txt','docs/FEEDBACK.zh-CN.txt','docs/PROJECT-UPDATE.md',
+  'docs/BILINGUAL-VALIDATION.md','docs/LANGUAGES.md','docs/V19-RELEASE.md','docs/V191-RELEASE.md','docs/try/index.html')
 $docs = @(git -C $repo ls-tree --name-only -r $commit -- 'docs' |
   Where-Object { $_ -in $reviewerDocs -or $_ -match '^docs/[^/]+\.json$' })
-$paths += @(git -C $repo ls-tree --name-only $commit -- 'demo')
+$paths += @(git -C $repo ls-tree --name-only $commit -- 'demo' 'README.zh-CN.md')
 $temp = Join-Path ([IO.Path]::GetDirectoryName($destinationPath)) ("ownit-"+[guid]::NewGuid()+".zip")
 try {
   git -C $repo archive --format=zip "--output=$temp" $commit -- @paths @docs
