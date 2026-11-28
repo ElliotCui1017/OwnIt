@@ -1,0 +1,297 @@
+{
+  "calls": 0,
+  "sessions": 0,
+  "routes": [
+    {
+      "source": "OwnIt / 098e6ed",
+      "goal": "Review sharing consent",
+      "inventory": "131 eligible text files · 64 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "README.md",
+              "start": 1,
+              "end": 20,
+              "hash": "e9e0ad8a00530d2bfcf582576f9d90b44ddef3ce1f1fb116e8ed1d766d04a5a6",
+              "characters": 1738
+            },
+            {
+              "path": "src/server.js",
+              "start": 595,
+              "end": 612,
+              "hash": "16f04446889caacb98d73c9cb69db952f1c6f3af9a084a189561e0e0d5268216",
+              "characters": 496
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "src/sharing.js",
+              "start": 32,
+              "end": 62,
+              "hash": "d09f525a0c48ebec21a86e5d37393a33020162856f11026e3b8a7b1456a37b62",
+              "characters": 1888
+            },
+            {
+              "path": "src/server.js",
+              "start": 287,
+              "end": 316,
+              "hash": "16f04446889caacb98d73c9cb69db952f1c6f3af9a084a189561e0e0d5268216",
+              "characters": 1894
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "OwnIt / 098e6ed",
+      "goal": "Maintain revision evidence",
+      "inventory": "131 eligible text files · 64 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "README.md",
+              "start": 1,
+              "end": 20,
+              "hash": "e9e0ad8a00530d2bfcf582576f9d90b44ddef3ce1f1fb116e8ed1d766d04a5a6",
+              "characters": 1738
+            },
+            {
+              "path": "src/server.js",
+              "start": 595,
+              "end": 612,
+              "hash": "16f04446889caacb98d73c9cb69db952f1c6f3af9a084a189561e0e0d5268216",
+              "characters": 496
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "public/priority.js",
+              "start": 57,
+              "end": 86,
+              "hash": "d3d5a388553fa0a9806d0da65331d8d88d0ffae5e1e23255b77deceae4016924",
+              "characters": 1673
+            }
+          ]
+        },
+        {
+          "key": "unit-3",
+          "requires": [
+            "unit-1",
+            "unit-2"
+          ],
+          "parts": [
+            {
+              "path": "src/continuity.js",
+              "start": 150,
+              "end": 182,
+              "hash": "7ad715ed7cc1e97da987b003f50b42122808e2a6ab7e92e72230f5ddd9fc511b",
+              "characters": 1833
+            },
+            {
+              "path": "public/priority.js",
+              "start": 57,
+              "end": 86,
+              "hash": "d3d5a388553fa0a9806d0da65331d8d88d0ffae5e1e23255b77deceae4016924",
+              "characters": 1673
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython wsgiref",
+      "goal": "Check response headers",
+      "inventory": "7 eligible text files · 7 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "handlers.py",
+              "start": 1,
+              "end": 35,
+              "hash": "ad6af74ec157c3a9153d9b34d7ce684e2df1d329aa703990ae5cdc1a08fc6f7f",
+              "characters": 1277
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "headers.py",
+              "start": 24,
+              "end": 58,
+              "hash": "19f9b42a406f007e977a3c20aaf4da8efbc9f6693435ffad12c64492dfcb85af",
+              "characters": 1314
+            },
+            {
+              "path": "handlers.py",
+              "start": 220,
+              "end": 254,
+              "hash": "ad6af74ec157c3a9153d9b34d7ce684e2df1d329aa703990ae5cdc1a08fc6f7f",
+              "characters": 1297
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython wsgiref",
+      "goal": "Validate a WSGI application",
+      "inventory": "7 eligible text files · 7 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "handlers.py",
+              "start": 1,
+              "end": 35,
+              "hash": "ad6af74ec157c3a9153d9b34d7ce684e2df1d329aa703990ae5cdc1a08fc6f7f",
+              "characters": 1277
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "validate.py",
+              "start": 356,
+              "end": 390,
+              "hash": "4132f87dcf11a332f6ec5b051e68e59ff493dd6fdcc4f716ea72373734977a0a",
+              "characters": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython xmlrpc",
+      "goal": "Maintain client transport",
+      "inventory": "3 eligible text files · 3 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "server.py",
+              "start": 969,
+              "end": 1003,
+              "hash": "56a5fd432aaab78c2b369d60daf6dc1934ccd9a93182c68e70252911c0604d58",
+              "characters": 1140
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "client.py",
+              "start": 1089,
+              "end": 1123,
+              "hash": "ca052dc6dc70af60518c94cfaeaf9b3dfcc7d82629d0323e0417fba40839978b",
+              "characters": 1248
+            },
+            {
+              "path": "server.py",
+              "start": 97,
+              "end": 131,
+              "hash": "56a5fd432aaab78c2b369d60daf6dc1934ccd9a93182c68e70252911c0604d58",
+              "characters": 948
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython xmlrpc",
+      "goal": "Explain server dispatch",
+      "inventory": "3 eligible text files · 3 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "server.py",
+              "start": 969,
+              "end": 1003,
+              "hash": "56a5fd432aaab78c2b369d60daf6dc1934ccd9a93182c68e70252911c0604d58",
+              "characters": 1140
+            }
+          ]
+        },
+        {
+          "key": "unit-2",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            {
+              "path": "client.py",
+              "start": 714,
+              "end": 748,
+              "hash": "ca052dc6dc70af60518c94cfaeaf9b3dfcc7d82629d0323e0417fba40839978b",
+              "characters": 1004
+            }
+          ]
+        },
+        {
+          "key": "unit-3",
+          "requires": [
+            "unit-1",
+            "unit-2"
+          ],
+          "parts": [
+            {
+              "path": "server.py",
+              "start": 825,
+              "end": 859,
+              "hash": "56a5fd432aaab78c2b369d60daf6dc1934ccd9a93182c68e70252911c0604d58",
+              "characters": 1407
+            },
+            {
+              "path": "client.py",
+              "start": 714,
+              "end": 748,
+              "hash": "ca052dc6dc70af60518c94cfaeaf9b3dfcc7d82629d0323e0417fba40839978b",
+              "characters": 1004
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

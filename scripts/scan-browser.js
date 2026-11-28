@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { chromium } from "playwright-core";
+import { buildServer } from "../src/server.js";
+
+const directory=mkdtempSync(join(tmpdir(),"ownit-scan-")),project=join(directory,"desk");
+const files={
+  "README.md":"# Service desk\nThe desk reads a policy before opening.",
+  "main.js":"import { access } from './policy/access.js';\nexport function open(n){return access(n);}",
+  "policy/access.js":"import { limit } from './limit.js';\nimport './missing.js';\nexport function access(n){return n >= limit;}",
+  "policy/limit.js":"export const limit = 3;",
+  "archive/limit.js":"export const legacy = 'UNRELATED_MARKER';",
+  ".env":"NEVER_READ_ENV_MARKER", "node_modules/example/index.js":"THIRD_PARTY_MARKER"
+};
+for(const [p,text] of Object.entries(files)){
+  const file=join(project,p);mkdirSync(join(file,".."),{recursive:true});writeFileSync(file,text);
+}
+const dispatched=[];
+const server=buildServer({ask:async (_prompt,data,schema)=>{
+  dispatched.push(data);
+  if(schema.properties.status)return {status:"sufficient",finding:"The selected limit and comparison determine this local decision.",needed:""};
+  if(schema.properties.concepts){
+    const lines=data.numberedSource.split("\n");
+    const sourceLine=lines.findIndex(l=>l.includes("return n >= limit"))+1;
+    assert.ok(sourceLine);
+    return {concepts:[{title:"Access at the limit",sourceLine,importance:"core",why:"Explain the threshold.",requires:[],target:"explain",treatment:"essential",impact:"Determine when the desk opens.",effort:"small",effortReason:"Trace a comparison.",basis:{rules:[{line:sourceLine,quote:"n >= limit"}],facts:[],interpretation:"Compare with the imported limit.",method:"decide"}}]};
+  }
+  throw Error("Unexpected fixture request");
+}});
+server.listen(0,"127.0.0.1");await once(server,"listening");
+const root="http://127.0.0.1:"+server.address().port;
+let browser;
+try {
+  browser=await chromium.launch({channel:"chrome"});
+  const page=await browser.newPage({viewport:{width:360,height:850}}),errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const get=async p=>(await fetch(root+p)).json();
+  await page.goto(root+"/?projects=1");
+  await page.getByRole("link",{name:/Build a path from local files/}).click();
+  await page.locator("#folder").setInputFiles(project);
+  await page.waitForFunction(()=>!document.querySelector("#suggest").disabled);
+  await page.locator("#scanGoal").fill("Explain access policy");
+  await page.locator("#suggest").click();
+  const units=page.locator("[data-proposal]");
+  assert.equal(await units.count(),3);
+  assert.equal(await units.last().locator("[data-req]:checked").count(),2);
+  assert.match(await units.last().textContent(),/missing\.js/);
+  await units.last().locator("[data-title]").fill("My access decision");
+  await page.locator("#confirmPlan").click();
+  await page.locator("[data-unit]").first().waitFor();
+  const pathUrl=page.url(),id=new URL(pathUrl).searchParams.get("project"),route="/api/projects/"+id;
+  assert.equal((await get("/api/workspace")).sessions.length,0);
+  assert.equal(dispatched.length,0);
+  const selected=page.locator("[data-unit]").last();
+  const dialog=page.locator("dialog:has([data-allow])");
+  await selected.locator("[data-map]").click();
+  await dialog.waitFor();
+  const preview=JSON.parse(await dialog.locator("pre").textContent());
+  assert.match(preview.numberedSource,/policy\/access\.js/);
+  assert.match(preview.numberedSource,/policy\/limit\.js/);
+  assert.doesNotMatch(JSON.stringify(preview),/UNRELATED_MARKER|NEVER_READ_ENV|THIRD_PARTY|# Service desk/);
+  await dialog.locator("[data-cancel]").click();await page.locator("#error").waitFor();
+  assert.equal(dispatched.length,0);
+  await selected.locator("[data-map]").click();await dialog.waitFor();
+  await dialog.locator("[data-scope]").check();await dialog.locator("[data-allow]").click();
+  await page.getByRole("link",{name:"Back to project path"}).waitFor();
+  assert.equal(dispatched.length,2);assert.deepEqual(dispatched[0],preview);
+  const session=(await get(route)).units.at(-1).session;
+  assert.ok(session);assert.equal((await get("/api/workspace")).sessions.length,1);
+  await page.getByRole("link",{name:"Back to project path"}).click();
+  await page.getByRole("link",{name:"Check project files again"}).click();
+  writeFileSync(join(project,"policy/access.js"),files["policy/access.js"].replace(">=",">"));
+  await page.locator("#folder").setInputFiles(project);
+  await page.locator("#saveScan").click();
+  await page.getByRole("button",{name:"Map the revised excerpts"}).waitFor();
+  const observed=(await get(route)).units;
+  assert.equal(observed.at(-1).session,session);
+  assert.equal(observed.filter(u=>u.sourceReview).length,1);
+  await page.locator("[data-unit]").last().getByRole("link",{name:"Edit unit material"}).click();
+  await page.locator("#folder").setInputFiles(project);
+  await page.locator("[data-proposal]").waitFor();
+  assert.ok(await page.locator("[data-goal]").isEditable()===false);
+  await page.locator("#confirmPlan").click();
+  await page.locator("[data-unit]").last().waitFor();
+  await page.locator("#languagesMenu summary").click();
+  await page.locator("#languageSettings [data-ownit-interface]").selectOption("zh-CN");
+  await page.locator("#languagesMenu summary").click();
+  await page.getByRole("link",{name:"重新核对项目文件"}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=360));
+  assert.deepEqual(errors,[]);
+  console.log("PASS · folder to three editable units without sessions; two prerequisites; scoped mapping and cancellation; changed source retained original session; bilingual rescan.");
+} finally {
+  await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));rmSync(directory,{recursive:true,force:true});
+}

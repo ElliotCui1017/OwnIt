@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -81,6 +82,70 @@ test("short visits select a manageable ready decision across units while respect
   assert.equal(nextProjectUnit(path,true).key,"other");
   path[0].priorities=[null,null];
   assert.equal(nextProjectUnit(path,true).key,"downstream");
+});
+
+
+test("confirmed source versions hold stale evidence until a matching diff and a dependency review", async()=>{
+  const dir=mkdtempSync(join(tmpdir(),"ownit-source-versions-")),dbPath=join(dir,"test.sqlite");
+  const app=await start(dbPath);
+  try{
+    const j=JSON.parse(readFileSync(new URL("../experiments/continuity/journey.json",import.meta.url),"utf8"));
+    const part=(path,text)=>({path,hash:createHash("sha256").update(text).digest("hex"),start:1,end:text.split("\n").length,text});
+    const old=part("one/rules.txt",j.learned.source), revised=part(old.path,j.revised.source), other=part("two/rules.txt","The second desk uses a different rule.");
+    const unit=(key,parts,requires=[])=>({key,title:key,parts,requires,goal:j.learned.goal,missing:[]});
+    const p=await app.post("/api/projects",{name:"Operate both desks",plan:[unit("a",[old]),unit("b",[other]),unit("c",[other],["a","b"])]});
+    const path="/api/projects/"+p.id;
+    j.learned.id=(await app.get(path)).units[0].recipe.requestId;
+    j.diff.previousId=j.learned.id;
+    const fixture=new DatabaseSync(dbPath);
+    try{
+      for(const s of [j.learned,j.revised]){
+        s.name=old.path;
+        s.materials=[{label:old.path,start:1,end:s.source.split("\n").length}];
+        fixture.prepare("INSERT INTO sessions VALUES (?,?)").run(s.id,JSON.stringify(s));
+      }
+      fixture.prepare("INSERT INTO comparisons VALUES (?,?,?)").run(j.revised.id,j.learned.id,JSON.stringify(j.diff));
+    }finally{fixture.close();}
+    let state=await app.get(path);
+    const act=async(action,body)=>app.post(path,{action,stamp:state.stamp,...body});
+    const input=await act("prepare",{unit:"a"});
+    assert.ok(!input.resumeExact);
+    const separate=await app.post("/api/projects",{name:"Separate responsibility",plan:[unit("a",[old])]});
+    const separatePath="/api/projects/"+separate.id;
+    const separatePlan=await app.get(separatePath);
+    const separateInput=await app.post(separatePath,{action:"prepare",unit:"a",stamp:separatePlan.stamp});
+    assert.notEqual(separateInput.requestId,input.requestId);
+    await assert.rejects(app.post(separatePath,{action:"bind",unit:"a",requestId:separateInput.requestId,session:j.learned.id}));
+    state=await act("bind",{unit:"a",requestId:input.requestId,session:j.learned.id});
+    const stale=state.stamp;
+    state=await act("rescan",{rows:[{key:"a",parts:[revised]},{key:"b",parts:[other]},{key:"c",parts:[other]}]});
+    assert.ok(state.units[0].sourceReview && state.units[0].decisions[0].ref);
+    assert.ok(!state.units[1].sourceReview && state.units[2].dependencyReview);
+    await assert.rejects(app.post(path,{action:"acceptSources",stamp:stale,unit:"a"}));
+    await assert.rejects(act("reviewDependency",{unit:"c"}));
+    await assert.rejects(act("acceptSources",{unit:"a"}));
+    await assert.rejects(act("dependencies",{unit:"a",requires:["c"]}));
+    const current=await act("prepare",{unit:"a"});
+    await assert.rejects(act("bind",{unit:"a",requestId:current.requestId,session:j.learned.id}));
+    // Replay the measured successor under the new unit-specific request ID.
+    const replayDb=new DatabaseSync(dbPath);
+    try {
+      j.revised.id=current.requestId;j.diff.currentId=current.requestId;
+      replayDb.prepare("INSERT INTO sessions VALUES (?,?)").run(j.revised.id,JSON.stringify(j.revised));
+      replayDb.prepare("INSERT INTO comparisons VALUES (?,?,?)").run(j.revised.id,j.learned.id,JSON.stringify(j.diff));
+    }finally{replayDb.close();}
+    state=await act("bind",{unit:"a",requestId:current.requestId,session:j.revised.id});
+    assert.equal(state.units[0].observation.candidate,j.revised.id);
+    state=await act("revision",{unit:"a",previous:j.learned.id,session:j.revised.id});
+    assert.ok(!state.units[0].sourceReview);
+    assert.deepEqual(state.units[0].decisions.map(d=>d.action),["carry","recheck"]);
+    assert.equal(state.units[0].decisions[0].ref.id,j.learned.id);
+    state=await act("reviewDependency",{unit:"c"});
+    assert.ok(!state.units[2].sourceReview);
+    state=await act("rescan",{rows:[{key:"a",parts:[null]},{key:"b",parts:[other]},{key:"c",parts:[other]}]});
+    assert.equal(state.units[0].session,j.revised.id);
+    await assert.rejects(act("prepare",{unit:"a"}));
+  }finally{await app.close();rmSync(dir,{recursive:true,force:true});}
 });
 
 async function start(dbPath) {

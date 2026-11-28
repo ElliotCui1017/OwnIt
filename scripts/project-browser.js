@@ -1,22 +1,26 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { buildServer } from "../src/server.js";
 import { complete } from "../src/agentaus.js";
+import { remainingChecks } from "../src/teaching-boundary.js";
 import { projectChapters } from "../src/projects.js";
 
 const live = process.argv.includes("--live-tutor");
+const replay=process.argv.includes("--replay-boundary");
+let replayed=0;
 const receipt = {case:"OwnIt V1.9.1 public provider excerpt", language:"en", calls:0, answers:0};
-const output = new URL("../.local/project-tutor-"+Date.now()+".json",import.meta.url);
+const output = new URL("../.local/boundary-tutor-"+Date.now()+".json",import.meta.url);
 const chapter = projectChapters.get("project-v191-provider");
 const request = "What does finish_reason mean in the adapter? Explain using a different everyday example.";
 let approved;
 const server = buildServer({ask:async (instructions,data,schema) => {
-  assert.ok(live && approved && !receipt.calls);
+  assert.ok((live || replay) && approved && !receipt.calls && !replayed);
   assert.deepEqual(JSON.parse(JSON.stringify(data)),approved);
+  if(replay){replayed++;return JSON.parse(readFileSync(new URL("../experiments/boundary-tutor.json",import.meta.url),"utf8")).response;}
   mkdirSync(new URL("../.local/",import.meta.url),{recursive:true});
-  writeFileSync(new URL("../.local/project-tutor-dispatch.json",import.meta.url),JSON.stringify({output:output.pathname}),{flag:"wx"});
+  writeFileSync(new URL("../.local/boundary-tutor-dispatch.json",import.meta.url),JSON.stringify({output:output.pathname}),{flag:"wx"});
   receipt.calls++;
   writeFileSync(output,JSON.stringify({...receipt,status:"dispatching"}),{flag:"wx"});
   const start=performance.now();
@@ -66,17 +70,20 @@ try {
   const preview=page.locator("dialog:has([data-allow])");
   await preview.waitFor();
   const envelope=JSON.parse(await preview.locator("pre").textContent());
-  assert.deepEqual(envelope,{artifact:chapter.artifact.source,goal:chapter.artifact.goal,concept:chapter.map.concepts[0].title,
+  const guards=remainingChecks({},chapter.artifact.source,request);
+  assert.ok(guards.some(g=>g.quote.includes("message?.content")));
+  assert.deepEqual(envelope,{remainingChecks:guards,artifact:chapter.artifact.source,goal:chapter.artifact.goal,concept:chapter.map.concepts[0].title,
     anchor:chapter.artifact.source.split("\n")[chapter.map.concepts[0].sourceLine-1],request,prerequisites:[],discussion:[]});
   assert.equal(receipt.calls,0);
-  if(live){
+  if(live || replay){
     approved=envelope;
     await preview.locator("[data-allow]").click();
     await page.waitForFunction(()=>document.querySelector(".tutor .worked") || document.querySelector("#error"),null,{timeout:115000});
     receipt.error=await page.locator("#error").allTextContents();
+    receipt.boundaryVisible=await page.locator(".tutor .block pre").count()===1;
     receipt.accepted=await page.locator(".tutor .worked").count()===1;
-    writeFileSync(output,JSON.stringify(receipt,null,2));
-    assert.ok(receipt.accepted,receipt.error.join(" "));
+    if(live)writeFileSync(output,JSON.stringify(receipt,null,2));
+    assert.ok(receipt.accepted && receipt.boundaryVisible,receipt.error.join(" "));
   } else {
     await preview.locator("[data-cancel]").click();
     await page.locator("#error").waitFor();
@@ -113,7 +120,7 @@ try {
     assert.equal(await page.locator("[data-unit]").count(),1);
   }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({calls:receipt.calls,scope:"history=3, privacy=2, provider=3",accepted:receipt.accepted,tokens:receipt.tokens,ms:receipt.ms}));
+  console.log(JSON.stringify({calls:receipt.calls,replayed,scope:"history=3, privacy=2, provider=3",accepted:receipt.accepted,tokens:receipt.tokens,ms:receipt.ms}));
 } finally {
   await browser?.close();
   server.closeAllConnections();

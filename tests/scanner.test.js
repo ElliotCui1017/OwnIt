@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {inventory,suggest,allowedPath} from "../public/project-scan.js";
+import {projectChapters} from "../src/projects.js";
+import {coach} from "../src/coaching.js";
+import {analyze} from "../src/learning.js";
+
+test("excluded paths are skipped before reading and ambiguous multi-file identities are held",async()=>{
+  const files=Object.entries({"main.js":"import './a/rules.js';\nimport './gone.js';","a/rules.js":"export const limit=2;","b/rules.js":"export const limit=3;",
+    ".git/file.js":"skip","settings.py":"skip","application-prod.yml":"skip","deploy/service.yaml":"skip","nested/.env":"skip","node_modules/p/index.js":"skip","build/app.js":"skip",
+    "notes.md":'password="EXAMPLE_VALUE_12345678"'}).map(([path,text])=>({webkitRelativePath:"root/"+path,name:path.split("/").at(-1),size:text.length,
+      arrayBuffer(){assert.ok(allowedPath(path));return new TextEncoder().encode(text);}}));
+  const selected=await inventory(files,true);
+  assert.deepEqual(selected.records.map(f=>f.path),["a/rules.js","b/rules.js","main.js"]);
+  assert.deepEqual(selected.records[2].refs,["a/rules.js"]);
+  assert.deepEqual(selected.records[2].missing,["./gone.js"]);
+  assert.ok(selected.records.every(f=>f.hash.length===64));
+  const flat=await inventory(files.slice(0,3));
+  assert.equal(flat.skipped.duplicate,2);assert.deepEqual(flat.records.map(f=>f.path),["main.js"]);
+  const plan=suggest(selected.records,"Explain limit");
+  assert.ok(plan.length<=3 && plan.length>0);
+  assert.ok(plan.every(u=>u.parts.length<=4 && u.parts.every(p=>p.text.length<=12000)));
+});
+
+test("historical tutor oversimplification is withheld; the measured counterexample binds to the complete source guard",async()=>{
+  const chapter=projectChapters.get("project-v191-provider");
+  const s=await analyze(chapter.artifact,()=>chapter.map);
+  const input={index:0,request:"What does finish_reason mean in the adapter? Explain using a different everyday example."};
+  const response=file=>JSON.parse(readFileSync(new URL("../experiments/"+file,import.meta.url),"utf8")).response;
+  const old=response("project-tutor.json"), next=response("boundary-tutor.json");
+  await assert.rejects(coach(s,input,()=>old),/remaining source condition/);
+  assert.equal(s.concepts[0].coaching,undefined);
+  await assert.rejects(coach(s,input,()=>({...next,sourceQuote:next.sourceQuote+" invented"})),/incomplete explanation/);
+  await assert.rejects(coach(s,input,()=>({...next,counterexample:{...next.counterexample,line:1}})),/remaining source condition/);
+  let calls=0;
+  await coach(s,input,(_instructions,data)=>{calls++;assert.ok(data.remainingChecks.some(c=>c.line===next.counterexample.line));return next;});
+  assert.equal(calls,1);
+  const [lesson]=s.concepts[0].coaching;
+  assert.equal(lesson.sourceQuote,next.sourceQuote);
+  assert.match(lesson.boundary.quote,/!choice.message.content.trim/);
+  assert.ok(s.source.includes(lesson.boundary.quote));
+  assert.equal(s.concepts[0].history.length,0);
+});

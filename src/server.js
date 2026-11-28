@@ -32,6 +32,8 @@ const assets = new Map(
     "/material-input.js": ["material-input.js","text/javascript"],
     "/sharing.js": ["sharing.js","text/javascript"],
     "/app.js": ["app.js", "text/javascript"],
+    "/project-scan.js": ["project-scan.js","text/javascript"],
+    "/scan-view.js": ["scan-view.js","text/javascript"],
     "/project-view.js": ["project-view.js", "text/javascript"],
     "/languages.js": ["languages.js", "text/javascript"],
     "/messages-zh.js": ["messages-zh.js", "text/javascript"],

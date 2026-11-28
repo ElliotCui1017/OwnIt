@@ -61,4 +61,6 @@ jobs:
       - run: npm run test:browser:v14
       - run: npm run test:browser:v18
       - name: Project paths, source selection and consent
-        run: node scripts/project-browser.js
+        run: node scripts/project-browser.js --replay-boundary
+      - name: Local folder import, per-unit consent and revision scope
+        run: node scripts/scan-browser.js

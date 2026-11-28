@@ -9,7 +9,7 @@ $paths = @('.gitignore','.env.example','README.md','CONTRIBUTING.md','package.js
   'src','public','study','tests','scripts','experiments')
 $reviewerDocs = @('docs/DEMO.md','docs/SHOWCASE.md','docs/PRODUCT-ACCEPTANCE.md',
   'docs/EXTERNAL-TRIAL.md','docs/FEEDBACK.txt','docs/FEEDBACK.zh-CN.txt','docs/PROJECT-UPDATE.md',
-  'docs/BILINGUAL-VALIDATION.md','docs/LANGUAGES.md','docs/V19-RELEASE.md','docs/V191-RELEASE.md','docs/PROJECT-PATHS.md','docs/try/index.html')
+  'docs/BILINGUAL-VALIDATION.md','docs/LANGUAGES.md','docs/V19-RELEASE.md','docs/V191-RELEASE.md','docs/PROJECT-PATHS.md','docs/PROJECT-IMPORT.md','docs/try/index.html')
 $docs = @(git -C $repo ls-tree --name-only -r $commit -- 'docs' |
   Where-Object { $_ -in $reviewerDocs -or $_ -match '^docs/[^/]+\.json$' })
 $paths += @(git -C $repo ls-tree --name-only $commit -- 'demo' 'README.zh-CN.md')

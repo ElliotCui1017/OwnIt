@@ -1,0 +1,26 @@
+{
+  "case": "OwnIt V1.9.1 public provider excerpt",
+  "language": "en",
+  "calls": 1,
+  "answers": 0,
+  "model": "agentaus",
+  "tokens": 5619,
+  "finish": "stop",
+  "response": {
+    "counterexample": {
+      "consequence": "The request is rejected with the message 'Agentaus returned an empty assessment. Your previous work is saved.'",
+      "line": 48,
+      "situation": "A student submits a short essay for grading. The model finishes normally (finish_reason is 'stop'), but the returned content is an empty string."
+    },
+    "example": "A student submits a short essay for grading. The model finishes normally (finish_reason is 'stop'), but the returned content is an empty string. The adapter rejects it with 'Agentaus returned an empty assessment. Your previous work is saved.'",
+    "explanation": "finish_reason is a field in the model's response that tells the adapter why the model stopped generating. If it is 'length', the model hit the token limit and the output is incomplete. If it is 'stop', the model finished normally. The adapter only accepts 'stop' and rejects any other reason, such as 'length' or 'content_filter', as an incomplete assessment.",
+    "foundation": "finish_reason indicates why the model stopped generating.",
+    "sourceQuote": "if (choice?.finish_reason === \"length\")\n      throw invalidOutput(\"Agentaus reached the response token limit. Try a shorter excerpt or answer.\");"
+  },
+  "ms": 3122,
+  "error": [
+    "导师只返回了部分讲解。您的提问仍保留。"
+  ],
+  "boundaryVisible": false,
+  "accepted": false
+}

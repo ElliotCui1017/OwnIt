@@ -5,6 +5,7 @@ import {
   outcome,
   reference,
 } from "./study-panels.js";
+import { scanView } from "./scan-view.js";
 import { projectLink, projectView } from "./project-view.js";
 import { comparisonHelp, currentHelp, promptFor } from "./checks.js";
 import { focusPanel, learningSummary, tutorPanel } from "./learning-view.js";
@@ -839,6 +840,7 @@ ${
       <div class="actions">
         <button class="minor" data-hint="Explain the basic idea in everyday words.">${ui("Start with the basics")}</button>
         <button class="minor" data-hint="Show me a smaller, different example, one step at a time.">${ui("Show a small example")}</button>
+        <button class="minor" data-hint="Which remaining condition could change the result? Show a counterexample and cite the source.">${ui("Check an exception")}</button>
         <button class="minor" id="termPrompt">${ui("Unpack a term or sentence")}</button>
       </div>
       <p class="hint">${ui("You can ask in Chinese or English. Keep the technical term or sentence as written so you can find it again in the source.")}</p>
@@ -947,7 +949,9 @@ function showReturn(data,trial=false){
   main.innerHTML=returnView(data,html,trial,lastWork());
   bindVisitChoice(()=>showReturn(data,trial));
 }
-if (initialLocation.has("project") || initialLocation.has("projects")) {
+if(initialLocation.has("scan") || initialLocation.has("rescan")) {
+  scanView({main,api,html,submit,params:initialLocation}).catch(e=>errorbox(e.message));
+} else if (initialLocation.has("project") || initialLocation.has("projects")) {
   projectView({main,api,html,submit,params:initialLocation}).catch(e=>errorbox(e.message));
 } else if(initialLocation.get("return")==="1"){
   document.title=ui("Return to your work · OwnIt");
@@ -980,6 +984,7 @@ if (initialLocation.has("project") || initialLocation.has("projects")) {
     if(initialLocation.get("revisit")==="1" && saved.revisits?.[selected]?.reference && !answers.get(draftFor(saved,selected)))
       saved=await api("/api/sessions/"+requested,{revision:saved.revision,index:selected,action:"revisit"});
     openSession(saved,selected,true);
+    if (revisionSource && initialLocation.get("compareRevision")==="1") $("#continuity")?.click();
     if (evidenceAnchor) {
       const entry=document.getElementById("attempt-"+evidenceAnchor[1]);
       if (entry) {

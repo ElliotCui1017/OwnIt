@@ -8,6 +8,7 @@ const documents = [
   "CONTRIBUTING.md",
   "docs/BILINGUAL-VALIDATION.md",
   "docs/PROJECT-PATHS.md",
+  "docs/PROJECT-IMPORT.md",
   "docs/LANGUAGES.md",
   "docs/V19-RELEASE.md",
   "docs/V191-RELEASE.md",

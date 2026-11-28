@@ -16,7 +16,7 @@ export function focusPanel(node, goal, e, continuity) {
 export function tutorPanel(node, e, checking) {
   const turns = node.coaching ?? [];
   const last = turns.at(-1);
-  const turn = t => `<blockquote>${e(t.request)}</blockquote><p>${e(t.explanation)}</p><p class="worked">${e(t.example)}</p>${t.sourceQuote ? ("<details><summary>" + ui("Source used by the tutor") + "</summary><blockquote>") + e(t.sourceQuote) + '</blockquote></details>' : ""}`;
+  const turn = t => `<blockquote>${e(t.request)}</blockquote><p>${e(t.explanation)}</p><p class="worked">${e(t.example)}</p>${t.boundary?`<section class="block"><strong>${ui("Check a case where the first condition passes")}</strong><p>${e(t.boundary.situation)} ${e(t.boundary.consequence)}</p><small>${ui("Source line")} ${t.boundary.line}</small><pre class="anchor">${e(t.boundary.quote)}</pre></section>`:""}${t.sourceQuote ? ("<details><summary>" + ui("Source used by the tutor") + "</summary><blockquote>") + e(t.sourceQuote) + '</blockquote></details>' : ""}`;
   return `<section class="tutor"><div class="row"><h3>${ui("Work it through")}</h3><button id="askTutor" class="secondary">${last ? ui("Ask a follow-up") : ui("Help me understand")}</button></div>
     ${checking ? "<p>"+(last?ui("Earlier explanations are saved."):ui("You can start with an explanation or a worked example."))+"</p>" : last ? turn(last) : ("<p>" + ui("Ask about an unfamiliar word or work through a smaller example before answering.") + "</p>")}
     ${!checking && turns.length > 1 ? ("<details><summary>" + ui("Earlier explanations (")) + (turns.length - 1) + ')</summary>' + turns.slice(0,-1).map(turn).join("") + '</details>' : ""}</section>`;

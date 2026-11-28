@@ -14,7 +14,7 @@ function remove(properties, required, key) {
 }
 
 const learnerProse = new Set(["finding", "needed", "summary", "why", "impact", "effortReason",
-  "interpretation", "explanation", "example", "rationale", "lesson", "basis", "question",
+  "interpretation", "situation", "consequence", "explanation", "example", "rationale", "lesson", "basis", "question",
   "transferQuestion", "reason", "boundary", "principle", "change"]);
 const requiredTeaching = new Set(["finding", "summary", "explanation", "example", "rationale", "lesson", "question"]);
 
