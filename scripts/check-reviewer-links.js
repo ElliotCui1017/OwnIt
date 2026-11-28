@@ -7,6 +7,7 @@ const documents = [
   "README.zh-CN.md",
   "CONTRIBUTING.md",
   "docs/BILINGUAL-VALIDATION.md",
+  "docs/PROJECT-PATHS.md",
   "docs/LANGUAGES.md",
   "docs/V19-RELEASE.md",
   "docs/V191-RELEASE.md",

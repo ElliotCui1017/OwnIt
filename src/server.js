@@ -16,6 +16,7 @@ import { orderActions,treatmentLabels } from "../public/priority.js";
 import { assemble } from "./materials.js";
 import { sharingGate } from "./sharing.js";
 import { codeStudy } from "./code-study.js";
+import { projectChapters, projectStore } from "./projects.js";
 import { applicationCheck,prepareSuppliedCase } from "./application.js";
 import { compare, earlierWorks, resolveComparison, profile } from "./continuity.js";
 
@@ -31,6 +32,7 @@ const assets = new Map(
     "/material-input.js": ["material-input.js","text/javascript"],
     "/sharing.js": ["sharing.js","text/javascript"],
     "/app.js": ["app.js", "text/javascript"],
+    "/project-view.js": ["project-view.js", "text/javascript"],
     "/languages.js": ["languages.js", "text/javascript"],
     "/messages-zh.js": ["messages-zh.js", "text/javascript"],
     "/i18n.js": ["i18n.js", "text/javascript"],
@@ -131,6 +133,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       ...(info.some(n=>n.reference || n.results.length) ? {revisits:info} : {})};
   };
   const busy = new Set();
+  const projects = projectStore(db, readOptional, diffFor);
   const draining=()=>Boolean(process.env.OWNIT_CONTROL && existsSync(fileURLToPath(
     new URL("drain-"+process.pid,pathToFileURL(process.env.OWNIT_CONTROL+"/")))));
   const gate=sharingGate();
@@ -151,6 +154,9 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       if (!allowed.includes(req.headers.host))
         throw new AppError(403, "Use the local OwnIt address.");
       const path = req.url.split("?")[0];
+      const projectRoute = path.match(/^\/api\/projects(?:\/(ownit|[0-9a-f-]{36}))?$/);
+      if (projectRoute && req.method === "GET")
+        return json(200, projectRoute[1] ? projects.view(projectRoute[1]) : projects.list());
       if(path==="/api/health" && req.method==="GET"){
         return json(200,{product:"OwnIt",release:process.env.OWNIT_RELEASE??null,busy:busy.size,draining:draining()});
       }
@@ -268,6 +274,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
         return json(200,{received:true});
       }
       if(draining())throw new AppError(503,"The local service is switching releases. Your saved work is available after restart.");
+      if (projectRoute) return json(200, projects.change(projectRoute[1], input));
       if(logRoute){
         saveFocus(db,readSession(logRoute[1]),input);
         return json(200,{saved:true});
@@ -300,7 +307,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       try {
         if (!match) {
           if(input.codeStudy!==undefined){
-            const chapter=codeStudy.get(input.codeStudy);
+            const chapter=codeStudy.get(input.codeStudy) ?? projectChapters.get(input.codeStudy);
             if(!chapter) throw new AppError(400,"Choose an available source excerpt.");
             const find=db.prepare("SELECT data FROM sessions WHERE json_extract(data,'$.codeStudy')=? ORDER BY rowid LIMIT 1");
             const existing=find.get(chapter.key);

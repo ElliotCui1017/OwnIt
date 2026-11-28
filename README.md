@@ -4,9 +4,13 @@
 
 [Screening snapshot · V1.8.1](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
 
-[V1.9.1 release notes](docs/V191-RELEASE.md) · [Language support](docs/LANGUAGES.md)
+[V1.10.0 project paths and evidence](docs/PROJECT-PATHS.md) · [Language support](docs/LANGUAGES.md)
 
 OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assisted work can do and what you can explain, predict or safely change. Bring a function, analysis or decision memo and say what you are responsible for. Learn the decision that matters, leave a check for work you delegate, and stop when your evidence covers your goal. When the work changes, reopen the original answer and see which decisions need a fresh check.
+
+## Learn the OwnIt project
+
+In the running app, open **Projects → Learn the OwnIt project**. Start with the path of an import, then choose the responsibility you want to take on. Six units link public source lines to individual questions, sessions and evidence. You can also group your own saved work into a local path. [Open the local project](http://127.0.0.1:4328/?project=ownit) · [Source, experiments and limitations](docs/PROJECT-PATHS.md)
 
 ## Start with the three-minute demo
 
@@ -14,7 +18,7 @@ Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use 
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.9.1](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.9.1.zip)
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.10.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.10.0.zip)
 
 ```sh
 npm start

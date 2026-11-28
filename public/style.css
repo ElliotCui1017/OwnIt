@@ -135,6 +135,7 @@ nav {
   padding: 0 4px;
   border-radius: 0;
 }
+a.nav { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .nav:hover,
 .nav.active {
   color: var(--green);
@@ -1133,6 +1134,9 @@ details pre {
   .study-tools > .actions { margin-top: 12px; justify-content: flex-start; }
   .study-tools > .actions > button { padding: 8px 10px; font-size: 12px; }
 }
+.project-path { overflow-wrap: anywhere; }
+.project-path select { width: 100%; max-width: 100%; }
+.project-path li { margin: .65em 0; }
 .study-content .anchor { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width:700px) { .study-grid .study-content { grid-row: 1; } .study-grid { min-width:0; } .study-content { min-width:0; } }
 #prediction { display: block; width: 100%; margin: .4rem 0 .9rem; }

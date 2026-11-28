@@ -1,0 +1,18 @@
+{
+  "case": "OwnIt V1.9.1 public provider excerpt",
+  "language": "en",
+  "calls": 1,
+  "answers": 0,
+  "model": "agentaus",
+  "tokens": 5392,
+  "finish": "stop",
+  "response": {
+    "example": "Imagine you ask a friend to write a 500-word summary of a book. If they stop at 500 words because that's the limit you set, that's like finish_reason: \"length\". If they finish the summary naturally and say 'done', that's like finish_reason: \"stop\". The adapter checks which reason the model gave to decide if the response is complete or if it hit a limit.",
+    "explanation": "In the adapter, finish_reason is a field in the model's response that tells why the model stopped generating. If it's \"length\", the model hit the token limit, so the adapter throws an error saying the response was cut off. If it's \"stop\", the model finished naturally, and the adapter accepts the response. If it's anything else or if there are tool calls, the adapter treats it as an incomplete assessment.",
+    "foundation": "finish_reason indicates why the model stopped generating.",
+    "sourceQuote": "if (choice?.finish_reason === \"length\")"
+  },
+  "ms": 2714,
+  "error": [],
+  "accepted": true
+}

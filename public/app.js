@@ -5,6 +5,7 @@ import {
   outcome,
   reference,
 } from "./study-panels.js";
+import { projectLink, projectView } from "./project-view.js";
 import { comparisonHelp, currentHelp, promptFor } from "./checks.js";
 import { focusPanel, learningSummary, tutorPanel } from "./learning-view.js";
 import { goalEvidence, targetOf, targets } from "./targets.js";
@@ -25,7 +26,7 @@ import {
 import { returnView, evidenceSummary, visitTimer, visitView } from "./return-view.js";
 import { showTransferReplay } from "./transfer-replay.js";
 import { showChangeReplay } from "./change-replay.js";
-import { materialEditor,sourceReferences } from "./material-input.js";
+import { fileExcerpt,materialEditor,sourceReferences } from "./material-input.js";
 import { readSharedResponse } from "./sharing.js";
 import { bindContinuity, profileView } from "./continuity-view.js";
 import { languageControls, learningLanguage, learningLanguageControl, localTaskText, startLocalization, translate, ui, uiError } from "./i18n.js";
@@ -57,6 +58,10 @@ const goals = [
   "Set my own goal",
 ];
 const initialLocation = new URLSearchParams(location.search);
+const evidenceAnchor = location.hash.match(/^#attempt-(\d+)$/);
+const pathId = initialLocation.get("path");
+const pathFocus = initialLocation.get("focus") ?? "";
+const pathQuery = pathId ? "&" + new URLSearchParams({path:pathId, focus:pathFocus}) : "";
 const priorKind = initialLocation.get("kind")==="artifact" ? "artifact" : "version";
 let revisionSource = initialLocation.get("previous");
 let importKey, draft;
@@ -281,7 +286,7 @@ function landing() {
   history.replaceState(
     null,
     "",
-    initialLocation.get("trial") === "1" ? "/?trial=1" : initialLocation.get("import") === "1" ? "/?import=1"+(initialLocation.get("context")==="ownit"?"&context=ownit":"")+(trackImport?"&track=1":"")+(revisionSource ? "&previous="+encodeURIComponent(revisionSource)+"&kind="+priorKind : "") : "/",
+    initialLocation.get("trial") === "1" ? "/?trial=1" : initialLocation.get("import") === "1" ? "/?import=1"+(initialLocation.get("context")==="ownit"?"&context=ownit":"")+(trackImport?"&track=1":"")+(revisionSource ? "&previous="+encodeURIComponent(revisionSource)+"&kind="+priorKind : "") + pathQuery : "/",
   );
   const scope = revisionSource ? priorKind + "/" + revisionSource :
     initialLocation.get("trial")==="1" ? "trial" : initialLocation.get("context")==="ownit" ? "ownit-source" : "new";
@@ -322,7 +327,7 @@ function landing() {
   const materials=materialEditor($("#materialEditor"), draft.related, related => {
     draft.related = related;
     saveImportDraft();
-  });
+  }, errorbox);
   const code = $("#source"),
     filename = $("#filename"),
     custom = $("#custom");
@@ -404,15 +409,8 @@ function landing() {
     if (!file || pending) return;
     lock(true);
     try {
-      if (file.size > 48000)
-        throw Error(ui("Choose a text excerpt of up to 12,000 characters."));
-      const content = await file.text();
-      if (
-        content.length > 12000 ||
-        content.includes("\0") ||
-        content.includes("\uFFFD")
-      )
-        throw Error(ui("Choose a UTF-8 text file of up to 12,000 characters."));
+      const content = await fileExcerpt(file);
+      if (content === null) return;
       code.value = content;
       filename.value = file.name.slice(0, 100);
       sync();
@@ -687,7 +685,7 @@ function study() {
   history.replaceState(
     null,
     "",
-    "/?session=" + encodeURIComponent(session.id) + "&concept=" + index,
+    "/?session=" + encodeURIComponent(session.id) + "&concept=" + index + pathQuery,
   );
   const excerpt = session.exercise === "ownit"
     ? session.source.split("\n").slice(Math.max(0, n.sourceLine - 5), n.sourceLine + 5).join("\n")
@@ -700,7 +698,7 @@ function study() {
   const artifactSummary = session.materials
     ? `<p>${ui("Materials used to map decisions for your goal")}</p><ul>${session.materials.map(material => `<li>${html(material.label)}</li>`).join("")}</ul><p>${ui("Inspect each decision’s source basis below.")}</p>`
     : `<p>${html(session.summary)}</p>`;
-  main.innerHTML = `<section class="study-head"><div><h1>${html(session.name)}</h1><details class="artifact-summary"><summary>${ui("Artifact summary")}</summary>${artifactSummary}</details><div class="study-meta"><span>◎ ${html(session.goal)}</span>${session.codeStudy ? ("<a href=\"/?self=1\">" + ui("Back to the OwnIt source path") + "</a>") : ""}</div></div><details class="map-detail"><summary>${ui("See decision dependencies")}</summary>${dependencyDiagram(nodes, index, html, session.goal)}</details></section>
+  main.innerHTML = `<section class="study-head"><div><h1>${html(session.name)}</h1><details class="artifact-summary"><summary>${ui("Artifact summary")}</summary>${artifactSummary}</details><div class="study-meta"><span>◎ ${html(session.goal)}</span>${pathId || session.codeStudy?.startsWith("project-v191-") ? `<a href="${html(projectLink(pathId ?? "ownit",pathFocus))}">${ui("Back to project path")}</a>` : session.codeStudy ? ("<a href=\"/?self=1\">" + ui("Back to the OwnIt source path") + "</a>") : ""}</div></div><details class="map-detail"><summary>${ui("See decision dependencies")}</summary>${dependencyDiagram(nodes, index, html, session.goal)}</details></section>
 <div class="section-title study-tools"><div><h2>${ui("Your decisions")}</h2>${next>=0 ? visitChoice() : ""}<p>${next < 0 ? ui("You can stop here for this goal.") : (ui("Next for your goal ·") + " ") + html(nodes[next].title) + (next !== index ? ` <button class="minor" data-node="${next}">${ui("Open decision")}</button>` : "")}</p></div><div class="actions"><button class="secondary" id="continuity">${session.continuity ? ui("View saved comparison") : ui("Compare with earlier work")}</button><button class="secondary" id="summary">${ui("My learning summary")}</button><button class="secondary" id="changeGoal">${ui("Review goal")}</button><button class="secondary" id="new">${ui("+ New artifact")}</button></div></div>
 ${session.tracking ? ("<div class=\"actions\"><button class=\"minor\" id=\"timeVisit\">" + ui("Start focus timer") + "</button><button class=\"minor\" id=\"visitRecord\">" + ui("Visit record") + "</button></div>") : ""}
 ${trial ? ("<section class=\"trial-banner row\"><p><b>" + ui("Personal trial") + "</b> · ") + trialStep + '</p><button id="debrief" class="secondary">' + (trial.debrief ? ui("Review debrief") : ui("Record observations")) + "</button></section>" : ""}
@@ -726,7 +724,7 @@ ${
         .reverse()
         .map(
           (h, offset) =>
-            `<article class="evidence">
+            `<article class="evidence" id="attempt-${n.history.length - 1 - offset}" tabindex="-1">
               <div class="row">${stateBadge(assessedState(h))}<small>${html(ui(h.coached ? "Practice with help" : h.task.kind))} · ${html(new Date(h.at).toLocaleDateString())}</small></div>
               <p>${html(h.task.context)} ${html(h.task.question)}</p>
               <blockquote>${html(h.answer)}</blockquote><p>${html(h.rationale)}</p>${outcome(h, html)}<small>${html(ui(evidenceName(h)))}</small>${reference(h, html)}
@@ -920,7 +918,7 @@ async function startSelfStudy() {
   const chapters=await api("/api/code-study");
   document.title = ui("Learn OwnIt with OwnIt");
   main.innerHTML = `<section class="panel study-content">
-    <h1>${ui("Learn OwnIt with OwnIt")}</h1>
+    <h1>${ui("Learn OwnIt with OwnIt")}</h1><p><a class="secondary" href="/?project=ownit">${ui("Learn the OwnIt project")} →</a></p>
     <p>${ui("Trace how the real project decides what you still need to learn. Start with the earlier queue, open the revision to compare it, then study what a later check can establish.")}</p>
     <label><input type="checkbox" id="studyTrack"> ${ui("Keep a local visit record for new source sessions.")}</label>
     ${chapters.map(c=>`<section class="block"><h3>${html(c.name)}</h3><small>${html(c.version)} · ${html(c.commit)} · ${html(c.file)} · ${html(c.symbol)}</small><p>${html(c.intro)}</p><button class="secondary" data-chapter="${html(c.key)}" ${!c.id && c.previous && !chapters.find(p=>p.key===c.previous)?.id?"disabled":""}>${c.id?"Continue":"Open"} ${ui("this excerpt")}</button></section>`).join("")}
@@ -949,7 +947,9 @@ function showReturn(data,trial=false){
   main.innerHTML=returnView(data,html,trial,lastWork());
   bindVisitChoice(()=>showReturn(data,trial));
 }
-if(initialLocation.get("return")==="1"){
+if (initialLocation.has("project") || initialLocation.has("projects")) {
+  projectView({main,api,html,submit,params:initialLocation}).catch(e=>errorbox(e.message));
+} else if(initialLocation.get("return")==="1"){
   document.title=ui("Return to your work · OwnIt");
   api("/api/return").then(data=>{showReturn(data,true);}).catch(e=>errorbox(e.message));
 } else if (initialLocation.get("transfer")==="1") {
@@ -980,6 +980,14 @@ if(initialLocation.get("return")==="1"){
     if(initialLocation.get("revisit")==="1" && saved.revisits?.[selected]?.reference && !answers.get(draftFor(saved,selected)))
       saved=await api("/api/sessions/"+requested,{revision:saved.revision,index:selected,action:"revisit"});
     openSession(saved,selected,true);
+    if (evidenceAnchor) {
+      const entry=document.getElementById("attempt-"+evidenceAnchor[1]);
+      if (entry) {
+        entry.closest("details").open=true;
+        history.replaceState(null,"",location.search+evidenceAnchor[0]);
+        entry.focus();
+      }
+    }
   }).catch(e=>errorbox(e.message));
 } else {
   landing();
@@ -999,6 +1007,10 @@ if(initialLocation.get("return")==="1"){
           if (priorKind==="version" && !$("#filename").value) {
             $("#filename").value = previous.name;
             $("#filename").dispatchEvent(new Event("input"));
+          }
+          if(priorKind==="version" && previous.codeStudy?.startsWith("project-v191-") && !$("#source").value){
+            $("#source").value=previous.source;
+            $("#source").dispatchEvent(new Event("input"));
           }
           if(priorKind==="version" && previous.materials)$("#source").dispatchEvent(new CustomEvent("ownit-revision",{detail:previous}));
           if (!$("#custom").value && $('input[name="goal"]:checked').value===goals.at(-1)) {

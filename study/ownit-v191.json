@@ -1,0 +1,243 @@
+{
+  "commit": "ba563676efe1b44d13ed879db5e7c76ce39882cd",
+  "units": [
+    {
+      "key": "architecture",
+      "requires": [],
+      "title": "Trace an import",
+      "intro": "Follow the excerpt from the browser to the local Node server. Locate the call that builds the map and the SQLite write that makes it available on a later visit.",
+      "decisions": [
+        {
+          "title": "Selection at import",
+          "anchor": "source: draft.source",
+          "question": "A second source is present but unchecked. Which fields does the browser pass into the import, and where does that selection happen?"
+        },
+        {
+          "title": "Saving a mapped decision",
+          "anchor": "db.prepare(\"INSERT INTO sessions VALUES",
+          "question": "If analysis throws before returning a map, which later steps in this handler are reached? Trace what the next visit could reopen."
+        }
+      ],
+      "parts": [
+        {
+          "file": "public/app.js",
+          "start": 438,
+          "end": 455,
+          "text": "    const input = {\n      name: draft.name.trim() || \"Untitled work\",\n      source: draft.source, related:materials.selected(),\n      goal: draft.goal,\n      trial: !!$(\"#shareTrial\"),\n      track:!!$(\"#trackImport\")?.checked, resumeExact:!$(\"#shareTrial\"), previousId:revisionSource, relationship:priorKind,\n      shareConfirmed: $(\"#shareTrial\")?.checked ?? false,\n    };\n    const fingerprint = JSON.stringify(input);\n    if (importAttempt?.fingerprint !== fingerprint)\n      importAttempt = { fingerprint, id: crypto.randomUUID() };\n    submit(e.currentTarget, ui(\"Mapping decisions…\"), async () => {\n      const result = await api(\"/api/sessions\", {\n        ...input,\n        requestId: importAttempt.id,\n      });\n      clearImportDraft();\n      openSession(result, -1, true);"
+        },
+        {
+          "file": "src/server.js",
+          "start": 78,
+          "end": 82,
+          "text": "export function buildServer({ dbPath = \":memory:\", ask:provider = complete, offlineReplay=false } = {}) {\n  const db = new DatabaseSync(dbPath);\n  db.exec(\n    \"CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, data TEXT NOT NULL)\",\n  );"
+        },
+        {
+          "file": "src/server.js",
+          "start": 287,
+          "end": 298,
+          "text": "      const ask=async(...args)=>{\n        if (provider === complete && !configured())\n          throw new AppError(503, \"Connect Agentaus in the OwnIt source folder and restart the local server. Your draft stays in this tab.\");\n        if(reviewSharing){\n          if(req.headers[\"x-ownit-preview\"]!==\"1\")throw new AppError(428,\"Use the local sharing preview before sending material to Agentaus.\");\n          await gate.authorize(res,args[1],args[2],headers,importScope,requestedLanguage);\n        }\n        if(res.destroyed)throw new AppError(409,\"Sharing stopped when this connection closed.\");\n        const start=performance.now();\n        measurement.calls++;\n        try {return await (provider === complete ? complete(args[0],args[1],args[2],undefined,language) : provider(...args));}\n        finally {measurement.ms+=performance.now()-start;}"
+        },
+        {
+          "file": "src/server.js",
+          "start": 378,
+          "end": 394,
+          "text": "          const session = await analyze(\n            artifact,\n            starter ? () => starter.map : ask,\n          );\n          if (guided) session.guided = true;\n          if (starter) {\n            session.exercise = exercise;\n            session.concepts[0].nextTask = predictionTask(exercise, 0, 0).task;\n          }\n          if (trial) session.trial = { started: new Date().toISOString() };\n          session.id = id;\n          if(trackingId) session.tracking=true;\n          db.prepare(\"INSERT INTO sessions VALUES (?,?)\").run(\n            session.id,\n            JSON.stringify(session),\n          );\n          return json(201, session);"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "requires": [
+        "architecture"
+      ],
+      "title": "Review sharing consent",
+      "intro": "A preview holds the exact request on the local server. Follow one consent decision through scope checking, mapping and expiry.",
+      "decisions": [
+        {
+          "title": "Holding a request",
+          "anchor": "await gate.authorize",
+          "question": "A tutor request reaches the server. The learner closes the preview. Trace the path to the provider call and explain the outcome."
+        },
+        {
+          "title": "Boundaries of a map grant",
+          "anchor": "grant.serialized===serialized",
+          "question": "An import was approved for a source check and a map. The goal text changes before mapping. What happens to that permission, and which condition decides?"
+        }
+      ],
+      "parts": [
+        {
+          "file": "src/server.js",
+          "start": 287,
+          "end": 298,
+          "text": "      const ask=async(...args)=>{\n        if (provider === complete && !configured())\n          throw new AppError(503, \"Connect Agentaus in the OwnIt source folder and restart the local server. Your draft stays in this tab.\");\n        if(reviewSharing){\n          if(req.headers[\"x-ownit-preview\"]!==\"1\")throw new AppError(428,\"Use the local sharing preview before sending material to Agentaus.\");\n          await gate.authorize(res,args[1],args[2],headers,importScope,requestedLanguage);\n        }\n        if(res.destroyed)throw new AppError(409,\"Sharing stopped when this connection closed.\");\n        const start=performance.now();\n        measurement.calls++;\n        try {return await (provider === complete ? complete(args[0],args[1],args[2],undefined,language) : provider(...args));}\n        finally {measurement.ms+=performance.now()-start;}"
+        },
+        {
+          "file": "src/sharing.js",
+          "start": 33,
+          "end": 67,
+          "text": "    },\n    async authorize(res,data,schema,headers,importScope,learningLanguage){\n      if(res.destroyed)throw new AppError(409,\"The preview was closed.\");\n      const serialized=JSON.stringify(data);\n      if(/-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|\\b(?:sk-[\\w-]{20,}|gh[pousr]_[A-Za-z0-9]{24,})|\\b(?:password|api[_-]?key|secret[_-]?key)\\s*[:=]\\s*[\\\\\"']+[A-Za-z0-9_+/=-]{12,}/i.test(serialized))\n        throw new AppError(400,\"The local check found a credential-like value. Remove it from the material and try again.\");\n      const warnings=[];\n      if(/[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}/.test(serialized))warnings.push(\"Possible email address\");\n      // One grant is confined to this POST and its exact user-data envelope.\n      if(importScope?.id){\n        const grant=grants.get(importScope.id);\n        grants.delete(importScope.id);\n        if(grant?.stopped)throw new AppError(409,\"Sharing stopped before mapping.\");\n        if(grant && grant.until>Date.now() && schema.properties.concepts && grant.serialized===serialized && !warnings.length)return;\n      }\n      const canIncludeMap=Boolean(importScope && schema.properties.status && !warnings.length);\n      const id=randomUUID();\n      await new Promise((resolve,reject)=>{\n        const close=()=>finish(false);\n        const timer=setTimeout(close,180000);\n        function finish(allow,includeMap=false){\n          pending.delete(id);clearTimeout(timer);res.off(\"close\",close);\n          if(allow && includeMap && canIncludeMap){\n            importScope.id=id;\n            grants.set(id,{serialized,until:Date.now()+180000,stopped:false});\n            res.once(\"close\",()=>grants.delete(id));\n          }\n          if(allow)resolve();else reject(new AppError(409,\"Sharing stopped. This preview was not sent.\"));\n        }\n        pending.set(id,finish);res.once(\"close\",close);\n        if(!res.headersSent)res.writeHead(200,{...headers,\"Content-Type\":\"application/x-ndjson; charset=utf-8\"});\n        res.write(JSON.stringify({preview:{id,purpose:purpose(schema),canIncludeMap,warnings,data,\n          ...(learningLanguage ? {learningLanguage} : {})}})+\"\\n\");\n      });\n    }"
+        }
+      ]
+    },
+    {
+      "key": "provider",
+      "requires": [
+        "privacy"
+      ],
+      "title": "Maintain the Agentaus adapter",
+      "intro": "Inspect the outgoing HTTP request and the checks on the reply before the app uses generated content.",
+      "decisions": [
+        {
+          "title": "What the model can request",
+          "anchor": "tool_choice: \"none\"",
+          "question": "Trace the fields that control tools in the outbound request. What would the adapter do with an otherwise finished reply containing a tool call?"
+        },
+        {
+          "title": "Reading a provider reply",
+          "anchor": "choice?.finish_reason === \"length\"",
+          "question": "The service returns HTTP 200 and finish_reason stop, but the message content is empty. Trace whether the learner can see a lesson and why."
+        }
+      ],
+      "parts": [
+        {
+          "file": "src/agentaus.js",
+          "start": 35,
+          "end": 49,
+          "text": "  let response;\n  try {\n    response = await fetch(\"https://agentaus.com.au/api/v1/chat/completions\", {\n      method: \"POST\",\n      redirect: \"error\",\n      signal: AbortSignal.timeout(100_000),\n      headers: {\n        Authorization: \"Bearer \" + process.env.AGENTAUS_API_KEY.trim(),\n        \"Content-Type\": \"application/json\",\n      },\n      body: JSON.stringify({\n        stream: false,\n        tools: [],\n        tool_choice: \"none\",\n        temperature: 0.2,"
+        },
+        {
+          "file": "src/agentaus.js",
+          "start": 85,
+          "end": 124,
+          "text": "  if (!response.ok) {\n    const reason =\n      {\n        401: \"Check the server API key.\",\n        403: \"Check tenant access.\",\n        402: \"Check available credits.\",\n        429: \"Allow time before retrying.\",\n      }[response.status] || \"Try again later.\";\n    throw new AppError(\n      502,\n      \"Agentaus returned HTTP \" + response.status + \". \" + reason,\n    );\n  }\n  const invalidOutput = message => new AppError(502,\n    language === simplifiedChinese ? chineseLearningUnavailable : message);\n  try {\n    const envelope = await response.json();\n    const choice = envelope.choices?.[0];\n    observe({\n      model: envelope.model,\n      id: envelope.id,\n      finish: choice?.finish_reason,\n      tokens: envelope.usage?.total_tokens,\n    });\n    if (choice?.finish_reason === \"length\")\n      throw invalidOutput(\"Agentaus reached the response token limit. Try a shorter excerpt or answer.\");\n    if (choice?.finish_reason !== \"stop\" || choice.message?.tool_calls?.length)\n      throw invalidOutput(\"Agentaus did not finish the requested assessment. Your previous work is saved.\");\n    if (\n      typeof choice.message?.content !== \"string\" ||\n      !choice.message.content.trim()\n    )\n      throw invalidOutput(\"Agentaus returned an empty assessment. Your previous work is saved.\");\n    const result = JSON.parse(choice.message.content);\n    // Multilingual calls use JSON-object decoding. Keep schema validation and all source/evidence gates local.\n    if (wire && !matchesContract(result, wire.shape))\n      throw invalidOutput(\"Agentaus returned a result outside the requested format. Your previous work is saved.\");\n    if (language === simplifiedChinese && !hasChineseLearningProse(result))\n      throw new AppError(502, chineseLearningUnavailable);\n    return wire ? wire.restore(result) : result;"
+        }
+      ]
+    },
+    {
+      "key": "assessment",
+      "requires": [
+        "architecture"
+      ],
+      "title": "Decide what an answer supports",
+      "intro": "Follow a learner’s answer through assessment, a second reading and the stopping rule for explanation or adaptation.",
+      "decisions": [
+        {
+          "title": "Disagreement in review",
+          "anchor": "disputed ? \"unconfirmed\"",
+          "question": "The first judgment says reasoned. The second reading calls the task sound but does not support the answer. Trace the resulting signal and its eligibility."
+        },
+        {
+          "title": "Independent transfer",
+          "anchor": "const transfer = supported",
+          "question": "A learner can explain the original case and has practised a changed case with help. Compare the stopping conditions for explaining and adapting."
+        }
+      ],
+      "parts": [
+        {
+          "file": "src/learning.js",
+          "start": 241,
+          "end": 241,
+          "text": "  const coached = currentHelp(concept).length > 0 || comparisonHelp(concept) || (task.revisit && independence===\"help\") || false;"
+        },
+        {
+          "file": "src/learning.js",
+          "start": 267,
+          "end": 287,
+          "text": "  const offTarget = task.application && review?.quality===\"sound\" && review.sourceLine!==concept.sourceLine;\n  const incompleteBasis=invalidPrimary || review?.grounded===false || (session.materials && judgement.reference===\"source\" && !located(session.materials,judgement.sourceLine));\n  const taskFailed = held || incompleteBasis || offTarget || (review && review.quality !== \"sound\");\n  const disputed = (scoped && echoedTask && judgement.signal===\"reasoned\") ||\n    review && (judgement.signal === \"reasoned\"\n      ? review.evidence !== \"supports\" || echoedTask\n      : review.evidence === \"supports\" ||\n        (judgement.signal === \"conflicting\" && review.evidence !== \"contradicts\"));\n  const signal = mismatch\n    ? \"prediction_mismatch\"\n    : taskFailed ? \"unscorable\"\n    : copied ? \"restatement\"\n    : disputed ? \"unconfirmed\"\n    : judgement.signal;\n  const hasPriorCheck = concept.history.some(\n    (h) => !h.dispute && ![\"unscorable\", \"unconfirmed\"].includes(h.signal),\n  ) || Boolean(task.key && isTransfer);\n  const state =\n    signal === \"reasoned\" && (coached || task.application || !isTransfer || !hasPriorCheck)\n      ? \"supported\"\n      : (signalState[signal] ?? \"unverified\");"
+        },
+        {
+          "file": "public/targets.js",
+          "start": 3,
+          "end": 14,
+          "text": "export function targetOf(node) {\n  return node.targetChoice ?? node.plan?.target ?? (node.plan?.treatment === \"essential\" ? \"adapt\" : \"explain\");\n}\nexport function goalEvidence(node, goal) {\n  const eligible = node.history.filter(h => (!goal || !h.goal || h.goal === goal) && !h.dispute && ![\"unconfirmed\", \"unscorable\"].includes(h.signal));\n  const last = eligible.findLast(h => !h.coached) ?? eligible.at(-1);\n  const supported = last?.signal === \"reasoned\" && !last.coached && [\"supported\",\"demonstrated\"].includes(last.state);\n  const transfer = supported && last.task.kind === \"Transfer\" && last.state === \"demonstrated\" && (Boolean(last.task.key) || eligible.length > 1);\n  const state = !last ? \"unverified\" : last.coached && last.signal === \"reasoned\" ? \"assisted\" :\n    last.state === \"demonstrated\" && !transfer ? \"supported\" : last.state;\n  return { state, last, transfer, met: Boolean(targetOf(node) === \"adapt\" ? transfer : supported) };\n}"
+        }
+      ]
+    },
+    {
+      "key": "history",
+      "requires": [
+        "assessment"
+      ],
+      "title": "Maintain evidence across revisions",
+      "intro": "Inspect how a version comparison points back to an original answer. Follow what happens when a rule changes or the learner disputes that judgment.",
+      "decisions": [
+        {
+          "title": "Changing a source rule",
+          "anchor": "r.relation === \"changed\"",
+          "question": "A version comparison marks one decision changed and a second one same. What does each need before an earlier explanation can be used?"
+        },
+        {
+          "title": "Withdrawing the original",
+          "anchor": "!h.dispute",
+          "question": "The original answer in a three-version chain is disputed. Trace the checks that determine whether the newest decision can still cite it."
+        }
+      ],
+      "parts": [
+        {
+          "file": "src/continuity.js",
+          "start": 37,
+          "end": 40,
+          "text": "function independent(h) {\n  return h?.signal === \"reasoned\" && h.coached === false && !h.dispute &&\n    [\"supported\",\"demonstrated\"].includes(h.state);\n}"
+        },
+        {
+          "file": "src/continuity.js",
+          "start": 96,
+          "end": 125,
+          "text": "  }\n  const decisions = report.decisions.map(r => {\n    const node = current.concepts[r.index], old = previous.concepts[r.previous];\n    const h = old?.history[r.attempt];\n    const laterConflict = old?.history.slice(r.attempt+1).some(entry =>\n      !entry.dispute && entry.goal === previous.goal && [\"conflicting\",\"prediction_mismatch\"].includes(entry.signal));\n    const valid = !stale && !laterConflict && independent(h) &&\n      lastReading(previous,old) === h && h.goal === previous.goal;\n    const sameContext=old && sameSupportingContext(old,node,previous,current);\n    const exact = sameContext && r.relation === \"same\" && oldLines[r.oldLine-1] === newLines[r.newLine-1] &&\n      lineText(old.sourceQuote) === oldLines[r.oldLine-1] && lineText(node.sourceQuote) === lineText(old.sourceQuote) && h?.basisSource === \"Artifact\" &&\n      lineText(h.basisQuote) === oldLines[r.oldLine-1] && (!h.task.context || (h.task.mode===\"source\" && h.review?.grounded));\n    let action = \"study\";\n    if (stale) action = \"review\";\n    else if (r.relation === \"different\") action = \"separate\";\n    else if (r.relation === \"changed\") action = \"recheck\";\n    else if (valid && !r.covers && report.kind===\"artifact\" && h.basisSource===\"Artifact\" &&\n        lineText(h.basisQuote)===oldLines[r.oldLine-1] && lineText(old.sourceQuote)===oldLines[r.oldLine-1]) {\n      if (r.relation===\"same\") action=\"verify\";\n      if (r.relation===\"related\") action=\"partial\";\n    }\n    else if (valid && r.covers && [\"same\",\"related\"].includes(r.relation))\n      action = report.kind === \"version\" && explained && sameDependencies(r.index) && exact && previous.goal === current.goal && targetOf(node) === \"explain\" ? \"carry\" : \"verify\";\n    const unchangedScope = sameContext && !stale && report.kind===\"version\" && r.relation===\"same\" &&\n      explained && sameDependencies(r.index) && oldLines[r.oldLine-1]===newLines[r.newLine-1] &&\n      lineText(node.sourceQuote)===newLines[r.newLine-1] && previous.goal===current.goal && targetOf(node)===\"explain\";\n    const origin = valid && report.kind===\"version\" && h.basisSource===\"Artifact\" && (!h.task.context || (h.task.mode===\"source\" && h.review?.grounded)) &&\n      lineText(old.sourceQuote)===lineText(h.basisQuote) ? {\n        id:previous.id, name:previous.name, index:r.previous, attempt:r.attempt, goal:h.goal,\n        rule:old.sourceQuote, question:h.task.question, answer:h.answer, at:h.at, path:[previous.id,current.id]"
+        },
+        {
+          "file": "src/continuity.js",
+          "start": 149,
+          "end": 165,
+          "text": "    const diff=interpret(r,old,current);\n    if(parent?.kind===\"version\" && diff.kind===\"version\" && !parent.stale && !diff.stale) {\n      for(const row of diff.decisions) {\n        const predecessor=parent.decisions[row.previous], origin=predecessor?.origin;\n        const oldNode=old.concepts[row.previous], node=current.concepts[row.index];\n        if(!origin || row.origin || oldNode.history.length || oldNode.override ||\n            origin.goal!==current.goal || origin.goal!==old.goal || [\"different\",\"new\"].includes(row.relation)) continue;\n        row.origin={...origin,path:[...origin.path,current.id]};\n        const matches=lineText(node.sourceQuote)===lineText(origin.rule);\n        const examined=row.examinedOrigin;\n        const bound=examined?.id===origin.id && examined.index===origin.index && examined.attempt===origin.attempt && examined.at===origin.at;\n        if(matches && bound && row.covers && row.unchangedScope && predecessor.action===\"carry\") row.action=\"carry\";\n        else if(matches) row.action=\"verify\";\n      }\n    }\n    for (const row of diff.decisions) {\n      if (row.examinedOrigin && !row.origin) row.reason=\"The original answer reviewed for this comparison is no longer available in this version chain. Recheck this decision.\";"
+        }
+      ]
+    },
+    {
+      "key": "languages",
+      "requires": [
+        "provider"
+      ],
+      "title": "Choose a supported learning language",
+      "intro": "Trace interface and learning preferences separately. Compare the provider guard with the recorded Chinese-output failures.",
+      "decisions": [
+        {
+          "title": "Two language choices",
+          "anchor": "let learn = preference",
+          "question": "The interface is Chinese and the learner selects English for teaching. Locate the two settings and explain which request contract applies to Chinese source text."
+        },
+        {
+          "title": "Limits of Chinese feedback",
+          "anchor": "!hasChineseLearningProse(result)",
+          "question": "A Chinese lesson returns syntactically valid JSON containing repeated numerals. Use the code and recorded trial to decide what can be reported about support."
+        }
+      ],
+      "parts": [
+        {
+          "file": "public/i18n.js",
+          "start": 22,
+          "end": 35,
+          "text": "let language = preference(interfaceKey, defaultLanguage);\nif (!isLanguage(language)) language = defaultLanguage;\nlet learn = preference(learningKey, defaultLanguage);\n// Keep the existing effective choice from bilingual development builds.\nif (learn === \"interface\") {\n  learn = language;\n  persist(learningKey, learn);\n}\nif (!isLanguage(learn)) learn = defaultLanguage;\nlet started = false;\n\nexport const interfaceLanguage = () => language;\nexport const learningLanguage = () => learn;\nexport const languageName = value => languageNames[value];"
+        },
+        {
+          "file": "src/agentaus.js",
+          "start": 23,
+          "end": 29,
+          "text": "      503,\n      \"Set AGENTAUS_API_KEY on the server, then restart OwnIt.\",\n    );\n  const content = JSON.stringify(data);\n  const bilingual = language === simplifiedChinese || /\\p{Script=Han}/u.test(content);\n  const wire = bilingual ? bilingualContract(schema, data) : null;\n  if (content.includes(process.env.AGENTAUS_API_KEY.trim())) {"
+        },
+        {
+          "file": "src/agentaus.js",
+          "start": 118,
+          "end": 124,
+          "text": "    const result = JSON.parse(choice.message.content);\n    // Multilingual calls use JSON-object decoding. Keep schema validation and all source/evidence gates local.\n    if (wire && !matchesContract(result, wire.shape))\n      throw invalidOutput(\"Agentaus returned a result outside the requested format. Your previous work is saved.\");\n    if (language === simplifiedChinese && !hasChineseLearningProse(result))\n      throw new AppError(502, chineseLearningUnavailable);\n    return wire ? wire.restore(result) : result;"
+        },
+        {
+          "file": "docs/BILINGUAL-VALIDATION.md",
+          "start": 26,
+          "end": 35,
+          "text": "The V1.9 acceptance run used Chinese source text, a Chinese learner answer and English AI output. The five live steps were source sufficiency, decision mapping, tutoring, assessment and a second assessment with the same model. OwnIt accepted the explanation of the inclusive limit and preserved both Chinese source lines and exact answer spans. Tutoring ran on a separate session copy so the assessed answer remained unaided. The case was scripted and used fictional data. It reported 27,294 tokens and 25.796 seconds summed across requests. This is one live mixed-language case.\n\nEight requests used a fictional inventory-reservation rule at an inclusive boundary. One direction used English material with a Chinese glossary, a Chinese goal, and a Chinese answer. The other direction used Chinese original material and an English goal. Reported usage was 46,645 tokens and 91.751 seconds summed across requests. The amount billed was unavailable. All evidence was generated in scripted checks with synthetic inputs.\n\n| Check | Observation |\n| --- | --- |\n| Chinese analysis of mixed materials | Early receipts included garbled text and mismatched quotes. OwnIt refused to save the map. |\n| English tutoring on Chinese original material | Early replies translated quote fields and were declined. The final line-number contract produced an accepted English explanation and preserved the exact Chinese source citations. That check started from a seeded map. |\n| Chinese tutoring on English original material | The final receipt had repeated numerals in teaching text. The candidate now checks for unusable Chinese prose. A usable live lesson remains unverified. |\n| Chinese assessment | The primary response recognized the arithmetic and inclusive boundary, and selected the learner's original reasoning segment. Its English rationale and empty lesson prevented application acceptance. The live independent-review step remains untested. |"
+        }
+      ]
+    }
+  ]
+}
