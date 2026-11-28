@@ -11,7 +11,14 @@ try {
   const errors = [], connections = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => { if (/^https?:/.test(request.url())) connections.push(request.url()); });
-  const fit = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const fit = async () => {
+    const view = await page.evaluate(() => ({
+      viewport: innerWidth,
+      content: document.documentElement.scrollWidth,
+      step: document.querySelector("[aria-current=step]")?.textContent,
+    }));
+    assert.ok(view.content <= view.viewport, `${view.step}: ${view.content}px content at ${view.viewport}px viewport`);
+  };
   const click = name => page.getByRole("button", { name, exact: true }).click();
   const read = async pattern => assert.match(await page.locator("#result").innerText(), pattern);
 

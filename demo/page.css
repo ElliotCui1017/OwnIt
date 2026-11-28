@@ -69,7 +69,8 @@ code { overflow-wrap: anywhere; font-size: .88em; background: #e3eadc; padding: 
 footer { padding-block: .75rem 1.2rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--quiet); }
 @media (max-width: 46rem) {
   .shell { width: calc(100% - 1.5rem); }
-  .intro, .lesson-grid, .trial { grid-template-columns: 1fr; }
+  .intro, .lesson-grid, .trial { grid-template-columns: minmax(0, 1fr); }
   .intro { padding-top: 1.6rem; gap: .75rem; }
-  #steps { grid-template-columns: repeat(2, 1fr); }
+  #steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workshop-facts table { table-layout: fixed; overflow-wrap: anywhere; }
 }
