@@ -1,5 +1,7 @@
 # OwnIt
 
+[Screening snapshot · V1.8.1](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
+
 OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assisted work can do and what you can explain, predict or safely change. Bring a function, analysis or decision memo and say what you are responsible for. Learn the decision that matters, leave a check for work you delegate, and stop when your evidence covers your goal. When the work changes, reopen the original answer and see which decisions need a fresh check.
 
 ## Start with the three-minute demo
@@ -8,13 +10,13 @@ Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use 
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Extract the source ZIP if you received one, then open a terminal in the folder containing `package.json`.
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download the V1.8.1 screening source](https://github.com/ElliotCui1017/OwnIt/archive/a0e41ba2e833013c51cd4814d22e0c1dceed46b6.zip)
 
 ```sh
 npm start
 ```
 
-The workspace provides the longer [workshop replay](http://127.0.0.1:4328/?demo=1) before you connect a key. For a first live session and a later return, use the [external trial guide](docs/EXTERNAL-TRIAL.md).
+Open the address printed in the terminal. The default [workspace](http://127.0.0.1:4328/) and the [longer workshop replay](http://127.0.0.1:4328/?demo=1) both open before you connect a key. If port 4328 is occupied, set `PORT` and open the new address printed in the terminal. For a first live session and a later return, use the [external trial guide](docs/EXTERNAL-TRIAL.md).
 
 ### Connect Agentaus to study your own work
 
@@ -46,4 +48,4 @@ In two synthetic comparisons, ordinary Agentaus chat identified the central rule
 
 ## Development
 
-`npm test` runs the Node and local HTTP checks. Install development dependencies with `npm ci` and use an installed Chrome for `npm run test:browser:v18`. That command replays saved provider responses. Browser suites for earlier workflows remain in `package.json`. [Contributions and release workflow](CONTRIBUTING.md)
+`npm test` runs the Node and local HTTP checks. Run `node scripts/check-reviewer-links.js` and `node scripts/build-static-demo.js --check` to verify reviewer links and the checked-in demo. Install development dependencies with `npm ci` and use an installed Chrome for `node scripts/static-demo-browser.js` and `npm run test:browser:v18`. These checks use offline fixtures and saved responses. [Contributions and release workflow](CONTRIBUTING.md)

@@ -1,0 +1,61 @@
+name: Quality
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  AGENTAUS_API_KEY: ""
+
+jobs:
+  node:
+    name: Node checks on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+      - name: Reject local credentials in the checkout
+        run: node --input-type=module -e "import assert from 'node:assert/strict'; import { existsSync } from 'node:fs'; assert(!process.env.AGENTAUS_API_KEY && !existsSync('.env'));"
+      - run: npm test
+      - run: node scripts/check-reviewer-links.js
+      - run: node scripts/build-static-demo.js --check
+
+  replay:
+    name: Chrome replay on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+      - name: Reject local credentials in the checkout
+        run: node --input-type=module -e "import assert from 'node:assert/strict'; import { existsSync } from 'node:fs'; assert(!process.env.AGENTAUS_API_KEY && !existsSync('.env'));"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: google-chrome --version
+      - run: node scripts/static-demo-browser.js
+      - run: npm run test:browser:v12
+      - run: npm run test:browser:v14
+      - run: npm run test:browser:v18
