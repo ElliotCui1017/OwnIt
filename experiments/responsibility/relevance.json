@@ -1,0 +1,502 @@
+{
+  "reference": "V1.11.0 file-level destinations in experiments/project-scan-cases.json",
+  "initialHistoricalRun": [
+    {
+      "goal": "Review sharing consent",
+      "expected": "src/sharing.js",
+      "actual": "src/sharing.js"
+    },
+    {
+      "goal": "Maintain revision evidence",
+      "expected": "src/continuity.js",
+      "actual": "public/continuity-view.js"
+    },
+    {
+      "goal": "Check response headers",
+      "expected": "headers.py",
+      "actual": "headers.py"
+    },
+    {
+      "goal": "Validate a WSGI application",
+      "expected": "validate.py",
+      "actual": "util.py"
+    },
+    {
+      "goal": "Maintain client transport",
+      "expected": "client.py",
+      "actual": "client.py"
+    },
+    {
+      "goal": "Explain server dispatch",
+      "expected": "server.py",
+      "actual": "server.py"
+    }
+  ],
+  "finalHistoricalRun": [
+    {
+      "source": "OwnIt / 098e6ed",
+      "goal": "Review sharing consent",
+      "expected": "src/sharing.js",
+      "primaryMatch": true,
+      "inventory": "131 eligible text files · 64 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "src/sharing.js",
+              "start": 19,
+              "end": 69,
+              "hash": "d09f525a0c48ebec21a86e5d37393a33020162856f11026e3b8a7b1456a37b62",
+              "characters": 2580
+            },
+            {
+              "path": "src/agentaus.js",
+              "start": 10,
+              "end": 15,
+              "hash": "853002aab59f97d1d024e11cd79684cb63a12b842dd2fa076ba1df4eb5e8a791",
+              "characters": 122
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "OwnIt / 098e6ed",
+      "goal": "Maintain revision evidence",
+      "expected": "src/continuity.js",
+      "primaryMatch": true,
+      "inventory": "131 eligible text files · 64 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "src/continuity.js",
+              "start": 41,
+              "end": 65,
+              "hash": "7ad715ed7cc1e97da987b003f50b42122808e2a6ab7e92e72230f5ddd9fc511b",
+              "characters": 2023
+            },
+            {
+              "path": "src/materials.js",
+              "start": 39,
+              "end": 41,
+              "hash": "62771e9f31981469efc7226c8dcff9475b6df11ff8182c790abc5bf4930931c3",
+              "characters": 127
+            },
+            {
+              "path": "src/agentaus.js",
+              "start": 19,
+              "end": 58,
+              "hash": "853002aab59f97d1d024e11cd79684cb63a12b842dd2fa076ba1df4eb5e8a791",
+              "characters": 1807
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython wsgiref",
+      "goal": "Check response headers",
+      "expected": "headers.py",
+      "primaryMatch": true,
+      "inventory": "7 eligible text files · 7 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "headers.py",
+              "start": 33,
+              "end": 72,
+              "hash": "19f9b42a406f007e977a3c20aaf4da8efbc9f6693435ffad12c64492dfcb85af",
+              "characters": 1615
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython wsgiref",
+      "goal": "Validate a WSGI application",
+      "expected": "validate.py",
+      "primaryMatch": true,
+      "inventory": "7 eligible text files · 7 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "validate.py",
+              "start": 136,
+              "end": 189,
+              "hash": "4132f87dcf11a332f6ec5b051e68e59ff493dd6fdcc4f716ea72373734977a0a",
+              "characters": 1947
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython xmlrpc",
+      "goal": "Maintain client transport",
+      "expected": "client.py",
+      "primaryMatch": true,
+      "inventory": "3 eligible text files · 3 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "client.py",
+              "start": 1104,
+              "end": 1143,
+              "hash": "ca052dc6dc70af60518c94cfaeaf9b3dfcc7d82629d0323e0417fba40839978b",
+              "characters": 1465
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CPython xmlrpc",
+      "goal": "Explain server dispatch",
+      "expected": "server.py",
+      "primaryMatch": true,
+      "inventory": "3 eligible text files · 3 skipped",
+      "units": [
+        {
+          "key": "unit-1",
+          "requires": [],
+          "parts": [
+            {
+              "path": "server.py",
+              "start": 623,
+              "end": 635,
+              "hash": "56a5fd432aaab78c2b369d60daf6dc1934ccd9a93182c68e70252911c0604d58",
+              "characters": 632
+            },
+            {
+              "path": "client.py",
+              "start": 233,
+              "end": 241,
+              "hash": "ca052dc6dc70af60518c94cfaeaf9b3dfcc7d82629d0323e0417fba40839978b",
+              "characters": 372
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "goal": "Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+      "before": [
+        {
+          "goal": "Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+          "requires": [],
+          "parts": [
+            [
+              "__init__.py",
+              1,
+              35
+            ]
+          ]
+        },
+        {
+          "goal": "Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            [
+              "encoders.py",
+              45,
+              66
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "symbol": "encode_7or8bit",
+          "goal": "Explain the decision in encode_7or8bit · Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+          "requires": [],
+          "parts": [
+            [
+              "encoders.py",
+              47,
+              61
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+      "before": [
+        {
+          "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+          "requires": [],
+          "parts": [
+            [
+              "__init__.py",
+              1,
+              35
+            ]
+          ]
+        },
+        {
+          "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+          "requires": [
+            "unit-1"
+          ],
+          "parts": [
+            [
+              "errors.py",
+              58,
+              92
+            ]
+          ]
+        },
+        {
+          "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+          "requires": [
+            "unit-1",
+            "unit-2"
+          ],
+          "parts": [
+            [
+              "generator.py",
+              247,
+              281
+            ],
+            [
+              "errors.py",
+              58,
+              92
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "symbol": "get_payload",
+          "goal": "Explain the decision in get_payload · Explain the transfer encoding label when the payload has non-ASCII bytes.",
+          "requires": [],
+          "parts": [
+            [
+              "message.py",
+              249,
+              288
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "maintenanceComparison": {
+    "input": "Tracked V1.11.0 checkout paths with in-progress source edits; the dedicated role selector separately resolves the running build.",
+    "goals": [
+      {
+        "goal": "Trace a project import from browser to local storage",
+        "units": [
+          {
+            "symbol": "loadImportDraft",
+            "goal": "Explain the decision in loadImportDraft · Trace a project import from browser to local storage",
+            "requires": [],
+            "parts": [
+              [
+                "public/app.js",
+                70,
+                73
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Review sharing consent",
+        "units": [
+          {
+            "symbol": "sharingGate",
+            "goal": "Explain the decision in sharingGate · Review sharing consent",
+            "requires": [],
+            "parts": [
+              [
+                "src/sharing.js",
+                19,
+                69
+              ],
+              [
+                "src/agentaus.js",
+                10,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Maintain the Agentaus response adapter",
+        "units": [
+          {
+            "symbol": "complete",
+            "goal": "Predict a changed outcome in complete · Maintain the Agentaus response adapter",
+            "requires": [],
+            "parts": [
+              [
+                "src/agentaus.js",
+                19,
+                58
+              ],
+              [
+                "public/languages.js",
+                1,
+                1
+              ],
+              [
+                "src/bilingual-contract.js",
+                34,
+                82
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Assess independent transfer evidence",
+        "units": [
+          {
+            "symbol": "assess",
+            "goal": "Explain the decision in assess · Assess independent transfer evidence",
+            "requires": [],
+            "parts": [
+              [
+                "src/learning.js",
+                319,
+                345
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Maintain revision evidence",
+        "units": [
+          {
+            "symbol": "compare",
+            "goal": "Predict a changed outcome in compare · Maintain revision evidence",
+            "requires": [],
+            "parts": [
+              [
+                "src/continuity.js",
+                41,
+                65
+              ],
+              [
+                "src/materials.js",
+                39,
+                41
+              ],
+              [
+                "src/agentaus.js",
+                19,
+                58
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Choose the interface and learning languages",
+        "units": [
+          {
+            "symbol": "isLanguage",
+            "goal": "Explain the decision in isLanguage · Choose the interface and learning languages",
+            "requires": [],
+            "parts": [
+              [
+                "public/languages.js",
+                3,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Decide which data may leave the device",
+        "units": [
+          {
+            "symbol": "authorize",
+            "goal": "Explain the decision in authorize · Decide which data may leave the device",
+            "requires": [],
+            "parts": [
+              [
+                "src/sharing.js",
+                34,
+                67
+              ],
+              [
+                "src/agentaus.js",
+                10,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "goal": "Review sharing consent and maintain revision evidence",
+        "units": [
+          {
+            "symbol": "sharingGate",
+            "goal": "Explain the decision in sharingGate · Review sharing consent",
+            "requires": [],
+            "parts": [
+              [
+                "src/sharing.js",
+                19,
+                69
+              ],
+              [
+                "src/agentaus.js",
+                10,
+                15
+              ]
+            ]
+          },
+          {
+            "symbol": "compare",
+            "goal": "Predict a changed outcome in compare · maintain revision evidence",
+            "requires": [],
+            "parts": [
+              [
+                "src/continuity.js",
+                41,
+                65
+              ],
+              [
+                "src/materials.js",
+                39,
+                41
+              ],
+              [
+                "src/agentaus.js",
+                19,
+                58
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

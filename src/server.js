@@ -16,6 +16,7 @@ import { orderActions,treatmentLabels } from "../public/priority.js";
 import { assemble } from "./materials.js";
 import { sharingGate } from "./sharing.js";
 import { codeStudy } from "./code-study.js";
+import { currentRole, currentRoles } from "./current-project.js";
 import { projectChapters, projectStore } from "./projects.js";
 import { applicationCheck,prepareSuppliedCase } from "./application.js";
 import { compare, earlierWorks, resolveComparison, profile } from "./continuity.js";
@@ -32,6 +33,7 @@ const assets = new Map(
     "/material-input.js": ["material-input.js","text/javascript"],
     "/sharing.js": ["sharing.js","text/javascript"],
     "/app.js": ["app.js", "text/javascript"],
+    "/responsibility.js": ["responsibility.js","text/javascript"],
     "/project-scan.js": ["project-scan.js","text/javascript"],
     "/scan-view.js": ["scan-view.js","text/javascript"],
     "/project-view.js": ["project-view.js", "text/javascript"],
@@ -156,6 +158,9 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       if (!allowed.includes(req.headers.host))
         throw new AppError(403, "Use the local OwnIt address.");
       const path = req.url.split("?")[0];
+      if(req.method==="GET" && path==="/api/maintainer")return json(200,currentRoles());
+      const role=path.match(/^\/api\/maintainer\/([a-z]+)$/);
+      if(req.method==="GET" && role)return json(200,await currentRole(role[1]));
       const projectRoute = path.match(/^\/api\/projects(?:\/(ownit|[0-9a-f-]{36}))?$/);
       if (projectRoute && req.method === "GET")
         return json(200, projectRoute[1] ? projects.view(projectRoute[1]) : projects.list());

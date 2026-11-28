@@ -1,3 +1,4 @@
+import { buildUnits } from "./responsibility.js";
 const omitted = /^(?:node_modules|vendor|build|dist|target|out|coverage|__pycache__|venv|env|site-packages|bin|obj|secrets?|credentials?|config|configs|generated|deploy(?:ments?)?|kubernetes|helm|terraform|infrastructure)$/i;
 const sensitive = /(?:^|[._-])(?:env|config(?:uration)?|settings|appsettings|credentials?|secrets?|private|passwords?|tokens?|key(?:s|store)?)(?:$|[._-])|^id_(?:rsa|ed25519)|^(?:docker-compose|compose\.ya?ml|package-lock|pnpm-lock|yarn\.lock)|\.min\./i;
 const environmentConfig = /^(?:(?:application[-.])?(?:prod(?:uction)?|staging|dev(?:elopment)?|local|test|qa)(?:[-.]values)?|values(?:[-.].+)?|dockerfile)(?:\.(?:ya?ml|json|properties|toml))?$/i;
@@ -12,20 +13,6 @@ export function allowedPath(path) {
 }
 export const fileLabel=(p,i)=>p.length<=100?p:(i+1)+" · …"+p.slice(-92);
 
-const subjectGroups = [
-  [/consent|privacy|sharing|权限|授权|隐私|外发/iu,"privacy consent sharing authorize scope permission"],
-  [/evidence|assess|transfer|证据|评估|迁移|作答/iu,"evidence assessment assess transfer history verify"],
-  [/revision|history|版本|修订|历史|撤回/iu,"revision history continuity compare dispute recheck carry changed"],
-  [/adapter|provider|模型|适配器/iu,"adapter provider response complete agentaus"],
-  [/入口|架构|运行|入口点/iu,"entry main start server architecture"],
-  [/header|标头|响应头|请求头/iu,"header headers response"],
-  [/validat|校验|验证/iu,"validate validation check"],
-  [/scheduling|排程|调度/iu,"schedule scheduling queue"],
-];
-function terms(goal) {
-  const words=(goal.toLowerCase()+" "+subjectGroups.filter(([re])=>re.test(goal)).map(([,s])=>s).join(" ")).match(/[\p{L}\p{N}_-]+/gu) ?? [];
-  return [...new Set(words.filter(w=>w.length>2 && !/^(?:the|for|and|how|why|with|this|project|understand|explain|maintain|trace|want|what|when|are|does|work)$/.test(w)))];
-}
 const base=p=>p.split("/").at(-1);
 const doc=p=>/\.(md|rst|txt)$/i.test(p);
 function dirJoin(path, request) {
@@ -37,24 +24,33 @@ function dirJoin(path, request) {
   return stack.join("/");
 }
 function references(f, paths, folder) {
-  const found=new Set(), missing=new Set();
-  function add(target, label=target) {
+  const found=new Set(), missing=new Set(), bindings=[];
+  function add(target, label=target,names=[]) {
     if(!target)return;
     const match=[target,...[".js",".ts",".tsx",".jsx",".mjs",".py","/index.js","/index.ts","/__init__.py"].map(ext=>target+ext)].find(p=>paths.has(p));
-    if(match && match!==f.path)found.add(match);
+    if(match && match!==f.path){found.add(match);if(names.length)bindings.push({path:match,names});}
     else if(!match && allowedPath(/\.\w+$/.test(target)?target:target+".js"))missing.add(label);
   }
   if (/\.[cm]?[jt]sx?$/i.test(f.path)) {
     for(const m of f.text.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)["'](\.\.?\/[^"'?#\n]+)["']/g)) add(dirJoin(f.path,m[1]),m[1]);
+    for(const m of f.text.matchAll(/\bimport\s*\{([^{};]+)\}\s*from\s*["'](\.\.?\/[^"'?#\n]+)["']/g)){
+      const names=m[1].split(",").map(spec=>spec.trim().split(/\s+as\s+/)).map(([name,local=name])=>({name,local}));
+      add(dirJoin(f.path,m[2]),m[2],names);
+    }
+    for(const m of f.text.matchAll(/\b(?:const|let|var)\s*\{([^{};]+)\}\s*=\s*require\s*\(\s*["'](\.\.?\/[^"'?#\n]+)["']/g)){
+      const names=m[1].split(",").map(spec=>spec.trim().split(/\s*:\s*/)).map(([name,local=name])=>({name,local}));
+      add(dirJoin(f.path,m[2]),m[2],names);
+    }
   } else if (/\.py$/i.test(f.path)) {
-    for(const m of f.text.matchAll(/^\s*(?:from\s+([\w.]+)\s+import\s+([\w]+)|import\s+([\w.]+))/gm)){
-      const mod=m[1]??m[3], rel=mod.match(/^\.+/)?.[0].length??0;
-      if(rel) add(dirJoin(f.path,"../".repeat(rel-1)+(mod.slice(rel).replaceAll(".","/") || m[2])),mod);
+    for(const m of f.text.matchAll(/^\s*(?:from\s+([\w.]+)\s+import[ \t]+([\w]+)(?:[ \t]+as[ \t]+(\w+))?|import\s+([\w.]+))/gm)){
+      const names=m[2]?[{name:m[2],local:m[3]??m[2]}]:[];
+      const mod=m[1]??m[4], rel=mod.match(/^\.+/)?.[0].length??0;
+      if(rel) add(dirJoin(f.path,"../".repeat(rel-1)+(mod.slice(rel).replaceAll(".","/") || m[2])),mod,names);
       else {
         const segments=mod.split(".");
         if(segments[0]===folder)segments.shift();
         else if(![...paths].some(p=>p.startsWith(segments[0]+"/") || p===segments[0]+".py"))continue;
-        if(segments.length)add(segments.join("/"),mod);
+        if(segments.length)add(segments.join("/"),mod,names);
       }
     }
   } else if(doc(f.path) || /\.html?$/.test(f.path)){
@@ -62,7 +58,7 @@ function references(f, paths, folder) {
       if(!m[1].startsWith("/"))add(dirJoin(f.path,m[1]),m[1]);
     }
   }
-  return {refs:[...found],missing:[...missing].slice(0,20)};
+  return {refs:[...found],bindings,missing:[...missing].slice(0,20)};
 }
 
 export async function inventory(files, directory=false) {
@@ -110,24 +106,6 @@ export function excerpt(f,start=1,end) {
   return {path:f.path,hash:f.hash,start,end,text};
 }
 
-function passage(f,words) {
-  const lines=f.text.split("\n");
-  const scores=[], candidates=[];
-  for(let i=0;i<lines.length;i++){
-    const line=lines[i].toLowerCase();
-    const hits=line.length<=600 ? words.filter(w=>line.includes(w)).length : 0;
-    scores.push(hits ? hits*3+Number(/\b(?:if|await|def|class|function)\b/.test(line))*2
-      - Number(/^\s*(?:import|from)\b/.test(line))*3 : 0);
-    if(hits)candidates.push(i);
-  }
-  let best=-1,at=0;
-  for(const i of candidates){
-    const score=scores[i]+scores.slice(Math.max(0,i-8),i+9).reduce((a,b)=>a+b,0);
-    if(score>best){best=score;at=i;}
-  }
-  return excerpt(f,Math.max(1,at-9)) ?? excerpt(f);
-}
-
 function entryPoint(pool) {
   const index=new Map(pool.map(f=>[f.path,f])),pkg=index.get("package.json");
   if(pkg)try{
@@ -140,43 +118,8 @@ function entryPoint(pool) {
     pool.find(f=>f.refs.length && !doc(f.path)) ?? pool[0];
   return {file,role:"Possible entry"};
 }
-export function suggest(records, goal) {
-  const words=terms(goal), index=new Map(records.map(f=>[f.path,f]));
-  const usable=records.filter(f=>f.path!=="package.json" && !/^(?:tests?|experiments|demo|study)\//i.test(f.path));
-  const pool=usable.length?usable:records;
-  if(!pool.length)return [];
-  const readme=pool.find(f=>/^readme\.(md|rst|txt)$/i.test(f.path));
-  const entry=entryPoint(records).file;
-  const head=readme??entry;
-  function score(f){
-    const name=base(f.path).toLowerCase(), body=f.text.slice(0,56000).toLowerCase();
-    const relevance=words.reduce((sum,w)=>sum+(name.includes(w)?14:0)+(body.includes(w)?1:0),0);
-    return relevance + (relevance && entry.refs.includes(f.path) ? 4 : 0)
-      - Number(/(?:test|fixture|replay|messages-zh|validation\.md|release\.md)/i.test(f.path))*8;
-  }
-  const ranked=pool.filter(f=>(f!==head || !doc(head.path)) && score(f)>0).sort((a,b)=>score(b)-score(a)||a.path.localeCompare(b.path,"en"));
-  const focus=ranked[0]??(head!==entry?entry:pool.find(f=>f!==head));
-  const chosen=[];
-  function unit(file, companions, purpose){
-    if(!file || (purpose!=="decision" && chosen.some(u=>u.primary===file.path)))return;
-    const parts=[...new Set([file,...companions.filter(Boolean)])].map(f=>{
-      if(purpose!=="overview")return passage(f,words);
-      if(doc(f.path))return excerpt(f);
-      const start=f.text.split("\n").findIndex(l=>/\.listen\s*\(|if\s+__name__\s*==|\b(?:func|fn) main\s*\(/.test(l));
-      return start>=0?excerpt(f,Math.max(1,start-10)):excerpt(f);
-    }).filter(Boolean);
-    if(!parts.length || parts[0].path!==file.path)return;
-    const key="unit-"+(chosen.length+1);
-    const requires=chosen.filter((u,i)=>i===0 || file.refs.includes(u.primary)).map(u=>u.key);
-    chosen.push({key,primary:file.path,title:file.path,purpose,goal,requires,parts,missing:file.missing});
-  }
-  unit(head,head===entry?[]:[entry],"overview");
-  if(focus){
-    const dependencies=focus.refs.map(p=>index.get(p)).filter(f=>f && f!==head && f!==entry &&
-        !focus.text.split("\n").some(l=>/^\s*import\s*\{\s*\w*Error\s*\}/.test(l) && l.includes("/"+base(f.path))))
-      .sort((a,b)=>score(b)-score(a));
-    if(dependencies.length)unit(dependencies[0],[],"dependency");
-    unit(focus,dependencies.length?dependencies.slice(0,1):entry.refs.includes(focus.path)?[entry]:[],"decision");
-  }
-  return chosen;
+
+export function suggest(records, goal, options={}) {
+  const clauses=goal.split(/\s*(?:[;；\n]|\s+and\s+(?=(?:explain|review|maintain|trace|check|decide|predict|assess|verify|choose)\b)|(?:并且|同时)(?=核查|维护|解释|判断|检查))\s*/iu).filter(Boolean);
+  return buildUnits(records, clauses.slice(0,12), options, excerpt);
 }

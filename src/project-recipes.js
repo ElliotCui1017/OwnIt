@@ -16,7 +16,10 @@ function part(p) {
   return {path:p.path,hash:p.hash,start:p.start,end:p.end,text:p.text};
 }
 export function materialInput(parts,goal) {
-  const [first,...related]=parts.map((p,i)=>({label:fileLabel(p.path,i),text:p.text}));
+  const [first,...related]=parts.map((p,i)=>{
+    const repeated=parts.some((other,j)=>j!==i && other.path===p.path);
+    return {label:fileLabel(p.path+(repeated?" (part "+(i+1)+")":""),i),text:p.text};
+  });
   return {name:first.label,source:first.text,related,goal};
 }
 function bundle(parts,goal) {
@@ -24,8 +27,11 @@ function bundle(parts,goal) {
   return assemble(data.name,data.source,data.related);
 }
 function checkedParts(parts) {
-  if(!Array.isArray(parts) || !parts.length || parts.length>4 || new Set(parts.map(p=>p?.path)).size!==parts.length)bad();
-  return parts.map(part);
+  if(!Array.isArray(parts) || !parts.length || parts.length>4)bad();
+  const checked=parts.map(part);
+  if(checked.some((p,i)=>checked.slice(0,i).some(o=>o.path===p.path &&
+    (o.hash!==p.hash || (o.start<=p.end && p.start<=o.end)))))bad();
+  return checked;
 }
 export function confirmedPlan(input) {
   if(!Array.isArray(input) || !input.length || input.length>12)bad();
@@ -33,12 +39,14 @@ export function confirmedPlan(input) {
   for(const u of input) {
     if(!u || !short(u.key,60) || !/^[a-zA-Z0-9_-]+$/.test(u.key) || units.some(x=>x.key===u.key) ||
         !short(u.title,100) || !short(u.goal,240))bad();
+    if(u.responsibility!==undefined && !short(u.responsibility,240))bad();
+    if(u.foundation && !short(u.foundation,240))bad();
     const parts=checkedParts(u.parts);
     bundle(parts,u.goal);
     const missing=u.missing??[];
     if(!Array.isArray(missing) || missing.length>20 || missing.some(p=>!short(p,500)))bad();
     units.push({key:u.key,title:u.title.trim(),requires:prerequisites(u.requires,units),
-      recipe:{parts,goal:u.goal.trim(),missing,requestId:randomUUID()}});
+      recipe:{parts,goal:u.goal.trim(),...(u.foundation?{foundation:u.foundation.trim()}:{}),...(u.responsibility?{responsibility:u.responsibility.trim()}:{}),missing,requestId:randomUUID()}});
   }
   return units;
 }
@@ -60,7 +68,7 @@ export function observeFiles(units, rows) {
     });
     const changed=parts.some((p,i)=>!p || p.hash!==old[i].hash || p.start!==old[i].start || p.text!==old[i].text);
     if(!changed){delete u.observation;continue;}
-    if(parts.every(Boolean))bundle(parts,u.recipe.goal);
+    if(parts.every(Boolean))bundle(checkedParts(parts),u.recipe.goal);
     if(JSON.stringify(u.observation?.parts)!==JSON.stringify(parts))
       u.observation={parts,requestId:randomUUID()};
     affected.add(u.key);

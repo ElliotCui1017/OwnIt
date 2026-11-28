@@ -49,6 +49,7 @@ export async function projectView({main, api, html, submit, params}) {
     const list = await api(route);
     main.innerHTML = `<section class="panel study-content"><h1>${ui("Project paths")}</h1><p>${ui("Choose a responsibility and follow the decisions it depends on.")}</p>
       <p><a class="primary" href="/?scan=1">${ui("Build a path from local files")} →</a></p>
+      <p><a class="secondary" href="/?scan=ownit">${ui("Study the running OwnIt source")} →</a></p>
       ${list.map(p => `<p><a class="secondary" href="${html(projectLink(p.id))}">${html(p.id === "ownit" ? ui(p.name) : p.name)} →</a></p>`).join("")}
       <form id="newProject"><label>${ui("New local project")}<input name="name" class="text-input" required maxlength="100"></label>
       <button class="minor">${ui("Create project")}</button></form></section>`;
@@ -98,7 +99,9 @@ export async function projectView({main, api, html, submit, params}) {
       return `<section class="block" id="unit-${html(u.key)}" data-unit="${html(u.key)}"><h3>${text(u.title)}</h3>
         ${u.changedGoal ? `<p>${ui("A decision uses a different session goal. Review its scope before continuing.")} ${html(u.goal)} ${builtin ? "" : `<button class="minor" data-goal>${ui("Use the current session goal")}</button>`}</p>` : ""}
         ${u.requires.length ? `<small>${ui("Builds on")} · ${u.requires.map(unitName).join(", ")}</small>` : ""}
+        ${u.recipe?.responsibility?`<small>${ui("Responsibility")} · ${html(u.recipe.responsibility)}</small>`:""}
         <p>${u.isSnapshot ? text(u.intro) : html(u.goal ?? "")}</p>
+        ${u.recipe?.foundation?`<p class="hint">${ui("Knowledge to bring")} · ${html(u.recipe.foundation)}</p>`:""}
         ${u.isSnapshot ? `<p class="hint">${u.parts.map(p=>`<a href="https://github.com/ElliotCui1017/OwnIt/blob/${project.commit}/${html(p.file)}#L${p.start}-L${p.end}">${html(p.file)} L${p.start}–${p.end}</a>`).join(" · ")}</p>` : `<p class="hint">${u.files.map(html).join(" · ")}</p>`}
         ${u.recipe ? `<p><a class="minor" href="/?scan=1&amp;editProject=${html(id)}&amp;unit=${html(u.key)}">${ui("Edit unit material")}</a></p><details class="block"><summary>${ui("Inspect selected excerpts")}</summary>${u.recipe.parts.map(p=>`<p>${html(p.path)} · L${p.start}–${p.end} · SHA-256 ${html(p.hash.slice(0,12))}</p><pre class="anchor">${html(p.text)}</pre>`).join("")}${u.recipe.missing.length?`<p>${ui("Referenced material to locate")} · ${html(u.recipe.missing.join(", "))}</p>`:""}</details>`:""}
         ${u.observation ? `<p>${ui("Source version requires review")} · ${u.observation.parts.map((p,i)=>html(p?.path??u.recipe.parts[i]?.path)+" · "+ui(!p?"Missing from selection":p.hash===u.recipe.parts[i]?.hash?"Identical file":p.text===u.recipe.parts[i]?.text?"File changed outside selected text":"Selected text changed")).join(" / ")}</p>${u.observation.parts.every(Boolean)?(!u.session || u.unchangedExcerpt?`<button class="secondary" data-accept>${ui("Use these reviewed excerpts")}</button>`:u.observation.candidate?`<a class="secondary" href="${html(study(u.observation.candidate,0)+"&compareRevision=1&previous="+u.session)}">${ui("Compare with earlier work")}</a>`:`<button class="secondary" data-map="${html(u.key)}">${ui("Map the revised excerpts")}</button>`):""}`:""}
@@ -112,7 +115,7 @@ export async function projectView({main, api, html, submit, params}) {
         ${!builtin && !units.some(v=>v.requires.includes(u.key)) ? `<button class="minor" data-remove>${ui("Remove unit link")}</button>` : ""}</section>`;
     };
     main.innerHTML = `<section class="panel study-content project-path"><a href="/?projects=1">${ui("Project paths")}</a>
-      <h1>${text(project.name)}</h1>${builtin ? `<p>${ui("Trace one import, then choose the responsibility you need. Each unit opens an original source excerpt and two unsolved decisions locally.")}</p><p>${ui("The browser collects selected text. A local Node service holds each AI request for preview, calls Agentaus after approval and saves the resulting session in SQLite. Later checks refer back to that stored work.")}</p><small>OwnIt V1.9.1 · ba56367</small>` : ""}
+      <h1>${text(project.name)}</h1>${builtin ? `<p>${ui("Trace one import, then choose the responsibility you need. Each unit opens an original source excerpt and two unsolved decisions locally.")}</p><p>${ui("The browser collects selected text. A local Node service holds each AI request for preview, calls Agentaus after approval and saves the resulting session in SQLite. Later checks refer back to that stored work.")}</p><small>OwnIt V1.9.1 · ba56367</small> · <a href="/?scan=ownit">${ui("Study the running OwnIt source")} →</a>` : ""}
       ${units.some(u=>u.recipe)?`<p><a class="secondary" href="/?rescan=${html(id)}">${ui("Check project files again")}</a></p>`:""}
       ${management}
       ${units.length ? `<label>${ui("What do you need to do?")}<select class="text-input" id="pathGoal"><option value="">${ui("Trace the whole project")}</option>${options(units)}</select></label>

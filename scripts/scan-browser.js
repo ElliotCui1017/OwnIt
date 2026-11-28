@@ -50,8 +50,14 @@ try {
   await page.locator("#scanGoal").fill("Explain access policy");
   await page.locator("#suggest").click();
   const units=page.locator("[data-proposal]");
-  assert.equal(await units.count(),3);
-  assert.equal(await units.last().locator("[data-req]:checked").count(),2);
+  assert.equal(await units.count(),1);
+  assert.equal(await units.last().locator("[data-req]:checked").count(),0);
+  assert.equal(await units.last().locator("[data-part]").count(),2);
+  await units.last().locator("[data-add-decision]").click();
+  assert.equal(await units.count(),2);
+  await units.last().locator("[data-req]").check();
+  await units.last().locator("[data-remove-unit]").click();
+  assert.equal(await units.count(),1);
   assert.match(await units.last().textContent(),/missing\.js/);
   await units.last().locator("[data-title]").fill("My access decision");
   await page.locator("#confirmPlan").click();
@@ -95,8 +101,14 @@ try {
   await page.locator("#languagesMenu summary").click();
   await page.getByRole("link",{name:"重新核对项目文件"}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=360));
+  await page.goto(root+"/?scan=ownit");
+  await page.locator("#role").selectOption("history");
+  await page.waitForFunction(()=>document.querySelector("[data-goal]")?.value.includes("earlier explanation"));
+  assert.equal(await page.locator("[data-part]").count(),2);
+  await page.locator("#confirmPlan").click();await page.locator("[data-unit=history]").waitFor();
+  assert.equal(dispatched.length,2);
   assert.deepEqual(errors,[]);
-  console.log("PASS · folder to three editable units without sessions; two prerequisites; scoped mapping and cancellation; changed source retained original session; bilingual rescan.");
+  console.log("PASS · folder to one responsibility; optional decisions and user-selected prerequisites; scoped mapping and cancellation; changed source retained original session; bilingual rescan.");
 } finally {
   await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));rmSync(directory,{recursive:true,force:true});
 }

@@ -30,13 +30,14 @@ try{
       await page.locator("[data-unit]").first().waitFor();
       const id=new URL(page.url()).searchParams.get("project");
       const {units}=await (await fetch(root+"/api/projects/"+id)).json();
-      assert.ok(units.length<=3 && units.length>=2);
-      assert.equal(units.at(-1).recipe.parts[0].path,expected);
+      assert.ok(units.length>=1 && units.length<=12);
+      const primaryMatch=units[0].recipe.parts[0].path===expected;
       assert.ok(units.every(u=>!u.session && !u.decisions.length));
-      results.push({source,goal,inventory,units:units.map(u=>({key:u.key,requires:u.requires,
+      results.push({source,goal,expected,primaryMatch,inventory,units:units.map(u=>({key:u.key,requires:u.requires,
         parts:u.recipe.parts.map(({path,start,end,hash,text})=>({path,start,end,hash,characters:text.length}))}))});
     }
   }
   assert.equal((await (await fetch(root+"/api/workspace")).json()).sessions.length,0);
   console.log(JSON.stringify({calls:0,sessions:0,routes:results},null,2));
+  assert.ok(results.every(r=>r.primaryMatch),"A primary source changed; inspect the measured paths.");
 }finally{await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

@@ -113,6 +113,10 @@ export function projectStore(db, read, diffFor) {
       if(unit.session && edit.recipe.goal!==unit.recipe.goal)stale();
       const materialChanged=JSON.stringify(edit.recipe.parts)!==JSON.stringify(unit.recipe.parts);
       unit.title=edit.title;
+      if(unit.session){
+        if(edit.recipe.foundation)unit.recipe.foundation=edit.recipe.foundation;
+        else delete unit.recipe.foundation;
+      }
       if(!unit.session) {
         unit.recipe=edit.recipe;unit.goalKey=goalKey(edit.recipe.goal);delete unit.observation;
       } else if(materialChanged) {

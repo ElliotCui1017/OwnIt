@@ -1,7 +1,6 @@
 import { inventory, excerpt, suggest } from "./project-scan.js";
-import { ui, translate } from "./i18n.js";
+import { ui, translate, learningLanguage } from "./i18n.js";
 
-const goalPrompts = {overview:"Trace how this project starts and which parts exchange data.",dependency:"Explain the rule or behavior the caller relies on."};
 function fileOnReturn(file,old) {
   if(!file)return null;
   if(file.hash===old.hash)return {...old};
@@ -20,7 +19,7 @@ export async function scanView({main,api,html,submit,params}) {
   const project=id?await api(route):null;
   const editing=editId && project.units.find(u=>u.key===params.get("unit") && u.recipe);
   if(editId && !editing)throw Error("Project unavailable.");
-  let scan,plan=[],disabled=new Set(),serial=0;
+  let scan,plan=[],disabled=new Set(),serial=0,nextUnit=0;
   const $=s=>main.querySelector(s);
   main.innerHTML=`<section class="panel study-content project-path"><a href="/?projects=1">${ui("Project paths")}</a>
     <h1>${ui(editing?"Edit unit material":id?"Check project files again":"Build a path from local files")}</h1>
@@ -29,7 +28,7 @@ export async function scanView({main,api,html,submit,params}) {
     <input hidden id="folder" type="file" webkitdirectory multiple><input hidden id="files" type="file" multiple></div>
     <p role="status" id="scanStatus"></p><div id="inventory"></div>
     ${id?"":`<label>${ui("Project name")}<input class="text-input" id="scanName" maxlength="100"></label>
-    <label>${ui("What are you responsible for?")}<input class="text-input" id="scanGoal" maxlength="240" placeholder="${ui("For example, decide which data may leave the device")}"></label>
+    <label>${ui("What are you responsible for?")}<textarea class="text-input" rows="2" id="scanGoal" maxlength="240" placeholder="${ui("One responsibility per line, for example decide which data may leave the device")}"></textarea></label>
     <button class="secondary" id="suggest" disabled>${ui("Suggest a short path")}</button>`}
     <div id="proposals"></div></section>`;
   $("#pickFolder").onclick=()=>$("#folder").click();
@@ -56,7 +55,7 @@ export async function scanView({main,api,html,submit,params}) {
     };
     if(editing){
       const parts=editing.recipe.parts.map(old=>fileOnReturn(scan.records.find(f=>f.path===old.path),old)??old);
-      plan=[{key:editing.key,title:editing.title,goal:editing.recipe.goal,parts,requires:[],purpose:"decision",missing:editing.recipe.missing}];
+      plan=[{key:editing.key,title:editing.title,goal:editing.recipe.goal,responsibility:editing.recipe.responsibility,foundation:editing.recipe.foundation,parts,requires:[],purpose:"decision",missing:editing.recipe.missing}];
       render();
     } else if(id)rescan();
     else {
@@ -77,13 +76,34 @@ export async function scanView({main,api,html,submit,params}) {
   }
   function available(){return scan.records.filter(f=>!disabled.has(f.path));}
   if(id)return;
+  if(params.get("scan")==="ownit"){
+    const roles=await api("/api/maintainer");
+    main.innerHTML=`<section class="panel study-content project-path"><a href="/?projects=1">${ui("Project paths")}</a>
+      <h1>${ui("Study the running OwnIt source")}</h1>
+      <label>${ui("Responsibility")}<select class="text-input" id="role">${roles.map(r=>`<option value="${html(r.key)}">${ui(r.title)}</option>`).join("")}</select></label>
+      <p id="release"></p><label>${ui("Project name")}<input class="text-input" id="scanName" maxlength="100"></label><div id="proposals"></div></section>`;
+    async function choose(){
+      const seq=++serial;
+      $("#proposals").replaceChildren();
+      const role=await api("/api/maintainer/"+encodeURIComponent($("#role").value));
+      if(seq!==serial)return;
+      scan={records:role.records};
+      $("#release").textContent=ui("Running source")+" · "+(role.release?.slice(0,12)??ui("Development checkout"));
+      const responsibility=translate(role.title,learningLanguage());
+      $("#scanName").value="OwnIt · "+responsibility;
+      plan=[{key:role.key,title:responsibility,responsibility,goal:translate(role.goal,learningLanguage()),foundation:translate(role.foundation,learningLanguage()),parts:role.parts,
+        requires:[],purpose:"decision"}];
+      render();
+    }
+    $("#role").onchange=()=>choose().catch(e=>{$("#release").textContent=ui(e.message);});
+    await choose();return;
+  }
   $("#scanGoal").oninput=()=>{plan=[];$("#proposals").replaceChildren();};
   $("#suggest").onclick=()=>{
     if(!$("#scanGoal").value.trim()){$("#scanGoal").focus();return;}
     const files=available(),goal=$("#scanGoal").value.trim();
-    plan=suggest(files,goal).map(u=>({...u,
-      title:((u.purpose==="overview"?translate("Project overview"):u.purpose==="dependency"?translate("Dependency to inspect"):goal)+" · "+u.primary).slice(0,100),
-      goal:goalPrompts[u.purpose]?translate(goalPrompts[u.purpose]):goal}));
+    plan=suggest(files,goal,{chinese:learningLanguage()==="zh-CN"});
+    nextUnit=plan.length;
     render();
   };
   function render(){
@@ -92,9 +112,17 @@ export async function scanView({main,api,html,submit,params}) {
     const purpose={overview:"Project overview",dependency:"Dependency to inspect",decision:"Decision for your goal"};
     $("#proposals").innerHTML=`<h2>${ui("Review the proposed path")}</h2><p>${ui("File references come from literal text. Learning order and excerpts are local suggestions. Confirm the units you want to keep.")} ${ui("Agentaus checks sufficiency and maps decisions when you study a unit and approve its sharing preview.")}</p>
       ${plan.map((u,i)=>`<section class="block" data-proposal="${i}"><h3>${ui(purpose[u.purpose])}</h3>
+        ${u.responsibility?`<p><strong>${ui("Responsibility")}</strong> · ${html(u.responsibility)}</p>`:""}
+        ${u.choices?.length>1?`<label>${ui("Which decision do you own?")}<select class="text-input" data-choice>${u.choices.map((c,n)=>`<option value="${n}" ${c.primary===u.primary && c.symbol===u.symbol?"selected":""}>${html(c.symbol)} · ${html(c.primary)} L${c.parts[0].start}</option>`).join("")}</select></label>`:""}
+        ${u.choices?.length>1 && plan.length<12?`<button class="minor" data-add-decision>${ui("Include another decision for this responsibility")}</button>`:""}
+        ${u.weak?`<p>${ui("No matching terms. Choose the source and decision before studying.")}</p>`:""}
+        ${u.partial?`<p>${ui("Only part of this definition fits. Check the surrounding conditions before saving.")}</p>`:""}
+        ${u.depth?`<p>${ui(u.depth==="adapt"?"Suggested evidence: independently predict and explain a changed outcome.":"Suggested evidence: independently explain this decision and its conditions.")}</p>`:""}
         <label>${ui("Unit title")}<input data-title class="text-input" maxlength="100" value="${html(u.title)}"></label>
         <label>${ui("Learning goal")}<input data-goal ${editing?.session?"readonly":""} class="text-input" maxlength="240" value="${html(u.goal)}"></label>
-        <fieldset><legend>${ui("Proposed prerequisites")}</legend>${plan.slice(0,i).map(p=>`<label><input type="checkbox" data-req="${html(p.key)}" ${u.requires.includes(p.key)?"checked":""}> ${html(p.title)}</label>`).join("")||ui("No prerequisite")}</fieldset>
+        <label>${ui("Knowledge to bring")}<input class="text-input" maxlength="240" data-foundation value="${html(u.foundation??"")}"></label>
+        <p class="hint">${ui("Names used here with a matching imported definition")} · ${html(u.uses?.join(", ")||"—")}</p>
+        <fieldset><legend>${ui("Earlier units you need to understand first")}</legend>${plan.slice(0,i).map(p=>`<label><input type="checkbox" data-req="${html(p.key)}" ${u.requires.includes(p.key)?"checked":""}> ${html(p.title)}</label>`).join("")||ui("No prerequisite")}</fieldset>
         ${u.parts.map((p,j)=>`<details class="block" data-part="${j}"><summary>${html(p.path)} · L${p.start}–${p.end}</summary>
           <label>${ui("Source file")}<select class="text-input" data-path>${opts(p.path)}</select></label>
           <label>${ui("First line")}<input data-start type="number" min="1" value="${p.start}"></label><label>${ui("Last line")}<input data-end type="number" min="1" value="${p.end}"></label>
@@ -106,7 +134,17 @@ export async function scanView({main,api,html,submit,params}) {
       ${plan.length?`<button class="primary" id="confirmPlan">${ui("Save path locally")}</button>`:""}`;
     for(const section of main.querySelectorAll("[data-proposal]")){
       const i=Number(section.dataset.proposal),u=plan[i];
+      const choice=section.querySelector("[data-choice]");
+      if(choice)choice.onchange=()=>{Object.assign(u,u.choices[Number(choice.value)]);u.parts=[...u.parts];render();};
+      const addDecision=section.querySelector("[data-add-decision]");
+      if(addDecision)addDecision.onclick=()=>{
+        const next=u.choices.find(c=>!plan.some(v=>v.primary===c.primary && v.symbol===c.symbol));
+        if(!next)return;
+        plan.push({...next,parts:[...next.parts],choices:u.choices,key:"unit-"+(++nextUnit),requires:[]});render();
+      };
+      if(addDecision)addDecision.disabled=u.choices.every(c=>plan.some(v=>v.primary===c.primary && v.symbol===c.symbol));
       section.querySelector("[data-title]").oninput=e=>{u.title=e.target.value;};
+      section.querySelector("[data-foundation]").oninput=e=>{u.foundation=e.target.value;};
       section.querySelector("[data-goal]").oninput=e=>{u.goal=e.target.value;};
       for(const box of section.querySelectorAll("[data-req]"))box.onchange=()=>{
         u.requires=[...section.querySelectorAll("[data-req]:checked")].map(b=>b.dataset.req);
@@ -125,13 +163,13 @@ export async function scanView({main,api,html,submit,params}) {
         const j=Number(detail.dataset.part),path=detail.querySelector("[data-path]"),a=detail.querySelector("[data-start]"),b=detail.querySelector("[data-end]");
         function changeFile(switched){
           const f=index.get(path.value),p=f && (switched?excerpt(f):excerpt(f,a.valueAsNumber,b.valueAsNumber));
-          const ok=p && !u.parts.some((old,k)=>k!==j && old.path===p.path);
+          const ok=p && !u.parts.some((old,k)=>k!==j && old.path===p.path && (old.hash!==p.hash || (old.start<=p.end && p.start<=old.end)));
           if(!ok){detail.dataset.invalid="1";detail.querySelector("pre").textContent=ui("Choose a distinct source and a valid line range.");return;}
           delete detail.dataset.invalid;
           u.parts[j]=p;a.value=p.start;b.value=p.end;
           detail.querySelector("pre").textContent=p.text;
           detail.querySelector("summary").textContent=p.path+" · L"+p.start+"–"+p.end;
-          if(switched){render();main.querySelector(`[data-proposal="${i}"] [data-part="${j}"]`).open=true;}
+          if(switched){u.uses=[];u.partial=false;render();main.querySelector(`[data-proposal="${i}"] [data-part="${j}"]`).open=true;}
         }
         path.onchange=()=>changeFile(true);a.oninput=b.oninput=()=>changeFile(false);
         const drop=detail.querySelector("[data-drop]");
@@ -140,7 +178,7 @@ export async function scanView({main,api,html,submit,params}) {
     }
     if($("#confirmPlan"))$("#confirmPlan").onclick=e=>submit(e.currentTarget,ui("Saving…"),async()=>{
       if(main.querySelector("[data-invalid]"))throw Error("Choose a distinct source and a valid line range.");
-      const proposals=plan.map(({key,title,goal,requires,parts})=>({key,title,goal,requires,parts,missing:missing({parts},index)}));
+      const proposals=plan.map(({key,title,goal,responsibility,foundation,requires,parts})=>({key,title,goal,responsibility,foundation,requires,parts,missing:missing({parts},index)}));
       const payload=editing?{action:"editMaterial",unit:editing.key,stamp:project.stamp,proposal:proposals[0]}:{name:$("#scanName").value,plan:proposals};
       if(new TextEncoder().encode(JSON.stringify(payload)).length>89000)throw Error("Shorten the selected excerpts before saving the path.");
       const p=await api(route,payload);location.assign("/?project="+encodeURIComponent(p.id));

@@ -42,3 +42,39 @@ test("historical tutor oversimplification is withheld; the measured counterexamp
   assert.ok(s.source.includes(lesson.boundary.quote));
   assert.equal(s.concepts[0].history.length,0);
 });
+
+test("a named helper supplies context without imposing a study prerequisite",async()=>{
+  const source={
+    "reader.py":"from .units import scale as to_units\nfrom .unrelated import render\ndef charge(hours):\n    return to_units(hours) * 4\n",
+    "units.py":"def scale(hours):\n    return hours / 2\n",
+    "unrelated.py":"def render(x):\n    return str(x)\n",
+  };
+  const files=Object.entries(source).map(([name,text])=>({name,size:text.length,webkitRelativePath:"meter/"+name,arrayBuffer:()=>new TextEncoder().encode(text)}));
+  const {records}=await inventory(files,true);
+  const [unit,other]=suggest(records,"Explain charge; explain render");
+  assert.equal(unit.symbol,"charge");
+  assert.deepEqual(unit.parts.map(p=>p.path),["reader.py","units.py"]);
+  assert.deepEqual(unit.requires,[]);assert.ok(unit.foundation.includes("to_units"));
+  assert.ok(!unit.goal.includes("render"));assert.equal(other.symbol,"render");
+  assert.equal(unit.parts[0].text,"def charge(hours):\n    return to_units(hours) * 4");
+});
+
+test("six running-source responsibilities resolve current excerpts without opening learner sessions",async()=>{
+  const {currentRole,currentRoles}=await import("../src/current-project.js");
+  const {confirmedPlan,selectedInput}=await import("../src/project-recipes.js");
+  assert.equal(currentRoles().length,6);
+  for(const {key} of currentRoles()){
+    const role=await currentRole(key);
+    const [unit]=confirmedPlan([{...role,requires:[]}]);
+    const material=selectedInput(unit);
+    assert.ok(role.parts.every(p=>p.hash.length===64 && p.text===role.records.find(f=>f.path===p.path).text.split("\n").slice(p.start-1,p.end).join("\n")));
+    assert.equal(unit.session,undefined);assert.equal(material.goal,role.goal);
+    assert.ok(role.foundation);
+    if(key==="provider"){
+      assert.match(material.source,/tool_choice/);assert.match(material.related[0].text,/finish_reason/);
+      assert.notEqual(material.name,material.related[0].label);
+      assert.throws(()=>confirmedPlan([{...role,requires:[],parts:[role.parts[0],role.parts[0]]}]));
+    }
+  }
+  await assert.rejects(currentRole("../.env"));
+});

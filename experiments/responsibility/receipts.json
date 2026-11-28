@@ -1,0 +1,233 @@
+{
+  "source": "CPython 3.14.6 email",
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "status",
+      "key": "f3f7e3806bd73bdd7ba257e7c685a4257831a0d4881e340d6f1aae258a60a1a1",
+      "status": "returned",
+      "tokens": 4760,
+      "model": "agentaus",
+      "finish": "stop",
+      "response": {
+        "finding": "The source shows the decision: the payload is decoded, and if it is None the label is set to '7bit' (lines 4-7); otherwise the payload is decoded as ASCII, and a UnicodeError causes '8bit' (lines 10-13) while success causes '7bit' (lines 14-15).",
+        "needed": "",
+        "status": "sufficient"
+      },
+      "ms": 1490
+    },
+    {
+      "stage": "concepts",
+      "key": "a0c723a581ecd7e8e0f4546fe2ee35c5584cbebb87c83056051f98e289fc5075",
+      "status": "returned",
+      "tokens": 5487,
+      "model": "agentaus",
+      "finish": "stop",
+      "response": {
+        "concepts": [
+          {
+            "basis": {
+              "facts": [],
+              "interpretation": "The encoder decides the transfer label by attempting to decode the payload as ASCII. If the payload is absent, it defaults to 7bit for backwards compatibility. If ASCII decoding succeeds, the data is considered 7bit; if it raises UnicodeError, the data is treated as 8bit. The decision is based on the payload's content and the success or failure of the ASCII decode attempt.",
+              "method": "decide",
+              "rules": [
+                {
+                  "line": 3,
+                  "quote": "orig = msg.get_payload(decode=True)"
+                },
+                {
+                  "line": 4,
+                  "quote": "if orig is None:"
+                },
+                {
+                  "line": 6,
+                  "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+                },
+                {
+                  "line": 11,
+                  "quote": "orig.decode('ascii')"
+                },
+                {
+                  "line": 12,
+                  "quote": "except UnicodeError:"
+                },
+                {
+                  "line": 13,
+                  "quote": "msg['Content-Transfer-Encoding'] = '8bit'"
+                },
+                {
+                  "line": 15,
+                  "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+                }
+              ]
+            },
+            "effort": "small",
+            "effortReason": "The decision logic is a simple conditional with a try/except block and a fallback for missing payloads. Understanding it requires basic knowledge of Python exceptions and string decoding, which is straightforward for a learner familiar with Python.",
+            "impact": "Choosing the correct transfer label affects how the message is interpreted by recipients; an incorrect label could lead to data corruption or misinterpretation of the payload's encoding.",
+            "importance": "core",
+            "requires": [],
+            "sourceLine": 11,
+            "target": "explain",
+            "title": "Choose 7bit or 8bit transfer label",
+            "treatment": "essential",
+            "why": "The user's goal is to explain the decision, and this is the core logic of the function. Understanding the ASCII decode trick and the fallback for missing payloads is essential for anyone who needs to maintain or reason about this encoder."
+          }
+        ]
+      },
+      "ms": 3840
+    },
+    {
+      "stage": "sourceQuote",
+      "key": "229ace307ef5c6553e6cc7dea4c2b4d55d2a701ab6ff269abb9faff14c53af64",
+      "status": "returned",
+      "tokens": 5375,
+      "model": "agentaus",
+      "finish": "stop",
+      "response": {
+        "citations": [
+          {
+            "line": 11,
+            "quote": "orig.decode('ascii')"
+          },
+          {
+            "line": 12,
+            "quote": "except UnicodeError:"
+          },
+          {
+            "line": 13,
+            "quote": "msg['Content-Transfer-Encoding'] = '8bit'"
+          },
+          {
+            "line": 15,
+            "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+          },
+          {
+            "line": 4,
+            "quote": "if orig is None:"
+          },
+          {
+            "line": 6,
+            "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+          }
+        ],
+        "example": "Think of a parcel sorter who must label each box as either 'light' or 'heavy'. The sorter tries to lift the box with one hand. If the lift succeeds, the box is 'light'; if the box is too heavy and the lift fails, it is 'heavy'. Here, the 'lift test' is like orig.decode('ascii'): a successful ASCII decode means the payload is 7bit, so the header is set to '7bit' (line 15). A UnicodeError means the payload contains non-ASCII bytes, so the header is set to '8bit' (line 13). If there is no box at all (orig is None), the sorter labels it 'light' by default (line 6).",
+        "explanation": "The encoder first retrieves the payload as bytes (line 3). If there is no payload, it sets the header to '7bit' and returns (lines 4-6). Otherwise, it tries to decode the bytes as ASCII (line 11). If that succeeds, the data contains only ASCII characters, so it is labelled '7bit' (line 15). If a UnicodeError is raised, the data includes non-ASCII bytes, so it is labelled '8bit' (lines 12-13). The check is a fast heuristic: ASCII success implies 7bit, failure implies 8bit.",
+        "foundation": "Choosing the transfer label via an ASCII decode test",
+        "sourceQuote": "orig.decode('ascii')"
+      },
+      "ms": 4192
+    },
+    {
+      "stage": "answerability",
+      "key": "8cabffaa5eb3959c9b11fcb498f93591f9ec19bbfb4e7598c55b7888489c02df",
+      "status": "returned",
+      "tokens": 6760,
+      "model": "agentaus",
+      "finish": "stop",
+      "response": {
+        "answerability": "determinate",
+        "basis": "The task is in example mode: the learner invents inputs and applies the original rules. The code sets the header to '7bit' when orig.decode('ascii') succeeds (line 15), to '8bit' when it raises UnicodeError (line 13), and to '7bit' with an early return when get_payload(decode=True) is None (lines 4-7). The learner's example correctly traces each branch: ASCII bytes QV17 decode successfully → 7bit; appending 0xE9 raises UnicodeError → 8bit; None payload → 7bit and return. The mechanism and its application are both correct.",
+        "lesson": "For payload b'QV17', orig.decode('ascii') succeeds, so the header becomes '7bit'. For b'QV17\\xe9', the decoder raises UnicodeError at the 0xE9 byte, so the header becomes '8bit'. The boundary is the first byte at or above 0x80: a single non-ASCII byte flips the label to 8bit no matter how many ASCII bytes precede it.",
+        "quote": "the trial ASCII decode succeeds and the encoder sets the transfer header to 7bit",
+        "rationale": "The learner chose a concrete payload and correctly applied the ASCII-decode trial to both branches (success → 7bit, UnicodeError → 8bit), and also handled the None-payload compatibility branch. The mechanism and its application to the chosen example are both correct.",
+        "reference": "situation",
+        "signal": "reasoned",
+        "sourceLine": 0
+      },
+      "ms": 12020
+    },
+    {
+      "stage": "quality",
+      "key": "76fa7bf0a937383e473d8492a070fdb532bc1dd59b59a3241ccecf94ed6fea91",
+      "status": "returned",
+      "tokens": 6656,
+      "model": "agentaus",
+      "finish": "stop",
+      "response": {
+        "answerSpan": 2,
+        "basis": "The learner's fresh example applies the controlling ASCII-decode test correctly: bytes for QV17 are all ASCII so orig.decode('ascii') succeeds and the header is set to '7bit' (line 15); appending 0xE9 makes the decode raise UnicodeError, so the header becomes '8bit' (lines 12-13); and a None payload triggers the compatibility branch writing '7bit' and returning (lines 4-6). This is a genuinely new decision, not a repeat of the prior teaching, which only gave a general explanation and analogy without a concrete solved case.",
+        "basisLines": [
+          3,
+          4,
+          6,
+          11,
+          12,
+          13,
+          15
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 11
+      },
+      "ms": 7820
+    }
+  ],
+  "failures": [
+    {
+      "after": 5,
+      "error": "The expression evaluated to a falsy value:",
+      "detail": ""
+    }
+  ],
+  "unit": {
+    "goal": "Explain the decision in encode_7or8bit · Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+    "path": "encoders.py",
+    "start": 47,
+    "end": 61,
+    "hash": "cc09bd113246fd8084162298948bdf64c3684ed2c8780f03814c7897ce32dca3"
+  },
+  "map": [
+    {
+      "title": "Choose 7bit or 8bit transfer label",
+      "rules": [
+        {
+          "line": 3,
+          "quote": "orig = msg.get_payload(decode=True)"
+        },
+        {
+          "line": 4,
+          "quote": "if orig is None:"
+        },
+        {
+          "line": 6,
+          "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+        },
+        {
+          "line": 11,
+          "quote": "orig.decode('ascii')"
+        },
+        {
+          "line": 12,
+          "quote": "except UnicodeError:"
+        },
+        {
+          "line": 13,
+          "quote": "msg['Content-Transfer-Encoding'] = '8bit'"
+        },
+        {
+          "line": 15,
+          "quote": "msg['Content-Transfer-Encoding'] = '7bit'"
+        }
+      ],
+      "target": "explain",
+      "treatment": "essential"
+    }
+  ],
+  "result": {
+    "task": "Independent",
+    "mode": "example",
+    "state": "supported",
+    "signal": "reasoned",
+    "coached": false,
+    "grounded": true,
+    "decisions": [
+      {
+        "title": "Choose 7bit or 8bit transfer label",
+        "met": true,
+        "state": "supported",
+        "target": "explain"
+      }
+    ],
+    "stop": false
+  }
+}

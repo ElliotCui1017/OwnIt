@@ -1,0 +1,18 @@
+{
+  "providerCalls": 0,
+  "task": "Independent",
+  "mode": "example",
+  "state": "supported",
+  "signal": "reasoned",
+  "coached": false,
+  "grounded": true,
+  "decisions": [
+    {
+      "title": "Choose 7bit or 8bit transfer label",
+      "met": true,
+      "state": "supported",
+      "target": "explain"
+    }
+  ],
+  "stop": true
+}
