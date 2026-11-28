@@ -1,0 +1,46 @@
+export const dayMs = 24 * 60 * 60 * 1000;
+
+export function baseline(session, index, diff) {
+  const node = session.concepts[index];
+  if (!node) return null;
+  const entry = goalEvidence(node,session.goal).last;
+  const grounded=entry && ((entry.basisSource==="Artifact" && entry.basisQuote===node.sourceQuote && !entry.task.context) ||
+    (entry.task.application && entry.review?.quality==="sound" && entry.review.sourceLine===node.sourceLine));
+  if (grounded && !entry.dispute && entry.coached===false && entry.signal==="reasoned" &&
+      entry.goal===session.goal && Number.isFinite(Date.parse(entry.at)) &&
+      !node.history.slice(node.history.indexOf(entry)+1).some(h=>!h.dispute && ["conflicting","prediction_mismatch"].includes(h.signal))) {
+    return {id:session.id,index,attempt:node.history.indexOf(entry),at:entry.at};
+  }
+  const row=diff?.decisions[index];
+  if (!node.history.length && row?.action==="carry" && row.origin) {
+    const {id,index:sourceIndex,attempt,at}=row.origin;
+    return {id,index:sourceIndex,attempt,at};
+  }
+  return null;
+}
+
+export function lastExposure(node,sourceNode,reference) {
+  return Math.max(...[reference.at,...[node,sourceNode].flatMap(n=>[
+    ...n.history.map(h=>h.at),...(n.coaching??[]).map(t=>t.at),n.comparisonExposure?.at,n.lastReuseAt
+  ])].map(Date.parse).filter(Number.isFinite));
+}
+
+export function openRevisit(session,index,reference,source,now=new Date()) {
+  const node=session.concepts[index];
+  if (!reference || !source || !node) throw new AppError(409,"This decision needs an independent baseline for the current goal first.");
+  const pending=promptFor(node);
+  if (pending?.revisit && sameReference(pending.revisit.reference,reference)) return;
+  if (node.history.length>=20 || (node.replacedTasks?.length??0)>=20)
+    throw new AppError(409,"This decision has reached its saved check limit.");
+  const exposed=lastExposure(node,source.concepts[reference.index],reference);
+  if (pending) (node.replacedTasks??=[]).push({context:pending.context,question:pending.question});
+  node.nextTask={key:randomUUID(),kind:"Independent",...constructionPrompt,
+    application:{mode:"construct",reason:"chosen",line:node.sourceLine},
+    revisit:{reference,started:now.toISOString(),gapMs:Math.max(0,now.getTime()-exposed)}};
+  node.pendingChange="Make a fresh pair using the rule in your current work.";
+  delete node.pendingUnavailable;
+}
+
+export function sameReference(a,b) {
+  return !!a && !!b && a.id===b.id && a.index===b.index && a.attempt===b.attempt && a.at===b.at;
+}

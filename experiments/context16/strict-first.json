@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "missing",
+      "kind": "context,summary,concepts",
+      "hash": "84f5e038cbbfa5e4494537807b1a1be0ec34c0a4c6246ccd47c9dceeb5d5eb87",
+      "chars": 520,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882364",
+      "finish": "stop",
+      "tokens": 5803,
+      "response": {
+        "concepts": [
+          {
+            "basisLines": [
+              2,
+              3
+            ],
+            "basisType": "stated",
+            "effort": "small",
+            "effortReason": "The rule is a single conditional: dispatch prints only when Ink-7 permits, and the sample has badge SET and three panels. No further computation is needed.",
+            "impact": "If the learner misapplies the rule, an unapproved proof could be sent to print, violating the dispatch gate.",
+            "importance": "core",
+            "question": "The dispatch function receives the badge and the panel count. For the sample proof with badge SET and three panels, what must the dispatch function check before sending the proof to print, and what is the result of that check? Explain your reasoning.",
+            "requires": [],
+            "sourceLine": 2,
+            "target": "explain",
+            "taskType": "Explain",
+            "title": "Ink-7 dispatch gate",
+            "treatment": "essential",
+            "why": "The learner must own the decision of whether to send the proof to print, and the consequence of bypassing the gate is a serious process failure."
+          },
+          {
+            "basisLines": [
+              5
+            ],
+            "basisType": "stated",
+            "effort": "small",
+            "effortReason": "The note explicitly states that the studio does not decide print permission, so the learner only needs to recognise the boundary of the studio's authority.",
+            "impact": "If the learner assumes the studio's badge check is sufficient, they may skip the Ink-7 check and send an unapproved proof to print.",
+            "importance": "supporting",
+            "question": "The studio notes say that a SET badge means fonts are loaded. If the dispatch function receives a proof with badge SET, does that alone permit sending the proof to print? Why or why not?",
+            "requires": [
+              0
+            ],
+            "sourceLine": 5,
+            "target": "explain",
+            "taskType": "Explain",
+            "title": "Studio badge scope",
+            "treatment": "essential",
+            "why": "The learner must distinguish the studio's font-loaded check from the Ink-7 print permission to avoid a false positive."
+          }
+        ],
+        "context": {
+          "finding": "The source states that dispatch sends a programme to print only when Ink-7 permits the proof, and the sample has badge SET and three panels. However, the source does not define what Ink-7 requires or how it evaluates the badge and panel count, so the decision cannot be resolved from the excerpt alone.",
+          "needed": "The Ink-7 rule or policy that defines the conditions for permitting a proof to print, including how it treats badge SET and panel count.",
+          "status": "missing"
+        },
+        "summary": "This artifact describes a dispatch gate: a programme is sent to print only when Ink-7 permits the proof, based on the badge and panel count. The sample proof has badge SET and three panels. The studio notes clarify that a SET badge only indicates fonts are loaded and does not itself authorise printing. The artifact does not specify Ink-7's criteria, so the print decision cannot be finalised without that rule."
+      },
+      "ms": 7250
+    },
+    {
+      "stage": "conflict",
+      "kind": "context,summary,concepts",
+      "hash": "db8464d71d0a74c90a85c2d8954e1c5c687a7fb8e26a64ea4adedc3fab8495e1",
+      "chars": 930,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882367",
+      "finish": "stop",
+      "tokens": 5478,
+      "response": {
+        "concepts": [],
+        "context": {
+          "finding": "The two current print desk rules directly contradict each other: Source 3 requires an odd panel count for release, while Source 4 requires an even panel count. The sample proof has badge SET and three panels, so under Source 3 it would be released, but under Source 4 it would be returned for layout. The dispatch function is instructed to send to print only when Ink-7 permits, but the governing rule is ambiguous.",
+          "needed": "An authoritative determination of which Ink-7 rule is currently in force (Source 3 or Source 4), or a clarification of the precedence between them.",
+          "status": "conflict"
+        },
+        "summary": "This artifact is a decision-support package for a print desk: it pairs a dispatch function that sends a programme to print only when Ink-7 permits, a sample proof with badge SET and three panels, studio notes clarifying that a SET badge only means fonts are loaded, and two contradictory current print rules (one requiring an odd panel count, the other an even panel count). Because the two rules conflict, the proof cannot be reliably assessed for release without resolving which rule applies."
+      },
+      "ms": 2948
+    },
+    {
+      "stage": "full",
+      "kind": "context,summary,concepts",
+      "hash": "3285e00dcc0c2402d4a61ad1298d2f002146ae5d0df4537d350d3a324d99de2b",
+      "chars": 880,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882374",
+      "finish": "stop",
+      "tokens": 5466,
+      "response": {
+        "concepts": [],
+        "context": {
+          "finding": "The sources do not resolve whether the proof may be sent to print. Source 3 states Ink-7 requires the badge to be SET and the panel count to be odd. The sample proof has badge SET and three panels, which is odd, so the rule appears satisfied. However, Source 2 says a SET badge means fonts are loaded, which is consistent with the rule's use of SET. The decorative sentence in Source 4 is not an operative rule and must be ignored. The goal is answerable: the proof may be sent to print because both conditions of Ink-7 are met.",
+          "needed": "",
+          "status": "sufficient"
+        },
+        "summary": "This artifact is a set of desk notes and rules governing when a programme proof may be sent to print. The dispatch function checks the badge and panel count against the current print rule Ink-7, which requires a SET badge and an odd panel count. The sample proof has a SET badge and three panels, satisfying both conditions, so it may be released for printing. The studio note clarifies that a SET badge indicates fonts are loaded, and the poster quotation is decorative and not an operative rule. The decision is therefore to send the proof to print."
+      },
+      "ms": 6282
+    }
+  ],
+  "outcomes": {
+    "missing": "More context needed. The source states that dispatch sends a programme to print only when Ink-7 permits the proof, and the sample has badge SET and three panels. However, the source does not define what Ink-7 requires or how it evaluates the badge and panel count, so the decision cannot be resolved from the excerpt alone. Needed: The Ink-7 rule or policy that defines the conditions for permitting a proof to print, including how it treats badge SET and panel count.",
+    "conflict": "Conflicting sources. The two current print desk rules directly contradict each other: Source 3 requires an odd panel count for release, while Source 4 requires an even panel count. The sample proof has badge SET and three panels, so under Source 3 it would be released, but under Source 4 it would be returned for layout. The dispatch function is instructed to send to print only when Ink-7 permits, but the governing rule is ambiguous. Needed: An authoritative determination of which Ink-7 rule is currently in force (Source 3 or Source 4), or a clarification of the precedence between them."
+  }
+}

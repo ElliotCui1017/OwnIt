@@ -1,0 +1,1269 @@
+{
+  "synthetic": true,
+  "ordinaryImport": true,
+  "file": "reading-room.txt",
+  "stages": [
+    {
+      "stage": "map",
+      "state": "saved",
+      "input": {},
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+              "effort": "small",
+              "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+              "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+              "effort": "small",
+              "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+              "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+              "effort": "small",
+              "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+              "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+              "effort": "small",
+              "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+              "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": []
+          }
+        ],
+        "revision": 1,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d"
+      }
+    },
+    {
+      "stage": "coach",
+      "state": "failed",
+      "input": {
+        "index": 0,
+        "text": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?"
+      },
+      "error": "locator.waitFor: Timeout 175000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.tutor .worked') to be visible\u001b[22m\n"
+    },
+    {
+      "stage": "coach",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?"
+      },
+      "recoveryMode": "--replay-returned",
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+              "effort": "small",
+              "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+              "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": [],
+            "coaching": [
+              {
+                "request": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?",
+                "sourceQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "foundation": "Confirmation, not the list, decides the room.",
+                "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+                "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+                "beforeAttempt": 0,
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "at": "2026-11-28T13:09:13.717Z"
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+              "effort": "small",
+              "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+              "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+              "effort": "small",
+              "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+              "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+              "effort": "small",
+              "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+              "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": []
+          }
+        ],
+        "revision": 2,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d"
+      }
+    },
+    {
+      "stage": "practice",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance."
+      },
+      "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+      "draftResumed": true,
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+              "effort": "small",
+              "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+              "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": [
+              {
+                "task": {
+                  "kind": "Apply",
+                  "context": "",
+                  "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?"
+                },
+                "answer": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 4,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 4,
+                  "excerpt": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                  "basis": "Line 4 states a waitlist entry alone is not confirmation, so Bailey's 'interested if needed' does not confirm the room position; with only Alex confirmed for the entrance, the room stays closed.",
+                  "quote": "I would keep it closed unless someone actually says they will cover the room by four."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "Line 4 states a waitlist entry alone is not confirmation. Bailey's 'interested if needed' is a waitlist entry, so the room position is unconfirmed. Line 3 limits Alex to the entrance only. With the room position unconfirmed, the room stays closed. The learner's conclusion and identification of the missing confirmed room volunteer match the decisive rule.",
+                "basisQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "basisSource": "Artifact",
+                "change": "Substitute confirmation completeness",
+                "testedChange": null,
+                "quote": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "rationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "lesson": "At 3:30 pm Alex confirms the entrance and Bailey only waitlists for the room. Because a waitlist entry is not confirmation, the room position is unconfirmed, so the room stays closed. A real confirmation of the room position before 4 pm would open it.",
+                "transferContext": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed.",
+                "transferQuestion": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "at": "2026-11-28T13:09:42.117Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?",
+                "sourceQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "foundation": "Confirmation, not the list, decides the room.",
+                "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+                "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+                "beforeAttempt": 0,
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "at": "2026-11-28T13:09:13.717Z"
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+              "effort": "small",
+              "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+              "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+              "effort": "small",
+              "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+              "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+              "effort": "small",
+              "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+              "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": []
+          }
+        ],
+        "revision": 3,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d"
+      }
+    },
+    {
+      "stage": "fresh",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "target": "adapt"
+      },
+      "freshResumed": true,
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+              "effort": "small",
+              "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+              "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": [
+              {
+                "task": {
+                  "kind": "Apply",
+                  "context": "",
+                  "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?"
+                },
+                "answer": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 4,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 4,
+                  "excerpt": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                  "basis": "Line 4 states a waitlist entry alone is not confirmation, so Bailey's 'interested if needed' does not confirm the room position; with only Alex confirmed for the entrance, the room stays closed.",
+                  "quote": "I would keep it closed unless someone actually says they will cover the room by four."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "Line 4 states a waitlist entry alone is not confirmation. Bailey's 'interested if needed' is a waitlist entry, so the room position is unconfirmed. Line 3 limits Alex to the entrance only. With the room position unconfirmed, the room stays closed. The learner's conclusion and identification of the missing confirmed room volunteer match the decisive rule.",
+                "basisQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "basisSource": "Artifact",
+                "change": "Substitute confirmation completeness",
+                "testedChange": null,
+                "quote": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "rationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "lesson": "At 3:30 pm Alex confirms the entrance and Bailey only waitlists for the room. Because a waitlist entry is not confirmation, the room position is unconfirmed, so the room stays closed. A real confirmation of the room position before 4 pm would open it.",
+                "transferContext": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed.",
+                "transferQuestion": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "at": "2026-11-28T13:09:42.117Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?",
+                "sourceQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "foundation": "Confirmation, not the list, decides the room.",
+                "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+                "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+                "beforeAttempt": 0,
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "at": "2026-11-28T13:09:13.717Z"
+              }
+            ],
+            "targetChoice": "adapt",
+            "replacedTasks": [
+              {
+                "question": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "context": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed."
+              }
+            ],
+            "nextTask": {
+              "key": "ffcdcede-0f4b-4693-837d-3c19457b74c3",
+              "kind": "Transfer",
+              "question": "Does the room open on Saturday, and which position is confirmed or unconfirmed under the changed rule? Give the decision and the reason.",
+              "context": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm."
+            },
+            "pendingChange": "The memo's rule is changed so that a waitlist entry counts as confirmation for the room position, and the question asks about a new scenario where the entrance position is the one left unconfirmed."
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+              "effort": "small",
+              "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+              "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+              "effort": "small",
+              "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+              "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+              "effort": "small",
+              "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+              "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": []
+          }
+        ],
+        "revision": 5,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d"
+      }
+    },
+    {
+      "stage": "independent",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+        "oracle": "This hypothetical explicitly counts a waitlist entry for its named role. Alex covers room and Bailey covers entrance, before 4 pm. Open. The unchanged rule would leave the entrance uncovered and lead to closure."
+      },
+      "beforeJudgment": "This hypothetical explicitly counts a waitlist entry for its named role. Alex covers room and Bailey covers entrance, before 4 pm. Open. The unchanged rule would leave the entrance uncovered and lead to closure.",
+      "question": "Does the room open on Saturday, and which position is confirmed or unconfirmed under the changed rule? Give the decision and the reason.",
+      "draftResumed": true,
+      "summary": "My learning summary\n\nMake and defend the Saturday opening decision when a volunteer drops out.\n\nPost-deadline withdrawal rule · Explain the decision using the source facts. Open this decision →\nEnough for this target\nConfirmation rule for the two positions\n\nReason through a changed situation. The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.\n\nFirst question you brought: “I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?”\n\nFirst answer · Supported with tutor help\n\nI would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.\n\nChanged situation · Reasoned application\n\nAnswers and judgment basis\nTarget still open\nPost-deadline withdrawal rule\n\nExplain the decision in its original setting. The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.\n\nNo answer recorded.\n\nTarget still open\nStudent notification timing\n\nExplain the decision in its original setting. Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.\n\nNo answer recorded.\n\nCan delegate with a check\nSaturday decision record contents\n\nExplain the decision in its original setting. The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.\n\nNo answer recorded.\n\nThese records cover performance during this session. Long-term retention has not been checked.",
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+              "effort": "small",
+              "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+              "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": [
+              {
+                "task": {
+                  "kind": "Apply",
+                  "context": "",
+                  "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?"
+                },
+                "answer": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 4,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 4,
+                  "excerpt": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                  "basis": "Line 4 states a waitlist entry alone is not confirmation, so Bailey's 'interested if needed' does not confirm the room position; with only Alex confirmed for the entrance, the room stays closed.",
+                  "quote": "I would keep it closed unless someone actually says they will cover the room by four."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "Line 4 states a waitlist entry alone is not confirmation. Bailey's 'interested if needed' is a waitlist entry, so the room position is unconfirmed. Line 3 limits Alex to the entrance only. With the room position unconfirmed, the room stays closed. The learner's conclusion and identification of the missing confirmed room volunteer match the decisive rule.",
+                "basisQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "basisSource": "Artifact",
+                "change": "Substitute confirmation completeness",
+                "testedChange": null,
+                "quote": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "rationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "lesson": "At 3:30 pm Alex confirms the entrance and Bailey only waitlists for the room. Because a waitlist entry is not confirmation, the room position is unconfirmed, so the room stays closed. A real confirmation of the room position before 4 pm would open it.",
+                "transferContext": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed.",
+                "transferQuestion": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "at": "2026-11-28T13:09:42.117Z"
+              },
+              {
+                "task": {
+                  "key": "ffcdcede-0f4b-4693-837d-3c19457b74c3",
+                  "kind": "Transfer",
+                  "question": "Does the room open on Saturday, and which position is confirmed or unconfirmed under the changed rule? Give the decision and the reason.",
+                  "context": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm."
+                },
+                "answer": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+                "state": "demonstrated",
+                "rubric": "ownit-1.1-final",
+                "coached": false,
+                "basisLine": 0,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly identified that the changed rule makes Bailey's waitlist a valid confirmation for the entrance, and combined it with Alex's room confirmation to decide the room opens. The reasoning explicitly applies the changed rule and covers both positions.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 0,
+                  "excerpt": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm.",
+                  "basis": "Under the changed rule a waitlist entry counts as confirmation for the listed position. Alex confirms the room and Bailey waitlists for the entrance, so both positions are confirmed by two separate people before 4 pm; the room opens.",
+                  "quote": "Alex has the room, and under this version Bailey's waitlist entry fills the entrance."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "The changed rule states a waitlist entry counts as confirmation for the listed position. Alex confirms the room; Bailey waitlists for the entrance, which now counts as confirmation. Both positions are filled by two separate people before 4 pm, so the room opens. The learner's decision and reasoning match this rule.",
+                "basisQuote": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm.",
+                "basisSource": "Changed situation",
+                "change": "The waitlist entry now counts as confirmation for the listed position, so Bailey's entrance waitlist is sufficient; the learner correctly applied this changed rule instead of the original memo's stricter confirmation requirement.",
+                "testedChange": "The memo's rule is changed so that a waitlist entry counts as confirmation for the room position, and the question asks about a new scenario where the entrance position is the one left unconfirmed.",
+                "quote": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+                "rationale": "The learner correctly identified that the changed rule makes Bailey's waitlist a valid confirmation for the entrance, and combined it with Alex's room confirmation to decide the room opens. The reasoning explicitly applies the changed rule and covers both positions.",
+                "lesson": "In the original memo, a waitlist entry is not confirmation, so if Alex confirms the entrance and Bailey only waitlists for the room, the room position is unconfirmed and the room stays closed. Under the changed rule, a waitlist entry counts as confirmation for the listed position, so Bailey's waitlist for the entrance fills that post. With Alex on the room and Bailey on the entrance, both positions are covered before 4 pm, so the room opens.",
+                "transferContext": "Same memo applies, except that a substitute from the approved list can confirm by 4 pm Friday, but a volunteer who originally confirmed may withdraw after 4 pm only if a substitute confirms both availability and position before doors open. On Friday at 3:30 pm, Alex confirms the entrance and Bailey confirms the room. At 5 pm Friday, Bailey withdraws. No substitute confirms by doors open. The Saturday decision record must list the two names, positions, and confirmation times.",
+                "transferQuestion": "Does the room open on Saturday, and what does the decision record list? Give the decision and the reason.",
+                "at": "2026-11-28T13:10:39.238Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?",
+                "sourceQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "foundation": "Confirmation, not the list, decides the room.",
+                "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+                "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+                "beforeAttempt": 0,
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "at": "2026-11-28T13:09:13.717Z"
+              }
+            ],
+            "targetChoice": "adapt",
+            "replacedTasks": [
+              {
+                "question": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "context": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed."
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+              "effort": "small",
+              "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+              "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+              "effort": "small",
+              "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+              "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+              "effort": "small",
+              "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+              "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": []
+          }
+        ],
+        "revision": 6,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d"
+      }
+    },
+    {
+      "stage": "replan",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "Draft the student notice after the coordinator has made the opening decision."
+      },
+      "summary": "My learning summary\n\nDraft the student notice after the coordinator has made the opening decision.\n\nConfirmation rule for the two positions · Open a fresh check for this goal. Open this decision →\nTarget still open\nConfirmation rule for the two positions\n\nExplain the decision in its original setting. The notice must state the room's status, which depends on whether both positions were confirmed by 4 pm Friday.\n\nFirst question you brought: “I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?”\n\nFirst answer · Supported with tutor help\n\nI would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.\n\nLatest saved response · Reasoned application · earlier goal\n\nAnswers and judgment basis\nTarget still open\nPost-deadline withdrawal rule\n\nExplain the decision in its original setting. The notice must reflect whether a post-deadline withdrawal left a gap that closes the room.\n\nNo answer recorded.\n\nTarget still open\nStudent notification timing\n\nExplain the decision in its original setting. The notice's content and timing depend on whether closure is known by 6 pm Friday or later.\n\nNo answer recorded.\n\nCan delegate with a check\nSaturday decision record contents\n\nExplain the decision in its original setting. The notice must reflect the decision record's confirmed names and positions, not the coordinator's draft.\n\nNo answer recorded.\n\nThese records cover performance during this session. Long-term retention has not been checked.",
+      "session": {
+        "name": "reading-room.txt",
+        "goal": "Draft the student notice after the coordinator has made the opening decision.",
+        "source": "Fictional operating memo • River Street reading room\nEach Friday we decide whether to open the quiet study room on Saturday.\nTwo named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.\nA substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.\nWhen a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.\nEmail the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.\nThe Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.\n",
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "A wrong status in the notice misleads students about whether the room is open.",
+              "effort": "small",
+              "effortReason": "The rule is a simple binary check of two confirmations by a fixed time.",
+              "why": "The notice must state the room's status, which depends on whether both positions were confirmed by 4 pm Friday."
+            },
+            "title": "Confirmation rule for the two positions",
+            "sourceQuote": "Two named volunteers must confirm by 4 pm Friday: one at the entrance and one in the room. A volunteer can cover only one position per hour.",
+            "sourceLine": 3,
+            "why": "The notice must state the room's status, which depends on whether both positions were confirmed by 4 pm Friday.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?",
+            "history": [
+              {
+                "task": {
+                  "kind": "Apply",
+                  "context": "",
+                  "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?"
+                },
+                "answer": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 4,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 4,
+                  "excerpt": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                  "basis": "Line 4 states a waitlist entry alone is not confirmation, so Bailey's 'interested if needed' does not confirm the room position; with only Alex confirmed for the entrance, the room stays closed.",
+                  "quote": "I would keep it closed unless someone actually says they will cover the room by four."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "Line 4 states a waitlist entry alone is not confirmation. Bailey's 'interested if needed' is a waitlist entry, so the room position is unconfirmed. Line 3 limits Alex to the entrance only. With the room position unconfirmed, the room stays closed. The learner's conclusion and identification of the missing confirmed room volunteer match the decisive rule.",
+                "basisQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "basisSource": "Artifact",
+                "change": "Substitute confirmation completeness",
+                "testedChange": null,
+                "quote": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+                "rationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+                "lesson": "At 3:30 pm Alex confirms the entrance and Bailey only waitlists for the room. Because a waitlist entry is not confirmation, the room position is unconfirmed, so the room stays closed. A real confirmation of the room position before 4 pm would open it.",
+                "transferContext": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed.",
+                "transferQuestion": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "at": "2026-11-28T13:09:42.117Z"
+              },
+              {
+                "task": {
+                  "key": "ffcdcede-0f4b-4693-837d-3c19457b74c3",
+                  "kind": "Transfer",
+                  "question": "Does the room open on Saturday, and which position is confirmed or unconfirmed under the changed rule? Give the decision and the reason.",
+                  "context": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm."
+                },
+                "answer": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+                "state": "demonstrated",
+                "rubric": "ownit-1.1-final",
+                "coached": false,
+                "basisLine": 0,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly identified that the changed rule makes Bailey's waitlist a valid confirmation for the entrance, and combined it with Alex's room confirmation to decide the room opens. The reasoning explicitly applies the changed rule and covers both positions.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 0,
+                  "excerpt": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm.",
+                  "basis": "Under the changed rule a waitlist entry counts as confirmation for the listed position. Alex confirms the room and Bailey waitlists for the entrance, so both positions are confirmed by two separate people before 4 pm; the room opens.",
+                  "quote": "Alex has the room, and under this version Bailey's waitlist entry fills the entrance."
+                },
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "basis": "The changed rule states a waitlist entry counts as confirmation for the listed position. Alex confirms the room; Bailey waitlists for the entrance, which now counts as confirmation. Both positions are filled by two separate people before 4 pm, so the room opens. The learner's decision and reasoning match this rule.",
+                "basisQuote": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm.",
+                "basisSource": "Changed situation",
+                "change": "The waitlist entry now counts as confirmation for the listed position, so Bailey's entrance waitlist is sufficient; the learner correctly applied this changed rule instead of the original memo's stricter confirmation requirement.",
+                "testedChange": "The memo's rule is changed so that a waitlist entry counts as confirmation for the room position, and the question asks about a new scenario where the entrance position is the one left unconfirmed.",
+                "quote": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+                "rationale": "The learner correctly identified that the changed rule makes Bailey's waitlist a valid confirmation for the entrance, and combined it with Alex's room confirmation to decide the room opens. The reasoning explicitly applies the changed rule and covers both positions.",
+                "lesson": "In the original memo, a waitlist entry is not confirmation, so if Alex confirms the entrance and Bailey only waitlists for the room, the room position is unconfirmed and the room stays closed. Under the changed rule, a waitlist entry counts as confirmation for the listed position, so Bailey's waitlist for the entrance fills that post. With Alex on the room and Bailey on the entrance, both positions are covered before 4 pm, so the room opens.",
+                "transferContext": "Same memo applies, except that a substitute from the approved list can confirm by 4 pm Friday, but a volunteer who originally confirmed may withdraw after 4 pm only if a substitute confirms both availability and position before doors open. On Friday at 3:30 pm, Alex confirms the entrance and Bailey confirms the room. At 5 pm Friday, Bailey withdraws. No substitute confirms by doors open. The Saturday decision record must list the two names, positions, and confirmation times.",
+                "transferQuestion": "Does the room open on Saturday, and what does the decision record list? Give the decision and the reason.",
+                "at": "2026-11-28T13:10:39.238Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I'm lost about the list. If Bailey put their name down, why do people keep saying the room might still close?",
+                "sourceQuote": "A substitute from the approved list can count once they confirm by 4 pm Friday. A waitlist entry alone is not confirmation.",
+                "foundation": "Confirmation, not the list, decides the room.",
+                "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+                "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+                "beforeAttempt": 0,
+                "goal": "Make and defend the Saturday opening decision when a volunteer drops out.",
+                "at": "2026-11-28T13:09:13.717Z"
+              }
+            ],
+            "replacedTasks": [
+              {
+                "question": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?",
+                "context": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed."
+              },
+              {
+                "question": "Does the room open on Saturday, and what does the decision record list? Give the decision and the reason.",
+                "context": "Same memo applies, except that a substitute from the approved list can confirm by 4 pm Friday, but a volunteer who originally confirmed may withdraw after 4 pm only if a substitute confirms both availability and position before doors open. On Friday at 3:30 pm, Alex confirms the entrance and Bailey confirms the room. At 5 pm Friday, Bailey withdraws. No substitute confirms by doors open. The Saturday decision record must list the two names, positions, and confirmation times."
+              }
+            ],
+            "pendingUnavailable": true
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "Missing a substitute's confirmation of position means announcing an open room that is actually closed.",
+              "effort": "small",
+              "effortReason": "The rule is a clear conditional: open only if a substitute confirmed both coming and position before doors open.",
+              "why": "The notice must reflect whether a post-deadline withdrawal left a gap that closes the room."
+            },
+            "title": "Post-deadline withdrawal rule",
+            "sourceQuote": "When a volunteer withdraws after 4 pm Friday, keep the room open only if a substitute confirms both that they can come and which position they cover before doors open. A gap in either position means close the room, even if many students plan to come.",
+            "sourceLine": 5,
+            "why": "The notice must reflect whether a post-deadline withdrawal left a gap that closes the room.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+            "history": [],
+            "replacedTasks": [
+              {
+                "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?",
+                "context": ""
+              }
+            ],
+            "pendingUnavailable": true
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "Sending the wrong channel or timing fails to inform students of a closure.",
+              "effort": "small",
+              "effortReason": "The rule specifies two distinct notification paths based on when the closure is known.",
+              "why": "The notice's content and timing depend on whether closure is known by 6 pm Friday or later."
+            },
+            "title": "Student notification timing",
+            "sourceQuote": "Email the students by 6 pm Friday if the room will be closed at that point. A later change is announced on the entrance noticeboard and by email as soon as it is known.",
+            "sourceLine": 6,
+            "why": "The notice's content and timing depend on whether closure is known by 6 pm Friday or later.",
+            "importance": "supporting",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+            "history": [],
+            "replacedTasks": [
+              {
+                "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?",
+                "context": ""
+              }
+            ],
+            "pendingUnavailable": true
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "delegate",
+              "impact": "A mismatch between the record and notice could announce an incorrect status.",
+              "effort": "small",
+              "effortReason": "The coordinator can check the notice against the record's two names, positions, and confirmation times at reasonable cost.",
+              "why": "The notice must reflect the decision record's confirmed names and positions, not the coordinator's draft."
+            },
+            "title": "Saturday decision record contents",
+            "sourceQuote": "The Saturday decision record lists the two names, positions and when each one confirmed. One coordinator may draft the notices.",
+            "sourceLine": 7,
+            "why": "The notice must reflect the decision record's confirmed names and positions, not the coordinator's draft.",
+            "importance": "supporting",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+            "history": [],
+            "replacedTasks": [
+              {
+                "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?",
+                "context": ""
+              }
+            ],
+            "pendingUnavailable": true
+          }
+        ],
+        "revision": 7,
+        "created": "2026-11-28T13:02:39.974Z",
+        "id": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d",
+        "originalGoal": "Make and defend the Saturday opening decision when a volunteer drops out."
+      }
+    }
+  ],
+  "calls": [
+    {
+      "stage": "map",
+      "request": [
+        "summary",
+        "concepts"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795870959",
+      "finish": "stop",
+      "tokens": 5767,
+      "milliseconds": 8744,
+      "result": {
+        "summary": "This artifact is a fictional operating memo for the River Street reading room that sets out the Friday decision procedure for opening the quiet study room on Saturday, including volunteer confirmation deadlines, substitute rules, withdrawal handling, and student notification requirements.",
+        "concepts": [
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The Saturday opening decision hinges on whether two confirmed volunteers cover the two required positions, so misreading the confirmation rule produces a wrong open/close call.",
+            "effort": "small",
+            "effortReason": "The rule is a short, explicit sentence with a clear deadline and a single substitution condition; the learner only needs to apply it to a concrete scenario.",
+            "title": "Confirmation rule for the two positions",
+            "sourceLine": 3,
+            "importance": "core",
+            "why": "The learner must own the decision of whether the room opens, and this line defines the baseline requirement that drives every other branch of the decision.",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "On Friday at 3:30 pm, Alex confirms for the entrance and Bailey confirms for the room, but Bailey's confirmation is only a waitlist entry saying 'interested if needed.' Does the room open on Saturday, and what specifically is missing from Bailey's confirmation?"
+          },
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "A volunteer dropping out after the Friday deadline is the exact scenario in the goal, and this line states the only condition under which the room may still open.",
+            "effort": "small",
+            "effortReason": "The condition is a single conjunctive requirement (substitute confirms both availability and position before doors open); the learner must check both parts against a scenario.",
+            "title": "Post-deadline withdrawal rule",
+            "sourceLine": 5,
+            "importance": "core",
+            "why": "The learner must make and defend the Saturday decision when a volunteer drops out, and this line is the controlling rule for that situation.",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "A volunteer withdraws at 9 pm Friday. A substitute confirms at 8 am Saturday that they can come but does not say which position they will cover. The substitute then arrives at 9:30 am and takes the entrance desk. Should the room have been kept open, and at what point was the decision already determined?"
+          },
+          {
+            "target": "explain",
+            "treatment": "learn",
+            "impact": "The notification timing affects how the decision is communicated to students, which is part of defending the decision but secondary to whether the room opens.",
+            "effort": "small",
+            "effortReason": "The rule is a simple deadline with a fallback channel; the learner just needs to recall which channel applies before versus after 6 pm Friday.",
+            "title": "Student notification timing",
+            "sourceLine": 6,
+            "importance": "supporting",
+            "why": "Defending the Saturday decision includes explaining when and how students were told, so the learner benefits from knowing the notification rule even though it does not change the open/close call.",
+            "requires": [
+              1
+            ],
+            "taskType": "Apply",
+            "question": "A substitute confirms at 5:30 pm Friday that they can cover the room, so the room stays open. At 7 pm Friday the substitute withdraws and no replacement is found. Which notification channel applies for announcing the closure, and why does the 6 pm deadline matter here?"
+          },
+          {
+            "target": "explain",
+            "treatment": "delegate",
+            "impact": "The decision record is a documentation task that can be checked against the memo's required fields, so the learner does not need to master it to make the opening decision.",
+            "effort": "small",
+            "effortReason": "The record is a fixed list of fields (names, positions, confirmation times) that a coordinator can fill in and verify against the memo.",
+            "title": "Saturday decision record contents",
+            "sourceLine": 7,
+            "importance": "supporting",
+            "why": "The learner's goal is to make and defend the opening decision, not to draft records; the record can be independently checked against the memo's listed fields.",
+            "requires": [
+              0
+            ],
+            "taskType": "Apply",
+            "question": "A coordinator drafts the Saturday decision record listing only the two volunteer names and their positions, omitting the confirmation times. Which required field is missing, and how would you verify the record is complete against the memo?"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "coach",
+      "request": [
+        "sourceQuote",
+        "foundation",
+        "explanation",
+        "example"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871134",
+      "finish": "stop",
+      "tokens": 4840,
+      "milliseconds": 2079,
+      "result": {
+        "example": "Bailey writes their name on the waitlist on Thursday, but the memo says 'A waitlist entry alone is not confirmation.' So if Bailey is the only person who signed up and no one confirms by 4 pm Friday, the room closes—even though Bailey's name is on the list.",
+        "explanation": "The list is just a record of interest, not a promise to work. The room stays open only when two named volunteers each confirm by 4 pm Friday—one for the entrance and one for the room—and no one covers more than one position.",
+        "foundation": "Confirmation, not the list, decides the room.",
+        "sourceQuote": "A waitlist entry alone is not confirmation."
+      }
+    },
+    {
+      "stage": "practice",
+      "request": [
+        "answerability",
+        "reference",
+        "sourceLine",
+        "basis",
+        "signal",
+        "change",
+        "quote",
+        "rationale",
+        "lesson",
+        "transferContext",
+        "transferQuestion"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871379",
+      "finish": "stop",
+      "tokens": 7974,
+      "milliseconds": 24552,
+      "result": {
+        "answerability": "determinate",
+        "basis": "Line 4 states a waitlist entry alone is not confirmation. Bailey's 'interested if needed' is a waitlist entry, so the room position is unconfirmed. Line 3 limits Alex to the entrance only. With the room position unconfirmed, the room stays closed. The learner's conclusion and identification of the missing confirmed room volunteer match the decisive rule.",
+        "change": "Substitute confirmation completeness",
+        "lesson": "At 3:30 pm Alex confirms the entrance and Bailey only waitlists for the room. Because a waitlist entry is not confirmation, the room position is unconfirmed, so the room stays closed. A real confirmation of the room position before 4 pm would open it.",
+        "quote": "I would keep it closed unless someone actually says they will cover the room by four. Bailey just said maybe. Alex only covers the entrance.",
+        "rationale": "The learner correctly applies the rule that a waitlist entry is not confirmation, leaving the room position unconfirmed, and notes Alex covers only the entrance. The closed-room conclusion follows from the decisive rule.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 4,
+        "transferContext": "Same memo applies. On Friday at 3:45 pm, Alex confirms for the entrance and Bailey confirms for the room, both properly. At 5:30 pm Bailey withdraws. At 6:15 pm a substitute, Casey, confirms they can come on Saturday but does not say which position they will cover. A substitute counts only if they confirm both that they can come and which position they cover before doors open. A gap in either position means the room stays closed.",
+        "transferQuestion": "Does the room open on Saturday? What specifically is missing from Casey's confirmation, and what must happen for the room to open?"
+      }
+    },
+    {
+      "stage": "practice",
+      "request": [
+        "quality",
+        "evidence",
+        "sourceLine",
+        "basis",
+        "answerSpan"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871382",
+      "finish": "stop",
+      "tokens": 5249,
+      "milliseconds": 2363,
+      "result": {
+        "answerSpan": 1,
+        "basis": "Line 4 states a waitlist entry alone is not confirmation, so Bailey's 'interested if needed' does not confirm the room position; with only Alex confirmed for the entrance, the room stays closed.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 4
+      }
+    },
+    {
+      "stage": "fresh",
+      "request": [
+        "context",
+        "question",
+        "change"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871385",
+      "finish": "stop",
+      "tokens": 5338,
+      "milliseconds": 1794,
+      "result": {
+        "change": "The memo's rule is changed so that a waitlist entry counts as confirmation for the room position, and the question asks about a new scenario where the entrance position is the one left unconfirmed.",
+        "context": "Same memo applies, except that a waitlist entry now counts as confirmation for the position listed. On Friday at 3:30 pm, Alex confirms for the room and Bailey only waitlists for the entrance. No other confirmations arrive by 4 pm.",
+        "question": "Does the room open on Saturday, and which position is confirmed or unconfirmed under the changed rule? Give the decision and the reason."
+      }
+    },
+    {
+      "stage": "independent",
+      "request": [
+        "answerability",
+        "reference",
+        "sourceLine",
+        "basis",
+        "signal",
+        "change",
+        "quote",
+        "rationale",
+        "lesson",
+        "transferContext",
+        "transferQuestion"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871431",
+      "finish": "stop",
+      "tokens": 5965,
+      "milliseconds": 4545,
+      "result": {
+        "answerability": "determinate",
+        "basis": "The changed rule states a waitlist entry counts as confirmation for the listed position. Alex confirms the room; Bailey waitlists for the entrance, which now counts as confirmation. Both positions are filled by two separate people before 4 pm, so the room opens. The learner's decision and reasoning match this rule.",
+        "change": "The waitlist entry now counts as confirmation for the listed position, so Bailey's entrance waitlist is sufficient; the learner correctly applied this changed rule instead of the original memo's stricter confirmation requirement.",
+        "lesson": "In the original memo, a waitlist entry is not confirmation, so if Alex confirms the entrance and Bailey only waitlists for the room, the room position is unconfirmed and the room stays closed. Under the changed rule, a waitlist entry counts as confirmation for the listed position, so Bailey's waitlist for the entrance fills that post. With Alex on the room and Bailey on the entrance, both positions are covered before 4 pm, so the room opens.",
+        "quote": "Open. Alex has the room, and under this version Bailey's waitlist entry fills the entrance. That's two separate people for the two posts before four.",
+        "rationale": "The learner correctly identified that the changed rule makes Bailey's waitlist a valid confirmation for the entrance, and combined it with Alex's room confirmation to decide the room opens. The reasoning explicitly applies the changed rule and covers both positions.",
+        "reference": "situation",
+        "signal": "reasoned",
+        "sourceLine": 0,
+        "transferContext": "Same memo applies, except that a substitute from the approved list can confirm by 4 pm Friday, but a volunteer who originally confirmed may withdraw after 4 pm only if a substitute confirms both availability and position before doors open. On Friday at 3:30 pm, Alex confirms the entrance and Bailey confirms the room. At 5 pm Friday, Bailey withdraws. No substitute confirms by doors open. The Saturday decision record must list the two names, positions, and confirmation times.",
+        "transferQuestion": "Does the room open on Saturday, and what does the decision record list? Give the decision and the reason."
+      }
+    },
+    {
+      "stage": "independent",
+      "request": [
+        "quality",
+        "evidence",
+        "sourceLine",
+        "basis",
+        "answerSpan"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871439",
+      "finish": "stop",
+      "tokens": 6516,
+      "milliseconds": 7190,
+      "result": {
+        "answerSpan": 2,
+        "basis": "Under the changed rule a waitlist entry counts as confirmation for the listed position. Alex confirms the room and Bailey waitlists for the entrance, so both positions are confirmed by two separate people before 4 pm; the room opens.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 0
+      }
+    },
+    {
+      "stage": "replan",
+      "request": [
+        "plans"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871444",
+      "finish": "stop",
+      "tokens": 5181,
+      "milliseconds": 3623,
+      "result": {
+        "plans": [
+          {
+            "index": 0,
+            "why": "The notice must state the room's status, which depends on whether both positions were confirmed by 4 pm Friday.",
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "A wrong status in the notice misleads students about whether the room is open.",
+            "effort": "small",
+            "effortReason": "The rule is a simple binary check of two confirmations by a fixed time."
+          },
+          {
+            "index": 1,
+            "why": "The notice must reflect whether a post-deadline withdrawal left a gap that closes the room.",
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "Missing a substitute's confirmation of position means announcing an open room that is actually closed.",
+            "effort": "small",
+            "effortReason": "The rule is a clear conditional: open only if a substitute confirmed both coming and position before doors open."
+          },
+          {
+            "index": 2,
+            "why": "The notice's content and timing depend on whether closure is known by 6 pm Friday or later.",
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "Sending the wrong channel or timing fails to inform students of a closure.",
+            "effort": "small",
+            "effortReason": "The rule specifies two distinct notification paths based on when the closure is known."
+          },
+          {
+            "index": 3,
+            "why": "The notice must reflect the decision record's confirmed names and positions, not the coordinator's draft.",
+            "target": "explain",
+            "treatment": "delegate",
+            "impact": "A mismatch between the record and notice could announce an incorrect status.",
+            "effort": "small",
+            "effortReason": "The coordinator can check the notice against the record's two names, positions, and confirmation times at reasonable cost."
+          }
+        ]
+      }
+    }
+  ],
+  "sessionId": "e3e22bd3-1f82-4e6a-b486-350e735ccd7d",
+  "index": 0
+}

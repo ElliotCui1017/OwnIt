@@ -1,0 +1,1707 @@
+{
+  "synthetic": true,
+  "sessions": {
+    "kit": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+    "stage": "7f4c57b8-18ff-4296-afe5-a5566f08bb5c",
+    "curfew": "aa0c4d69-dac7-4a00-918e-acf7d5f711ec",
+    "counter": "fb1bd2bd-b625-4e56-b588-59859ea26098",
+    "v2": "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+    "v3": "613b9453-d5a3-4f3a-9e1f-31969b253be3"
+  },
+  "stages": [
+    {
+      "stage": "map-kit",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874747",
+          "finish": "stop",
+          "tokens": 5315,
+          "milliseconds": 9130,
+          "response": {
+            "summary": "This artifact defines a simple allocation rule for promising field kits: a request is approved only if the remaining usable stock, after subtracting units already promised to others, is at least the requested quantity, with equality allowed. It also directs that the pickup desk be recorded after the decision is made.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Misapplying the boundary condition (treating equality as insufficient) would reject valid requests and under-allocate stock; misapplying it as strict inequality would over-promise and create shortages.",
+                "effort": "small",
+                "effortReason": "The rule is a single inequality with a clear boundary; understanding it requires only basic arithmetic and careful reading of 'at least'.",
+                "title": "Allocation rule with equality boundary",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own this decision because the boundary condition determines exactly when a promise is valid, and getting it wrong causes either lost availability or overcommitment.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning."
+              },
+              {
+                "target": "adapt",
+                "treatment": "learn",
+                "impact": "If the pickup desk is not recorded after the decision, downstream staff cannot locate the kit, causing operational delays and potential loss of the promised item.",
+                "effort": "small",
+                "effortReason": "Recording the desk is a single procedural step; adapting to a changed constraint (e.g., desk not yet assigned) requires only a simple decision about when to record it.",
+                "title": "Record pickup desk after decision",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "This step is a follow-through action that supports the allocation decision; it is useful for the learner to handle correctly but is secondary to the core rule.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Apply",
+                "question": "After you decide to promise a kit, the pickup desk is not yet known because the requester is unsure of their location. Using line 2, what should you do about recording the desk, and why does the timing of recording matter?"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [],
+      "milliseconds": 10564
+    },
+    {
+      "stage": "answer-kit",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874783",
+          "finish": "stop",
+          "tokens": 7303,
+          "milliseconds": 25745,
+          "response": {
+            "answerability": "determinate",
+            "basis": "Line 1 fully specifies the rule: promise if usable stock minus promised units is at least the requested quantity, with equality sufficient. 10 − 7 = 3 and the request is 3, so 3 ≥ 3 and the request is promised. The learner's arithmetic and application are correct.",
+            "change": "The comparison operator changes from 'at least' (≥) to 'strictly greater than' (>), so equality no longer qualifies. New reasoning must check whether the available balance strictly exceeds the request instead of merely meeting it.",
+            "lesson": "With 10 usable units and 7 already promised, the available balance is 10 − 7 = 3. The request is for 3, and since the rule accepts 'at least' the requested quantity, 3 ≥ 3 holds and the request is promised. The equality boundary is decisive: if the rule required strictly more than the request, the same balance of 3 would fail.",
+            "quote": "The request exactly matches those three, and equality qualifies.",
+            "rationale": "The learner computed 10 − 7 = 3, matched it to the request of 3, and applied the 'at least' rule, noting equality qualifies. Both the mechanism and the requested decision are correct, so this is reasoned.",
+            "reference": "source",
+            "signal": "reasoned",
+            "sourceLine": 1,
+            "transferContext": "The same field kit rule now reads: 'A field kit can be promised only if usable stock minus units already promised is strictly greater than the requested quantity.' Usable stock is 10 units, 7 units are already promised, and the request is for 3 units.",
+            "transferQuestion": "Apply the changed rule and state whether the request is promised. Explain how the equality boundary now decides the outcome."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874786",
+          "finish": "stop",
+          "tokens": 5205,
+          "milliseconds": 3560,
+          "response": {
+            "answerSpan": 3,
+            "basis": "The rule states usable stock minus units already promised must be at least the requested quantity, with equality sufficient. 10 - 7 = 3, which equals the request of 3, so the request is promised. The answer correctly applies this and explains that equality qualifies.",
+            "evidence": "supports",
+            "quality": "sound",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+      "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+      "reading": {
+        "task": {
+          "kind": "Explain",
+          "context": "",
+          "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning."
+        },
+        "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+        "state": "supported",
+        "rubric": "ownit-1.1-final",
+        "coached": false,
+        "basisLine": 1,
+        "comparedLine": null,
+        "comparedQuote": null,
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner computed 10 − 7 = 3, matched it to the request of 3, and applied the 'at least' rule, noting equality qualifies. Both the mechanism and the requested decision are correct, so this is reasoned.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 1,
+          "excerpt": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+          "basis": "The rule states usable stock minus units already promised must be at least the requested quantity, with equality sufficient. 10 - 7 = 3, which equals the request of 3, so the request is promised. The answer correctly applies this and explains that equality qualifies.",
+          "quote": "The request exactly matches those three, and equality qualifies."
+        },
+        "goal": "Explain and make the allocation decision, including its boundary.",
+        "basis": "Line 1 fully specifies the rule: promise if usable stock minus promised units is at least the requested quantity, with equality sufficient. 10 − 7 = 3 and the request is 3, so 3 ≥ 3 and the request is promised. The learner's arithmetic and application are correct.",
+        "basisQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+        "basisSource": "Artifact",
+        "change": "The comparison operator changes from 'at least' (≥) to 'strictly greater than' (>), so equality no longer qualifies. New reasoning must check whether the available balance strictly exceeds the request instead of merely meeting it.",
+        "testedChange": null,
+        "quote": "The request exactly matches those three, and equality qualifies.",
+        "rationale": "The learner computed 10 − 7 = 3, matched it to the request of 3, and applied the 'at least' rule, noting equality qualifies. Both the mechanism and the requested decision are correct, so this is reasoned.",
+        "lesson": "With 10 usable units and 7 already promised, the available balance is 10 − 7 = 3. The request is for 3, and since the rule accepts 'at least' the requested quantity, 3 ≥ 3 holds and the request is promised. The equality boundary is decisive: if the rule required strictly more than the request, the same balance of 3 would fail.",
+        "transferContext": "The same field kit rule now reads: 'A field kit can be promised only if usable stock minus units already promised is strictly greater than the requested quantity.' Usable stock is 10 units, 7 units are already promised, and the request is for 3 units.",
+        "transferQuestion": "Apply the changed rule and state whether the request is promised. Explain how the equality boundary now decides the outcome.",
+        "at": "2026-11-28T14:06:26.871Z"
+      },
+      "profile": [
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 30709
+    },
+    {
+      "stage": "map-stage",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874796",
+          "finish": "stop",
+          "tokens": 5261,
+          "milliseconds": 4848,
+          "response": {
+            "summary": "This artifact defines a two-step rule for allocating a rehearsal slot: first, check that the minutes remaining after a compulsory room reset are at least enough to cover the whole scene (an exact fit qualifies), and only then write the stage name on the call sheet.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The decision to offer a rehearsal slot hinges entirely on this boundary condition; misapplying it could deny or grant a slot incorrectly.",
+                "effort": "small",
+                "effortReason": "The rule is a single comparison with a clear equality clause; understanding it requires only reading the condition literally.",
+                "title": "Exact-fit qualification for rehearsal slot",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own this decision because it is the sole gate for offering a slot, and the exact-fit clause is the subtle part.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "The rule says an exact fit qualifies. If the scene requires 30 minutes and the minutes left after the room reset are exactly 30, should you offer the slot, and why does the wording 'an exact fit qualifies' matter for this decision?"
+              },
+              {
+                "target": "explain",
+                "treatment": "learn",
+                "impact": "Writing the stage name is the required follow-up action; getting it wrong could misidentify who is scheduled.",
+                "effort": "small",
+                "effortReason": "This is a straightforward procedural step with no conditions; it only requires knowing what to write and where.",
+                "title": "Call sheet entry after slot approval",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "This step is a simple consequence of the allocation decision; the learner needs it to complete the process but it carries less risk than the boundary check.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Explain",
+                "question": "After you decide to offer the rehearsal slot, what specific information must you write on the call sheet, and why is this step placed after the allocation decision rather than before it?"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 6239
+    },
+    {
+      "stage": "compare-stage",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874825",
+          "finish": "stop",
+          "tokens": 7351,
+          "milliseconds": 23024,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "Grant the request when available capacity after existing commitments is at least the requested amount, with equality qualifying.",
+                "boundary": "The unit changes from stock units to minutes, but the eligibility condition (available = capacity − committed ≥ requested, equality sufficient) is unchanged.",
+                "covers": false,
+                "reason": "Both rules compute available capacity as capacity minus committed and grant when it meets the request with equality sufficient; only the unit differs (units vs minutes), so the decision logic transfers directly to the current goal."
+              },
+              {
+                "index": 1,
+                "previous": 1,
+                "relation": "related",
+                "oldLine": 2,
+                "newLine": 2,
+                "principle": "After making the allocation decision, record the relevant operational detail.",
+                "boundary": "The specific detail recorded differs (pickup desk vs stage name); only the recording step itself is the shared mechanism.",
+                "covers": false,
+                "reason": "Both are post-decision recording steps with the same dependency on the prior decision; the recorded detail differs, so the mechanism transfers but the specific entry does not."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "artifact",
+        "previousId": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+        "currentId": "7f4c57b8-18ff-4296-afe5-a5566f08bb5c",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "Both rules compute available capacity as capacity minus committed and grant when it meets the request with equality sufficient; only the unit differs (units vs minutes), so the decision logic transfers directly to the current goal.",
+            "principle": "Grant the request when available capacity after existing commitments is at least the requested amount, with equality qualifying.",
+            "boundary": "The unit changes from stock units to minutes, but the eligibility condition (available = capacity − committed ≥ requested, equality sufficient) is unchanged.",
+            "covers": false,
+            "attempt": 0,
+            "action": "study",
+            "unchangedScope": false,
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene. An exact fit qualifies.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 1,
+            "relation": "related",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "Both are post-decision recording steps with the same dependency on the prior decision; the recorded detail differs, so the mechanism transfers but the specific entry does not.",
+            "principle": "After making the allocation decision, record the relevant operational detail.",
+            "boundary": "The specific detail recorded differs (pickup desk vs stage name); only the recording step itself is the shared mechanism.",
+            "covers": false,
+            "attempt": -1,
+            "action": "study",
+            "unchangedScope": false,
+            "oldQuote": "Record the pickup desk after deciding.",
+            "newQuote": "Write the stage name on the call sheet.",
+            "oldTitle": "Record pickup desk after decision",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T14:07:05.756Z",
+        "previousName": "Field kit booking",
+        "stale": false,
+        "removed": [
+          {
+            "line": 1,
+            "text": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient."
+          },
+          {
+            "line": 2,
+            "text": "Record the pickup desk after deciding."
+          }
+        ],
+        "added": [
+          {
+            "line": 1,
+            "text": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene. An exact fit qualifies."
+          },
+          {
+            "line": 2,
+            "text": "Write the stage name on the call sheet."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": []
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 24701
+    },
+    {
+      "stage": "fresh-stage",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874840",
+          "finish": "stop",
+          "tokens": 5374,
+          "milliseconds": 9064,
+          "response": {
+            "sourceLine": 1,
+            "variable": "minutes left after the compulsory room reset",
+            "firstFacts": "The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 15 minutes, leaving 45 minutes. The scene requires 45 minutes of rehearsal time.",
+            "secondFacts": "The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 16 minutes, leaving 44 minutes. The scene requires 45 minutes of rehearsal time."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874856",
+          "finish": "stop",
+          "tokens": 5859,
+          "milliseconds": 15357,
+          "response": {
+            "basis": "The target line sets the eligibility condition: available minutes after the compulsory reset must cover the scene requirement, with an exact fit qualifying. First case: 60 − 15 = 45 minutes left, scene needs 45, so 45 ≥ 45 and the exact fit qualifies — offer the slot. Second case: 60 − 16 = 44 minutes left, scene needs 45, so 44 < 45 and the slot is not offered. The pair varies the reset time to test both sides of the equality boundary, yielding distinct decisions on the same decision rule.",
+            "firstDecision": "Offer the rehearsal slot: 45 minutes remain after the reset and the scene needs exactly 45, so the exact fit qualifies.",
+            "quality": "sound",
+            "secondDecision": "Do not offer the rehearsal slot: only 44 minutes remain after the reset, which does not cover the 45-minute scene.",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "task": {
+        "key": "e1556be5-a262-4b5c-bad6-617869677329",
+        "kind": "Transfer",
+        "context": "A. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 15 minutes, leaving 45 minutes. The scene requires 45 minutes of rehearsal time.\n\nB. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 16 minutes, leaving 44 minutes. The scene requires 45 minutes of rehearsal time.",
+        "question": "What decision would you make in each case? Trace the facts that change the result.",
+        "application": {
+          "signature": "[{\"id\":\"6b89d5df-1eb5-40cc-a7bf-0b038e352ae8\",\"index\":0,\"attempt\":0,\"comparisonAt\":\"2026-11-28T14:07:05.756Z\"},\"Explain and make the allocation decision, including its boundary.\",\"explain\",0]",
+          "mode": "pair",
+          "reason": "",
+          "link": {
+            "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+            "index": 0,
+            "attempt": 0,
+            "comparisonAt": "2026-11-28T14:07:05.756Z"
+          },
+          "line": 1
+        }
+      },
+      "profile": [
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 25937
+    },
+    {
+      "stage": "answer-stage",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874885",
+          "finish": "stop",
+          "tokens": 5922,
+          "milliseconds": 5125,
+          "response": {
+            "answerability": "determinate",
+            "basis": "The rule states a rehearsal slot is offered only if minutes left after the reset cover the whole scene, with an exact fit qualifying. In A, 60 - 15 = 45, exactly matching the 45-minute scene, so the slot is offered. In B, 60 - 16 = 44, which is less than 45, so the slot is declined. The learner correctly applied the rule to both cases and identified the boundary condition (exact fit).",
+            "change": "The reset duration increases from 15 to 16 minutes, reducing the remaining time from 45 to 44 minutes, which flips the decision from offer to decline.",
+            "lesson": "For a 60-minute block with a 15-minute reset, the remaining time is 45 minutes. Since the scene needs exactly 45 minutes and an exact fit qualifies, the slot is offered. If the reset takes 16 minutes, only 44 minutes remain, which is insufficient for the 45-minute scene, so the slot is declined. The boundary is the exact fit: any remaining time equal to or greater than the scene duration qualifies.",
+            "quote": "Offer A. The 15-minute reset uses part of the hour, so 60 minus 15 gives exactly the 45 minutes required; an exact fit qualifies. Decline B. Its reset consumes one more minute, so only 44 remain for a 45-minute scene; the full scene cannot fit.",
+            "rationale": "The learner correctly computed remaining time for both cases, applied the exact-fit rule, and made the correct allocation decisions. The explanation shows the mechanism and the boundary condition.",
+            "reference": "source",
+            "signal": "reasoned",
+            "sourceLine": 1,
+            "transferContext": "The rehearsal room is booked for a 90-minute block. The compulsory room reset takes 20 minutes, leaving 70 minutes. The scene requires 70 minutes of rehearsal time. In a second scenario, the block is still 90 minutes, the reset is 21 minutes, and the scene requires 70 minutes. Apply the same rule: offer a slot only if the remaining minutes cover the whole scene, with an exact fit qualifying.",
+            "transferQuestion": "What decision would you make in each scenario? Trace the facts that change the result."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874913",
+          "finish": "stop",
+          "tokens": 8594,
+          "milliseconds": 28088,
+          "response": {
+            "answerSpan": 2,
+            "basis": "Line 1 sets the controlling rule: offer only if minutes left after the reset cover the whole scene, with an exact fit qualifying. Case A: 60−15=45, exactly matching the 45-minute scene, so the slot is offered. Case B: 60−16=44, one minute short of 45, so the full scene cannot fit and the slot is declined. The answer supplies both concrete outcomes and traces the deciding fact (the one-minute difference) in each case.",
+            "evidence": "supports",
+            "quality": "sound",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "question": "What decision would you make in each case? Trace the facts that change the result.",
+      "answer": "Offer A. The 15-minute reset uses part of the hour, so 60 minus 15 gives exactly the 45 minutes required; an exact fit qualifies. Decline B. Its reset consumes one more minute, so only 44 remain for a 45-minute scene; the full scene cannot fit.",
+      "reading": {
+        "task": {
+          "key": "e1556be5-a262-4b5c-bad6-617869677329",
+          "kind": "Transfer",
+          "context": "A. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 15 minutes, leaving 45 minutes. The scene requires 45 minutes of rehearsal time.\n\nB. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 16 minutes, leaving 44 minutes. The scene requires 45 minutes of rehearsal time.",
+          "question": "What decision would you make in each case? Trace the facts that change the result.",
+          "application": {
+            "signature": "[{\"id\":\"6b89d5df-1eb5-40cc-a7bf-0b038e352ae8\",\"index\":0,\"attempt\":0,\"comparisonAt\":\"2026-11-28T14:07:05.756Z\"},\"Explain and make the allocation decision, including its boundary.\",\"explain\",0]",
+            "mode": "pair",
+            "reason": "",
+            "link": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "index": 0,
+              "attempt": 0,
+              "comparisonAt": "2026-11-28T14:07:05.756Z"
+            },
+            "line": 1
+          }
+        },
+        "answer": "Offer A. The 15-minute reset uses part of the hour, so 60 minus 15 gives exactly the 45 minutes required; an exact fit qualifies. Decline B. Its reset consumes one more minute, so only 44 remain for a 45-minute scene; the full scene cannot fit.",
+        "state": "supported",
+        "rubric": "ownit-1.3-application",
+        "crossApplication": true,
+        "coached": false,
+        "basisLine": 0,
+        "comparedLine": 1,
+        "comparedQuote": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene. An exact fit qualifies.",
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner correctly computed remaining time for both cases, applied the exact-fit rule, and made the correct allocation decisions. The explanation shows the mechanism and the boundary condition.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 1,
+          "excerpt": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene. An exact fit qualifies.",
+          "basis": "Line 1 sets the controlling rule: offer only if minutes left after the reset cover the whole scene, with an exact fit qualifying. Case A: 60−15=45, exactly matching the 45-minute scene, so the slot is offered. Case B: 60−16=44, one minute short of 45, so the full scene cannot fit and the slot is declined. The answer supplies both concrete outcomes and traces the deciding fact (the one-minute difference) in each case.",
+          "quote": "The 15-minute reset uses part of the hour, so 60 minus 15 gives exactly the 45 minutes required; an exact fit qualifies."
+        },
+        "goal": "Explain and make the allocation decision, including its boundary.",
+        "basis": "The rule states a rehearsal slot is offered only if minutes left after the reset cover the whole scene, with an exact fit qualifying. In A, 60 - 15 = 45, exactly matching the 45-minute scene, so the slot is offered. In B, 60 - 16 = 44, which is less than 45, so the slot is declined. The learner correctly applied the rule to both cases and identified the boundary condition (exact fit).",
+        "basisQuote": "A. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 15 minutes, leaving 45 minutes. The scene requires 45 minutes of rehearsal time.\n\nB. The rehearsal room is booked for a 60-minute block. The compulsory room reset takes 16 minutes, leaving 44 minutes. The scene requires 45 minutes of rehearsal time.",
+        "basisSource": "Changed situation",
+        "change": "The reset duration increases from 15 to 16 minutes, reducing the remaining time from 45 to 44 minutes, which flips the decision from offer to decline.",
+        "testedChange": "Apply the selected rule in two independently reasoned situations.",
+        "quote": "Offer A. The 15-minute reset uses part of the hour, so 60 minus 15 gives exactly the 45 minutes required; an exact fit qualifies. Decline B. Its reset consumes one more minute, so only 44 remain for a 45-minute scene; the full scene cannot fit.",
+        "rationale": "The learner correctly computed remaining time for both cases, applied the exact-fit rule, and made the correct allocation decisions. The explanation shows the mechanism and the boundary condition.",
+        "lesson": "For a 60-minute block with a 15-minute reset, the remaining time is 45 minutes. Since the scene needs exactly 45 minutes and an exact fit qualifies, the slot is offered. If the reset takes 16 minutes, only 44 minutes remain, which is insufficient for the 45-minute scene, so the slot is declined. The boundary is the exact fit: any remaining time equal to or greater than the scene duration qualifies.",
+        "transferContext": "The rehearsal room is booked for a 90-minute block. The compulsory room reset takes 20 minutes, leaving 70 minutes. The scene requires 70 minutes of rehearsal time. In a second scenario, the block is still 90 minutes, the reset is 21 minutes, and the scene requires 70 minutes. Apply the same rule: offer a slot only if the remaining minutes cover the whole scene, with an exact fit qualifying.",
+        "transferQuestion": "What decision would you make in each scenario? Trace the facts that change the result.",
+        "at": "2026-11-28T14:08:34.047Z"
+      },
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 34685
+    },
+    {
+      "stage": "map-curfew",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874928",
+          "finish": "stop",
+          "tokens": 5295,
+          "milliseconds": 9053,
+          "response": {
+            "summary": "This artifact defines a restricted rehearsal policy: a rehearsal slot may be offered only when the remaining minutes after a compulsory room reset are sufficient to cover the entire scene and the scene finishes by the noise curfew, with an exact fit allowed. It also requires writing the stage name on the call sheet.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The learner must own the allocation decision, and misjudging the boundary (exact fit) could cause a rehearsal to be wrongly offered or refused.",
+                "effort": "small",
+                "effortReason": "The rule is a simple conjunction of two conditions; the only subtlety is the exact-fit boundary, which is stated explicitly.",
+                "title": "Eligibility rule for offering a rehearsal slot",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "This is the core decision rule the learner must apply; understanding it is necessary before any allocation can be made.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "Given a scene that takes 45 minutes, a compulsory room reset of 10 minutes, and 55 minutes left before the noise curfew, would you offer a rehearsal slot? State the result and explain why, referring to the exact-fit condition."
+              },
+              {
+                "target": "adapt",
+                "treatment": "learn",
+                "impact": "The learner may need to reason under a changed constraint (e.g., a longer reset or earlier curfew) and must know how the rule scales.",
+                "effort": "small",
+                "effortReason": "Adapting the rule to a new scenario only requires re-evaluating the same two conditions with different numbers.",
+                "title": "Boundary condition: exact fit qualifies",
+                "sourceLine": 1,
+                "importance": "supporting",
+                "why": "The exact-fit clause is the boundary that determines eligibility; adapting it to a changed constraint is a natural extension of the core rule.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Predict",
+                "question": "If the room reset takes 15 minutes and the scene takes 40 minutes, with 55 minutes left before curfew, predict whether a rehearsal slot would be offered. Give the result and the reasoning."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 10341
+    },
+    {
+      "stage": "compare-curfew",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874963",
+          "finish": "stop",
+          "tokens": 7980,
+          "milliseconds": 29739,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "related",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "Offer the resource when the available amount minus committed or required amount covers the request, with an exact fit qualifying as sufficient.",
+                "boundary": "The new rule adds a second material condition (the scene must finish by the noise curfew) that the old stock-only rule does not contain.",
+                "covers": false,
+                "reason": "The coverage condition and the equality boundary agree, but the new rule adds the curfew condition. The old reasoning covers only the resource part, so it cannot certify the current decision."
+              },
+              {
+                "index": 1,
+                "previous": 0,
+                "relation": "related",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "An exact fit (equality) between the available amount and the requested amount qualifies as sufficient.",
+                "boundary": "In the new artifact this boundary sits inside a two-condition rule, so it applies only if the curfew condition is also satisfied.",
+                "covers": false,
+                "reason": "The exact-fit boundary agrees with the old equality rule, but the new decision is embedded in a rule with an additional condition. The old answer addresses only the boundary aspect, not the full current rule."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "artifact",
+        "previousId": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+        "currentId": "aa0c4d69-dac7-4a00-918e-acf7d5f711ec",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "related",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The coverage condition and the equality boundary agree, but the new rule adds the curfew condition. The old reasoning covers only the resource part, so it cannot certify the current decision.",
+            "principle": "Offer the resource when the available amount minus committed or required amount covers the request, with an exact fit qualifying as sufficient.",
+            "boundary": "The new rule adds a second material condition (the scene must finish by the noise curfew) that the old stock-only rule does not contain.",
+            "covers": false,
+            "attempt": 0,
+            "action": "partial",
+            "unchangedScope": false,
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 0,
+            "relation": "related",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The exact-fit boundary agrees with the old equality rule, but the new decision is embedded in a rule with an additional condition. The old answer addresses only the boundary aspect, not the full current rule.",
+            "principle": "An exact fit (equality) between the available amount and the requested amount qualifies as sufficient.",
+            "boundary": "In the new artifact this boundary sits inside a two-condition rule, so it applies only if the curfew condition is also satisfied.",
+            "covers": false,
+            "attempt": 0,
+            "action": "partial",
+            "unchangedScope": false,
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          }
+        ],
+        "at": "2026-11-28T14:09:23.765Z",
+        "previousName": "Field kit booking",
+        "stale": false,
+        "removed": [
+          {
+            "line": 1,
+            "text": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient."
+          },
+          {
+            "line": 2,
+            "text": "Record the pickup desk after deciding."
+          }
+        ],
+        "added": [
+          {
+            "line": 1,
+            "text": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies."
+          },
+          {
+            "line": 2,
+            "text": "Write the stage name on the call sheet."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": [
+          "Record pickup desk after decision"
+        ]
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 31387
+    },
+    {
+      "stage": "map-counter",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795874974",
+          "finish": "stop",
+          "tokens": 5430,
+          "milliseconds": 6013,
+          "response": {
+            "summary": "This artifact defines a scan counter that tracks all units scanned today, including those already sent away, and mandates that a kit be promised only upon direct physical confirmation of each requested unit, with the pickup desk recorded after the decision is made.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Misinterpreting the counter as excluding sent-away units could lead to promising kits for units that are no longer physically available, causing allocation failures.",
+                "effort": "small",
+                "effortReason": "The rule is a single sentence defining the counter's scope; understanding it requires only careful reading.",
+                "title": "Scope of the scan counter",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own this definition to correctly interpret the counter when making allocation decisions.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "The counter includes units already sent away. If a unit was scanned this morning and then shipped out, does it still count toward 'usable stock'? Explain why the counter's scope matters for deciding whether to promise a kit."
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Promising a kit without direct physical confirmation could overcommit stock, leading to a broken promise and operational disruption.",
+                "effort": "small",
+                "effortReason": "The rule is explicit and short; the learner needs to grasp the confirmation requirement and its boundary.",
+                "title": "Physical confirmation before promising",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "This is the core decision rule the learner must apply; failure has serious consequences for stock integrity.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Apply",
+                "question": "A unit appears in the scan counter but you have not physically seen it today. According to the rule, can you promise a kit for it? What action would you take before promising, and why is the counter alone insufficient?"
+              },
+              {
+                "target": "explain",
+                "treatment": "learn",
+                "impact": "Recording the pickup desk after the decision ensures the allocation is finalised correctly; recording it too early could cause confusion or misrouting.",
+                "effort": "small",
+                "effortReason": "The timing rule is a single line; the learner just needs to remember the sequence.",
+                "title": "Timing of pickup desk recording",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "This is a procedural detail that supports the allocation workflow but is less critical than the confirmation rule.",
+                "requires": [
+                  1
+                ],
+                "taskType": "Explain",
+                "question": "The rule says to record the pickup desk after deciding. What could go wrong if you recorded the pickup desk before confirming the unit's physical availability? Explain the intended sequence and its purpose."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 7274
+    },
+    {
+      "stage": "compare-counter",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875006",
+          "finish": "stop",
+          "tokens": 8086,
+          "milliseconds": 26521,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "changed",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "Allocation depends on the operative definition of usable stock; the definition changed from subtractable stock to a scan counter that includes units already sent away.",
+                "boundary": "The definition of usable stock changed: it is now a counter of units scanned today including units already sent away, so the arithmetic subtraction of promised units no longer applies.",
+                "covers": false,
+                "reason": "The previous rule promised when usable stock minus promised units met the request, but the current rule redefines usable stock as a scan counter including sent-away units and requires physical confirmation. The old arithmetic reasoning no longer applies to this decision."
+              },
+              {
+                "index": 1,
+                "previous": 0,
+                "relation": "changed",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "A promise is made only when the operative confirmation condition is met; the condition changed from arithmetic sufficiency to direct physical confirmation of each requested unit.",
+                "boundary": "The confirmation mechanism changed: arithmetic subtraction of promised units is replaced by direct physical confirmation of each requested unit.",
+                "covers": false,
+                "reason": "The previous rule used arithmetic (usable minus promised at least requested), while the current rule requires direct physical confirmation of each unit. The allocation mechanism is modified, so the old rule does not cover this decision."
+              },
+              {
+                "index": 2,
+                "previous": 1,
+                "relation": "same",
+                "oldLine": 2,
+                "newLine": 2,
+                "principle": "Record the pickup desk after deciding.",
+                "boundary": "None; the rule and its scope are identical in both artifacts.",
+                "covers": false,
+                "reason": "Both artifacts require recording the pickup desk after deciding, with equivalent scope. The rule is the same, though the prior decision had no independent reasoning."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "artifact",
+        "previousId": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+        "currentId": "fb1bd2bd-b625-4e56-b588-59859ea26098",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "changed",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The previous rule promised when usable stock minus promised units met the request, but the current rule redefines usable stock as a scan counter including sent-away units and requires physical confirmation. The old arithmetic reasoning no longer applies to this decision.",
+            "principle": "Allocation depends on the operative definition of usable stock; the definition changed from subtractable stock to a scan counter that includes units already sent away.",
+            "boundary": "The definition of usable stock changed: it is now a counter of units scanned today including units already sent away, so the arithmetic subtraction of promised units no longer applies.",
+            "covers": false,
+            "attempt": 0,
+            "action": "recheck",
+            "unchangedScope": false,
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "Usable stock is a counter of units scanned today, including units already sent away. Promise a kit only on direct physical confirmation of each requested unit.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 0,
+            "relation": "changed",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The previous rule used arithmetic (usable minus promised at least requested), while the current rule requires direct physical confirmation of each unit. The allocation mechanism is modified, so the old rule does not cover this decision.",
+            "principle": "A promise is made only when the operative confirmation condition is met; the condition changed from arithmetic sufficiency to direct physical confirmation of each requested unit.",
+            "boundary": "The confirmation mechanism changed: arithmetic subtraction of promised units is replaced by direct physical confirmation of each requested unit.",
+            "covers": false,
+            "attempt": 0,
+            "action": "recheck",
+            "unchangedScope": false,
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "Usable stock is a counter of units scanned today, including units already sent away. Promise a kit only on direct physical confirmation of each requested unit.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 2,
+            "previous": 1,
+            "relation": "same",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "Both artifacts require recording the pickup desk after deciding, with equivalent scope. The rule is the same, though the prior decision had no independent reasoning.",
+            "principle": "Record the pickup desk after deciding.",
+            "boundary": "None; the rule and its scope are identical in both artifacts.",
+            "covers": false,
+            "attempt": -1,
+            "action": "study",
+            "unchangedScope": false,
+            "oldQuote": "Record the pickup desk after deciding.",
+            "newQuote": "Record the pickup desk after deciding.",
+            "oldTitle": "Record pickup desk after decision",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T14:10:06.378Z",
+        "previousName": "Field kit booking",
+        "stale": false,
+        "removed": [
+          {
+            "line": 1,
+            "text": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient."
+          }
+        ],
+        "added": [
+          {
+            "line": 1,
+            "text": "Usable stock is a counter of units scanned today, including units already sent away. Promise a kit only on direct physical confirmation of each requested unit."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": []
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 28045
+    },
+    {
+      "stage": "construct-curfew",
+      "calls": [],
+      "status": "saved",
+      "task": {
+        "key": "afc8db12-3e5e-45ad-87ca-c3e877aadb1f",
+        "kind": "Transfer",
+        "context": "Use the selected rule in this artifact and state any hypothetical inputs you choose.",
+        "question": "Give two new, concrete cases for this decision. Change one relevant fact, state what you would do in each case, and explain why. If the source leaves something open, say what information you need.",
+        "application": {
+          "signature": "[{\"id\":\"6b89d5df-1eb5-40cc-a7bf-0b038e352ae8\",\"index\":0,\"attempt\":0,\"comparisonAt\":\"2026-11-28T14:09:23.765Z\"},\"Explain and make the allocation decision, including its boundary.\",\"explain\",0]",
+          "mode": "construct",
+          "reason": "chosen",
+          "link": {
+            "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+            "index": 0,
+            "attempt": 0,
+            "comparisonAt": "2026-11-28T14:09:23.765Z"
+          },
+          "line": 1
+        }
+      },
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 1510
+    },
+    {
+      "stage": "answer-curfew",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875035",
+          "finish": "stop",
+          "tokens": 5875,
+          "milliseconds": 8767,
+          "response": {
+            "answerability": "determinate",
+            "basis": "The rule is fully specified: offer only if remaining minutes after reset cover the scene AND finish is before/at curfew; exact fit qualifies. The learner's cases use concrete inputs and apply both conditions correctly.",
+            "change": "The learner changed the curfew from 8:55 to 8:45, keeping capacity constant, to test the finish-time condition.",
+            "lesson": "For a 60-minute window with a 10-minute reset, 50 minutes remain. A 40-minute scene starting at 8:10 finishes at 8:50. With an 8:55 curfew, both conditions hold, so offer. With an 8:45 curfew, the finish violates the curfew, so decline.",
+            "quote": "In case B change only the curfew to 8:45. The same capacity calculation still passes but the 8:50 finish is five minutes late, so decline.",
+            "rationale": "The learner correctly identifies that capacity alone is insufficient; the curfew is the decisive constraint. They apply the rule to both cases and explain the causal link, demonstrating understanding of the boundary condition.",
+            "reference": "source",
+            "signal": "reasoned",
+            "sourceLine": 1,
+            "transferContext": "The same rule applies: offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies. Now the reset takes 15 minutes, the scene takes 45 minutes, and the studio is available from 7:00 to 8:00 pm. The curfew is 8:00 pm. State what you would do and why, considering both conditions.",
+            "transferQuestion": "Given the new reset and scene durations, does the slot qualify? Explain your decision by tracing the available minutes and the finish time against the curfew."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875049",
+          "finish": "stop",
+          "tokens": 6772,
+          "milliseconds": 13851,
+          "response": {
+            "answerSpan": 3,
+            "basis": "The learner supplies two concrete cases differing only in the curfew (8:55 vs 8:45) while holding reset (10 min) and scene (40 min) constant. In each, the capacity condition is met (50 minutes after reset cover 40), and the deciding fact is the finish time versus curfew: 8:50 before 8:55 offers, 8:50 after 8:45 declines. Both conditions from line 1 are applied with valid causal reasoning and a genuine change in decision. The prior teaching solved a different scenario (45-min scene, 55 min left), so this is a new case, not a repeat.",
+            "evidence": "supports",
+            "quality": "sound",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "question": "Give two new, concrete cases for this decision. Change one relevant fact, state what you would do in each case, and explain why. If the source leaves something open, say what information you need.",
+      "answer": "Suppose the studio is available from 8:00 to 9:00 pm, the reset starts at 8:00 and takes ten minutes, and the scene takes forty minutes straight after reset. In case A the noise curfew is 8:55 pm. The fifty available minutes cover forty and the 8:50 finish is before curfew, so offer it. In case B change only the curfew to 8:45. The same capacity calculation still passes but the 8:50 finish is five minutes late, so decline.",
+      "reading": {
+        "task": {
+          "key": "afc8db12-3e5e-45ad-87ca-c3e877aadb1f",
+          "kind": "Transfer",
+          "context": "Use the selected rule in this artifact and state any hypothetical inputs you choose.",
+          "question": "Give two new, concrete cases for this decision. Change one relevant fact, state what you would do in each case, and explain why. If the source leaves something open, say what information you need.",
+          "application": {
+            "signature": "[{\"id\":\"6b89d5df-1eb5-40cc-a7bf-0b038e352ae8\",\"index\":0,\"attempt\":0,\"comparisonAt\":\"2026-11-28T14:09:23.765Z\"},\"Explain and make the allocation decision, including its boundary.\",\"explain\",0]",
+            "mode": "construct",
+            "reason": "chosen",
+            "link": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "index": 0,
+              "attempt": 0,
+              "comparisonAt": "2026-11-28T14:09:23.765Z"
+            },
+            "line": 1
+          }
+        },
+        "answer": "Suppose the studio is available from 8:00 to 9:00 pm, the reset starts at 8:00 and takes ten minutes, and the scene takes forty minutes straight after reset. In case A the noise curfew is 8:55 pm. The fifty available minutes cover forty and the 8:50 finish is before curfew, so offer it. In case B change only the curfew to 8:45. The same capacity calculation still passes but the 8:50 finish is five minutes late, so decline.",
+        "state": "supported",
+        "rubric": "ownit-1.3-application",
+        "crossApplication": true,
+        "coached": false,
+        "basisLine": 0,
+        "comparedLine": 1,
+        "comparedQuote": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies.",
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner correctly identifies that capacity alone is insufficient; the curfew is the decisive constraint. They apply the rule to both cases and explain the causal link, demonstrating understanding of the boundary condition.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 1,
+          "excerpt": "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies.",
+          "basis": "The learner supplies two concrete cases differing only in the curfew (8:55 vs 8:45) while holding reset (10 min) and scene (40 min) constant. In each, the capacity condition is met (50 minutes after reset cover 40), and the deciding fact is the finish time versus curfew: 8:50 before 8:55 offers, 8:50 after 8:45 declines. Both conditions from line 1 are applied with valid causal reasoning and a genuine change in decision. The prior teaching solved a different scenario (45-min scene, 55 min left), so this is a new case, not a repeat.",
+          "quote": "The fifty available minutes cover forty and the 8:50 finish is before curfew, so offer it."
+        },
+        "goal": "Explain and make the allocation decision, including its boundary.",
+        "basis": "The rule is fully specified: offer only if remaining minutes after reset cover the scene AND finish is before/at curfew; exact fit qualifies. The learner's cases use concrete inputs and apply both conditions correctly.",
+        "basisQuote": "Use the selected rule in this artifact and state any hypothetical inputs you choose.",
+        "basisSource": "Changed situation",
+        "change": "The learner changed the curfew from 8:55 to 8:45, keeping capacity constant, to test the finish-time condition.",
+        "testedChange": "Apply the selected rule in two independently reasoned situations.",
+        "quote": "In case B change only the curfew to 8:45. The same capacity calculation still passes but the 8:50 finish is five minutes late, so decline.",
+        "rationale": "The learner correctly identifies that capacity alone is insufficient; the curfew is the decisive constraint. They apply the rule to both cases and explain the causal link, demonstrating understanding of the boundary condition.",
+        "lesson": "For a 60-minute window with a 10-minute reset, 50 minutes remain. A 40-minute scene starting at 8:10 finishes at 8:50. With an 8:55 curfew, both conditions hold, so offer. With an 8:45 curfew, the finish violates the curfew, so decline.",
+        "transferContext": "The same rule applies: offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies. Now the reset takes 15 minutes, the scene takes 45 minutes, and the studio is available from 7:00 to 8:00 pm. The curfew is 8:00 pm. State what you would do and why, considering both conditions.",
+        "transferQuestion": "Given the new reset and scene durations, does the slot qualify? Explain your decision by tracing the available minutes and the finish time against the curfew.",
+        "at": "2026-11-28T14:10:49.719Z"
+      },
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 23703
+    },
+    {
+      "stage": "map-v2",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875060",
+          "finish": "stop",
+          "tokens": 5251,
+          "milliseconds": 6046,
+          "response": {
+            "summary": "This artifact defines a simple allocation rule for promising field kits: a promise is allowed only when usable stock minus already-promised units is at least the requested quantity, with equality sufficient. After a decision is made, the pickup desk and collection date must be recorded.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The user must own this decision because it is the core allocation rule; misapplying it could over-promise stock and break downstream commitments.",
+                "effort": "small",
+                "effortReason": "The rule is a single inequality with one subtraction and one comparison; the main effort is noticing that equality is allowed.",
+                "title": "Allocation rule: usable stock minus promised units",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "This is the exact decision criterion the user must apply to every booking request.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "Using the rule in line 1, if usable stock is 10 and 7 units are already promised, what is the maximum quantity you could promise for a new request, and why is that the boundary?"
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Recording the pickup desk and collection date is a mandatory post-decision step; skipping it would leave the promise unfulfillable in practice.",
+                "effort": "small",
+                "effortReason": "It is a straightforward data-entry step with no calculation; the only care needed is to do it after every decision.",
+                "title": "Post-decision recording of pickup desk and collection date",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "The allocation decision is incomplete without the operational details needed to honour the promise.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Apply",
+                "question": "After you decide to promise a field kit, what two pieces of information must you record, and why is it important to record them immediately after the decision rather than later?"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 7316
+    },
+    {
+      "stage": "compare-v2",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875073",
+          "finish": "stop",
+          "tokens": 5703,
+          "milliseconds": 6962,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity; equality is sufficient.",
+                "boundary": "None; identical operative rule and scope.",
+                "covers": true,
+                "reason": "The anchor text is identical and the previous evidence actually reasoned through this exact allocation decision, including the equality boundary, so the prior reasoning fully applies to the current decision."
+              },
+              {
+                "index": 1,
+                "previous": 1,
+                "relation": "changed",
+                "oldLine": 2,
+                "newLine": 2,
+                "principle": "After deciding, record the pickup desk and the collection date.",
+                "boundary": "The collection date is an additional required field not present in the previous rule.",
+                "covers": false,
+                "reason": "The previous rule required only recording the pickup desk, while the new rule adds the collection date, so the old reasoning covers only part of the new recording requirement."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "version",
+        "previousId": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+        "currentId": "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The anchor text is identical and the previous evidence actually reasoned through this exact allocation decision, including the equality boundary, so the prior reasoning fully applies to the current decision.",
+            "principle": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity; equality is sufficient.",
+            "boundary": "None; identical operative rule and scope.",
+            "covers": true,
+            "attempt": 0,
+            "action": "carry",
+            "unchangedScope": true,
+            "origin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "name": "Field kit booking",
+              "index": 0,
+              "attempt": 0,
+              "goal": "Explain and make the allocation decision, including its boundary.",
+              "rule": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+              "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+              "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+              "at": "2026-11-28T14:06:26.871Z",
+              "path": [
+                "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+                "7edb9402-87da-4695-b47e-3f9b8a6c48bc"
+              ]
+            },
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "oldTitle": "Allocation rule with equality boundary",
+            "oldAnswer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+            "oldQuestion": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+            "oldAt": "2026-11-28T14:06:26.871Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 1,
+            "relation": "changed",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "The previous rule required only recording the pickup desk, while the new rule adds the collection date, so the old reasoning covers only part of the new recording requirement.",
+            "principle": "After deciding, record the pickup desk and the collection date.",
+            "boundary": "The collection date is an additional required field not present in the previous rule.",
+            "covers": false,
+            "attempt": -1,
+            "action": "recheck",
+            "unchangedScope": false,
+            "oldQuote": "Record the pickup desk after deciding.",
+            "newQuote": "After deciding, record the pickup desk and the collection date.",
+            "oldTitle": "Record pickup desk after decision",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T14:11:13.419Z",
+        "previousName": "Field kit booking",
+        "stale": false,
+        "removed": [
+          {
+            "line": 2,
+            "text": "Record the pickup desk after deciding."
+          }
+        ],
+        "added": [
+          {
+            "line": 2,
+            "text": "After deciding, record the pickup desk and the collection date."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": []
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 8624
+    },
+    {
+      "stage": "map-v3",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875084",
+          "finish": "stop",
+          "tokens": 5468,
+          "milliseconds": 6372,
+          "response": {
+            "summary": "This artifact defines the decision rule for promising a field kit: a kit may be promised only when usable stock minus units already promised is at least the requested quantity, with equality sufficient. It also requires recording the pickup desk, collection date, and receiver after the decision is made.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The allocation decision hinges on this availability check; misapplying it would over-promise kits and break the booking commitment.",
+                "effort": "small",
+                "effortReason": "The rule is a single arithmetic comparison with a clear boundary condition; the learner only needs to apply it to a few numbers.",
+                "title": "Availability check: usable stock minus promised units",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own this decision because it is the core gate for every booking and a failure here has a direct operational consequence.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "Usable stock is 5, units already promised is 3, and the requested quantity is 2. Using the rule in line 1, state whether the kit can be promised and explain why, including what the equality condition means here."
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The boundary condition determines whether a promise is allowed when stock exactly equals the request; getting this wrong changes the decision outcome.",
+                "effort": "small",
+                "effortReason": "The boundary is explicitly stated as sufficient, so the learner only needs to recognise that equality passes the check.",
+                "title": "Boundary condition: equality is sufficient",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must know that an exact match still permits a promise, otherwise they may wrongly reject a valid booking.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Predict",
+                "question": "Usable stock is 4, units already promised is 2, and the requested quantity is 2. Predict whether the kit can be promised and give the reason based on the boundary rule in line 1."
+              },
+              {
+                "target": "explain",
+                "treatment": "learn",
+                "impact": "Recording the pickup desk, collection date, and receiver after the decision ensures the promise is actionable and traceable; omitting any field would leave the booking incomplete.",
+                "effort": "small",
+                "effortReason": "The requirement is a short list of three fields to record; no complex logic is involved.",
+                "title": "Post-decision recording of booking details",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "The learner benefits from knowing the follow-up step so the allocation decision translates into a usable booking record.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Apply",
+                "question": "After you decide to promise a kit, list the three details you must record and explain why each is necessary for the booking to be complete."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 7704
+    },
+    {
+      "stage": "compare-v3",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875106",
+          "finish": "stop",
+          "tokens": 6526,
+          "milliseconds": 16005,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "A field kit can be promised when usable stock minus already-promised units is at least the requested quantity, with equality sufficient.",
+                "boundary": "",
+                "covers": true,
+                "reason": "The availability rule is identical in both versions: usable stock minus promised units must be at least the requested quantity, with equality sufficient. The prior decision fully supports this current decision."
+              },
+              {
+                "index": 1,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "Equality between available stock and requested quantity is sufficient to promise a field kit.",
+                "boundary": "",
+                "covers": true,
+                "reason": "The boundary condition that equality is sufficient is unchanged and was already part of the prior allocation rule. The prior decision reasoned about this exact condition."
+              },
+              {
+                "index": 2,
+                "previous": 1,
+                "relation": "changed",
+                "oldLine": 2,
+                "newLine": 2,
+                "principle": "After the allocation decision, record the booking details: pickup desk, collection date and receiver.",
+                "boundary": "The new artifact adds the receiver as an additional required recording field beyond the prior pickup desk and collection date.",
+                "covers": false,
+                "reason": "The recording obligation is extended from pickup desk and collection date to also include the receiver. The prior decision covers only part of the new recording requirement."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "version",
+        "previousId": "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+        "currentId": "613b9453-d5a3-4f3a-9e1f-31969b253be3",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The availability rule is identical in both versions: usable stock minus promised units must be at least the requested quantity, with equality sufficient. The prior decision fully supports this current decision.",
+            "principle": "A field kit can be promised when usable stock minus already-promised units is at least the requested quantity, with equality sufficient.",
+            "boundary": "",
+            "covers": true,
+            "attempt": -1,
+            "action": "carry",
+            "unchangedScope": true,
+            "origin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "name": "Field kit booking",
+              "index": 0,
+              "attempt": 0,
+              "goal": "Explain and make the allocation decision, including its boundary.",
+              "rule": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+              "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+              "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+              "at": "2026-11-28T14:06:26.871Z",
+              "path": [
+                "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+                "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+                "613b9453-d5a3-4f3a-9e1f-31969b253be3"
+              ]
+            },
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "oldTitle": "Allocation rule: usable stock minus promised units",
+            "oldStatus": null
+          },
+          {
+            "index": 1,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The boundary condition that equality is sufficient is unchanged and was already part of the prior allocation rule. The prior decision reasoned about this exact condition.",
+            "principle": "Equality between available stock and requested quantity is sufficient to promise a field kit.",
+            "boundary": "",
+            "covers": true,
+            "attempt": -1,
+            "action": "verify",
+            "unchangedScope": false,
+            "origin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "name": "Field kit booking",
+              "index": 0,
+              "attempt": 0,
+              "goal": "Explain and make the allocation decision, including its boundary.",
+              "rule": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+              "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+              "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+              "at": "2026-11-28T14:06:26.871Z",
+              "path": [
+                "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+                "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+                "613b9453-d5a3-4f3a-9e1f-31969b253be3"
+              ]
+            },
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "oldTitle": "Allocation rule: usable stock minus promised units",
+            "oldStatus": null
+          },
+          {
+            "index": 2,
+            "previous": 1,
+            "relation": "changed",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "The recording obligation is extended from pickup desk and collection date to also include the receiver. The prior decision covers only part of the new recording requirement.",
+            "principle": "After the allocation decision, record the booking details: pickup desk, collection date and receiver.",
+            "boundary": "The new artifact adds the receiver as an additional required recording field beyond the prior pickup desk and collection date.",
+            "covers": false,
+            "attempt": -1,
+            "action": "recheck",
+            "unchangedScope": false,
+            "oldQuote": "After deciding, record the pickup desk and the collection date.",
+            "newQuote": "After deciding, record the pickup desk, the collection date and the receiver.",
+            "oldTitle": "Post-decision recording of pickup desk and collection date",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T14:11:46.901Z",
+        "previousName": "Field kit booking, V2",
+        "stale": false,
+        "removed": [
+          {
+            "line": 2,
+            "text": "After deciding, record the pickup desk and the collection date."
+          }
+        ],
+        "added": [
+          {
+            "line": 2,
+            "text": "After deciding, record the pickup desk, the collection date and the receiver."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": []
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 17780
+    },
+    {
+      "stage": "recompare-v3",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795875381",
+          "finish": "stop",
+          "tokens": 7643,
+          "milliseconds": 28162,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity; equality is sufficient.",
+                "boundary": "",
+                "covers": true,
+                "reason": "The allocation rule and its conditions are identical in both versions, and the previous evidence applied the same formula and confirmed that equality qualifies."
+              },
+              {
+                "index": 1,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "principle": "Equality between available units and the requested quantity is sufficient for a promise.",
+                "boundary": "The boundary condition itself is the equality threshold in the allocation rule.",
+                "covers": true,
+                "reason": "The previous decision 0 already reasoned about the equality condition in its evidence, so the operative rule is unchanged; the current version merely splits it into a separate decision."
+              },
+              {
+                "index": 2,
+                "previous": 1,
+                "relation": "changed",
+                "oldLine": 2,
+                "newLine": 2,
+                "principle": "After deciding, record the pickup desk, the collection date and the receiver.",
+                "boundary": "The receiver is the newly added required field not present in the previous version.",
+                "covers": false,
+                "reason": "The recording rule now additionally requires the receiver, whereas the previous answer covered only the pickup desk and collection date, so it covers only part of the new requirement."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "version",
+        "previousId": "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+        "currentId": "613b9453-d5a3-4f3a-9e1f-31969b253be3",
+        "previousGoal": "Explain and make the allocation decision, including its boundary.",
+        "currentGoal": "Explain and make the allocation decision, including its boundary.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The allocation rule and its conditions are identical in both versions, and the previous evidence applied the same formula and confirmed that equality qualifies.",
+            "principle": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity; equality is sufficient.",
+            "boundary": "",
+            "examinedOrigin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "index": 0,
+              "attempt": 0,
+              "at": "2026-11-28T14:06:26.871Z"
+            },
+            "covers": true,
+            "attempt": -1,
+            "action": "carry",
+            "unchangedScope": true,
+            "origin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "name": "Field kit booking",
+              "index": 0,
+              "attempt": 0,
+              "goal": "Explain and make the allocation decision, including its boundary.",
+              "rule": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+              "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+              "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+              "at": "2026-11-28T14:06:26.871Z",
+              "path": [
+                "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+                "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+                "613b9453-d5a3-4f3a-9e1f-31969b253be3"
+              ]
+            },
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "oldTitle": "Allocation rule: usable stock minus promised units",
+            "oldStatus": null
+          },
+          {
+            "index": 1,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The previous decision 0 already reasoned about the equality condition in its evidence, so the operative rule is unchanged; the current version merely splits it into a separate decision.",
+            "principle": "Equality between available units and the requested quantity is sufficient for a promise.",
+            "boundary": "The boundary condition itself is the equality threshold in the allocation rule.",
+            "examinedOrigin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "index": 0,
+              "attempt": 0,
+              "at": "2026-11-28T14:06:26.871Z"
+            },
+            "covers": true,
+            "attempt": -1,
+            "action": "verify",
+            "unchangedScope": false,
+            "origin": {
+              "id": "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+              "name": "Field kit booking",
+              "index": 0,
+              "attempt": 0,
+              "goal": "Explain and make the allocation decision, including its boundary.",
+              "rule": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+              "question": "Given usable stock of 10 units and 7 units already promised, a request for 3 units: apply the rule in line 1 and state whether the request is promised, and explain why the equality condition matters in your reasoning.",
+              "answer": "Promise the three units. Of the ten usable units, seven already belong to other promises, leaving three. The request exactly matches those three, and equality qualifies.",
+              "at": "2026-11-28T14:06:26.871Z",
+              "path": [
+                "6b89d5df-1eb5-40cc-a7bf-0b038e352ae8",
+                "7edb9402-87da-4695-b47e-3f9b8a6c48bc",
+                "613b9453-d5a3-4f3a-9e1f-31969b253be3"
+              ]
+            },
+            "oldQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "newQuote": "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.",
+            "oldTitle": "Allocation rule: usable stock minus promised units",
+            "oldStatus": null
+          },
+          {
+            "index": 2,
+            "previous": 1,
+            "relation": "changed",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "The recording rule now additionally requires the receiver, whereas the previous answer covered only the pickup desk and collection date, so it covers only part of the new requirement.",
+            "principle": "After deciding, record the pickup desk, the collection date and the receiver.",
+            "boundary": "The receiver is the newly added required field not present in the previous version.",
+            "covers": false,
+            "attempt": -1,
+            "action": "recheck",
+            "unchangedScope": false,
+            "oldQuote": "After deciding, record the pickup desk and the collection date.",
+            "newQuote": "After deciding, record the pickup desk, the collection date and the receiver.",
+            "oldTitle": "Post-decision recording of pickup desk and collection date",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T14:16:21.310Z",
+        "previousName": "Field kit booking, V2",
+        "stale": false,
+        "removed": [
+          {
+            "line": 2,
+            "text": "After deciding, record the pickup desk and the collection date."
+          }
+        ],
+        "added": [
+          {
+            "line": 2,
+            "text": "After deciding, record the pickup desk, the collection date and the receiver."
+          }
+        ],
+        "reordered": false,
+        "unmatchedEarlier": []
+      },
+      "mobileFits": true,
+      "profile": [
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Eligibility rule for offering a rehearsal slot"
+        },
+        {
+          "status": "Applied independently in this artifact",
+          "title": "Exact-fit qualification for rehearsal slot"
+        },
+        {
+          "status": "Supported on this task",
+          "title": "Allocation rule with equality boundary"
+        }
+      ],
+      "milliseconds": 29799
+    }
+  ]
+}

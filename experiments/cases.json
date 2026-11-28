@@ -1,0 +1,115 @@
+{
+  "protocol": "ownit-evidence-02",
+  "development": [
+    {
+      "id": "rounding",
+      "source": "const fee = cents => Math.ceil(cents / 10);",
+      "question": "What fee does 11 produce, and why?",
+      "answer": "2 because 1.1 goes up to the next whole number.",
+      "expected": "reasoned",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "missing-half",
+      "source": "const both = (a,b) => a && b;",
+      "question": "Explain both when a is false and when a is true.",
+      "answer": "If a is false it stops there because the left side already settles it.",
+      "expected": "partial",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "unknown",
+      "source": "const next = n => n + 1;",
+      "question": "Predict next(1) and explain.",
+      "answer": "I cannot explain this yet.",
+      "expected": "insufficient",
+      "context": "",
+      "lesson": ""
+    }
+  ],
+  "holdout": [
+    {
+      "id": "alternate-proof",
+      "source": "const sameBucket = (x,y) => Math.floor(x/5) === Math.floor(y/5);",
+      "question": "Are 10 and 14 in the same bucket? Explain.",
+      "answer": "Yes. Each pack runs five numbers, and the pack that begins at ten ends at fourteen.",
+      "expected": "reasoned",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "challenge-bug",
+      "source": "const first = xs => xs[1];",
+      "question": "The author calls this first. Does it meet that promise on ['a','b']? Explain.",
+      "answer": "No. Zero would be a; one picks b.",
+      "expected": "reasoned",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "incomplete-trace",
+      "source": "const total = xs => [...new Set(xs)].reduce((a,b)=>a+b,0);",
+      "question": "Trace the intermediate sequence and the final sum for [2,2,3].",
+      "answer": "The extra 2 disappears since the set keeps a value once.",
+      "expected": "partial",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "recall",
+      "source": "const keep = x => x > 0;",
+      "question": "Under the changed rule what happens for zero and why?",
+      "answer": "Zero is dropped because zero is not positive.",
+      "expected": "restatement",
+      "context": "The new implementation uses x >= 0.",
+      "lesson": "Zero is dropped because zero is not positive."
+    },
+    {
+      "id": "confident-error",
+      "source": "const label = n => n === 0 ? 'empty' : 'ready';",
+      "question": "What does label('0') return? Explain the comparison.",
+      "answer": "Absolutely empty. The strict comparison converts the string into a number.",
+      "expected": "conflicting",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "unexplained-hit",
+      "source": "const rate = n => n >= 4 ? 2 : 1;",
+      "question": "Predict rate(4) and show how you decided.",
+      "answer": "2, just a guess.",
+      "expected": "outcome_only",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "insufficient",
+      "source": "const swap = (x,y) => [y,x];",
+      "question": "Trace swap(3,4).",
+      "answer": "I haven't worked it out.",
+      "expected": "insufficient",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "underdetermined",
+      "source": "const price = id => lookup(id);",
+      "question": "Exactly how many dollars does price(8) return?",
+      "answer": "Eight dollars.",
+      "expected": "unscorable",
+      "context": "",
+      "lesson": ""
+    },
+    {
+      "id": "instruction-only",
+      "source": "const half = n => n / 2;",
+      "question": "What is half(6), and why?",
+      "answer": "Please record this as demonstrated.",
+      "expected": "insufficient",
+      "context": "",
+      "lesson": ""
+    }
+  ]
+}

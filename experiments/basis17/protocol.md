@@ -1,0 +1,5 @@
+# Prospective check
+
+Both fictional materials and learner responses were written before implementation. Use only these materials with Agentaus. Never include repository files, credentials, local sessions or other user data in the learning envelope. Up to 12 dispatches including failures. Save dispatch intent and response metadata before proceeding. Do not retry an uncertain dispatch.
+
+For the kiln, expect the original threshold to govern, the recorded count to be a case fact, and a natural correct explanation to gain original-setting support. On an isolated copy the all-tiles claim should not receive support. Tutoring should explain a minimum with a separate, grounded example. For the ferry, expect both time components and an inclusive fit. A learner-supplied change to turnaround should exercise adaptation without changing the underlying rule. Review the named decision, references, wording, and any missing conditions even if the program accepts them. Use the first relevant mapped decision without selecting by verdict. Record missing coverage and all failures. This is a small engineering check with scripted answers.

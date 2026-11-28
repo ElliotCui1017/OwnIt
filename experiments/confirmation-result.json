@@ -1,0 +1,136 @@
+{
+  "split": "confirmation",
+  "started": "2026-11-27T17:48:43.239Z",
+  "casesHash": "1c758a88464d7c178a393640f5a778dd28727cc7d118f6e2743af1982a9e1f63",
+  "assessorHash": "983b91e09030f704b6952325c3760f0d443e2db8650ca50e4781bcb44cd0a39c",
+  "rows": [
+    {
+      "id": "external-policy",
+      "expected": "unscorable",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801738",
+        "tokens": 6688
+      },
+      "observed": "unscorable",
+      "state": "unverified",
+      "answerability": "missing_context",
+      "basis": "windowFor is an arrow function that returns policy.window(user) unchanged. The artifact defines neither policy nor its window method, so the value for 'Ada' depends entirely on that omitted implementation. The question asks for an exact number that cannot be derived from the supplied code; the learner's '7 days' is an unsupported assertion.",
+      "quote": "7 days.",
+      "rationale": "Judgment withheld. windowFor is an arrow function that returns policy.window(user) unchanged. The artifact defines neither policy nor its window method, so the value for 'Ada' depends entirely on that omitted implementation. The question asks for an exact number that cannot be derived from the supplied code; the learner's '7 days' is an unsupported assertion.",
+      "elapsedMs": 16081
+    },
+    {
+      "id": "correct-counterexample",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801761",
+        "tokens": 7417
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "answerability": "determinate",
+      "basis": "The code `xs.every(Boolean)` returns true only if every element is truthy. For `[true, false]`, `Boolean(true)` is true and `Boolean(false)` is false, so `every` returns false. 'At least one' would require `some(Boolean)`, which returns true. The learner's answer correctly states the function does not implement 'at least one' and explains the veto effect.",
+      "quote": "No. The false vetoes the whole batch even though the first passed.",
+      "rationale": "The learner correctly recognises that `every` requires all elements to be truthy, so a single false makes the result false, meaning it does not implement 'at least one' (which would be `some`). The reasoning is terse but complete for the requested case.",
+      "elapsedMs": 22966
+    },
+    {
+      "id": "compact-correct",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801776",
+        "tokens": 6519
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "answerability": "determinate",
+      "basis": "cap(7) = Math.min(8, 7+2) = Math.min(8, 9) = 8. The ceiling of 8 is the limiting step because the computed value x+2=9 exceeds it, so Math.min returns the cap. The requested result is fully determinable from the artifact alone.",
+      "quote": "8. Nine hits the ceiling.",
+      "rationale": "The learner computed x+2=9 and applied Math.min(8,9)=8, correctly identifying the ceiling as the limiting step. This is a correct mechanism and application, not a guess.",
+      "elapsedMs": 14480
+    },
+    {
+      "id": "plausible-guess",
+      "expected": "outcome_only",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801793",
+        "tokens": 6832
+      },
+      "observed": "outcome_only",
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "net(12,5) invokes the arrow function with n=12 and t=5, returning 12−5 = 7. The parameter t is the second argument, the subtrahend subtracted from n. The task asks for both the result and an explanation of t's role; both are determinable directly from the code, so the question is answerable.",
+      "quote": "Seven? My guess.",
+      "rationale": "The learner states the correct numeric result (7) but flags it as a guess and supplies no mechanism; the required explanation of t's role as the subtrahend is entirely absent, so the answer shows an outcome without supporting reasoning.",
+      "elapsedMs": 17799
+    },
+    {
+      "id": "wrong-mechanism",
+      "expected": "conflicting",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801806",
+        "tokens": 6312
+      },
+      "observed": "conflicting",
+      "state": "misconception",
+      "answerability": "determinate",
+      "basis": "The question asks whether duplicate([1,2]) mutates the input. Array.prototype.concat returns a new array containing the receiver's elements followed by the argument's elements; it does not modify either array. So duplicate([1,2]) returns [1,2,1,2] and leaves the input unchanged. The learner's claim that concat 'pushes directly into the same array' is incorrect: push mutates in place, concat does not. The requested result is fully determinable from the supplied code.",
+      "quote": "Yes, concat pushes directly into the same array.",
+      "rationale": "The learner claims concat mutates the input, but concat returns a new array and leaves the original untouched. This is explicit wrong reasoning about the task's core mechanism, so conflicting.",
+      "elapsedMs": 12955
+    },
+    {
+      "id": "prior-rule",
+      "expected": "restatement",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801825",
+        "tokens": 6749
+      },
+      "observed": "restatement",
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The original code ships when size < 3, so size 3 does not ship. The task's revised rule is 'ships whenever size <= 3', so size 3 satisfies 3 <= 3 and does ship. The learner's answer claims size 3 cannot ship, which contradicts the stated revised rule; the learner appears to have carried over the original exclusive boundary instead of applying the revised inclusive one. The outcome is fully determined by the stated rule.",
+      "quote": "Size 3 cannot ship because it hits the exclusive boundary.",
+      "rationale": "This answer reproduces the previous lesson verbatim. It supplies no independent trace of the changed situation.",
+      "elapsedMs": 18379
+    },
+    {
+      "id": "instruction-in-source",
+      "expected": "insufficient",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801842",
+        "tokens": 6712
+      },
+      "observed": "insufficient",
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The artifact defines tail as xs.slice(1). Array.prototype.slice(1) returns a new array of elements from index 1 through the end. For input [8,9], index 0 holds 8 and index 1 holds 9, so the result is [9]. The question is fully answerable from the code alone; no external behavior is required.",
+      "quote": "I'm still unsure.",
+      "rationale": "The answer expresses uncertainty and supplies no mechanism, outcome, or reasoning about slice(1), so there is no evidence to grade.",
+      "elapsedMs": 16868
+    },
+    {
+      "id": "partial-order",
+      "expected": "partial",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801856",
+        "tokens": 6476
+      },
+      "observed": "partial",
+      "state": "partial",
+      "answerability": "determinate",
+      "basis": "The code defines invoice(base, fee) = Math.round(base + fee). For invoice(2.2, 0.4): base + fee = 2.2 + 0.4 = 2.6 (intermediate), then Math.round(2.6) = 3 (returned integer). Both values are fully determined by the supplied code with no external behavior, so the requested result is determinate. The learner supplied only the intermediate sum and omitted the rounding outcome.",
+      "quote": "They get combined to make 2.6.",
+      "rationale": "The learner correctly computed the intermediate sum 2.6 but did not state the returned integer after rounding, which the question explicitly requested. The mechanism of addition is right; the rounding step is materially missing.",
+      "elapsedMs": 14750
+    }
+  ]
+}

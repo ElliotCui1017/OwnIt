@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "memo-import",
+      "model": "agentaus",
+      "id": "chatcmpl-1795838574",
+      "finish": "stop",
+      "tokens": 5414
+    },
+    {
+      "stage": "code-coaching",
+      "model": "agentaus",
+      "id": "chatcmpl-1795838576",
+      "finish": "stop",
+      "tokens": 4713
+    }
+  ],
+  "imported": {
+    "name": "Fictional library delivery memo",
+    "goal": "Brief volunteers on when the weekly delivery should proceed and what to check",
+    "source": "Fictional library delivery memo. One van can carry 30 boxes per trip.\nA trip costs 60 credits to dispatch and 2 credits per box.\nThe weekly budget is 100 credits. Run at most one trip and never exceed the budget.\nThere are 24 confirmed boxes this week. Any boxes left at the library wait until the next week.\nThe route planner may draft the loading list. A volunteer checks both the budget and van capacity before dispatch.",
+    "summary": "This memo instructs volunteers on when to run the weekly library delivery: it defines the van's capacity, trip and per-box costs, the weekly budget, the confirmed box count, and the check that a volunteer must perform on budget and capacity before dispatch.",
+    "concepts": [
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "If the volunteer misreads the budget rule, they could dispatch a trip that exceeds the 100-credit weekly budget, causing an unauthorised overspend.",
+          "effort": "small",
+          "effortReason": "The budget rule is a single arithmetic constraint stated directly in the memo; applying it requires only addition and comparison.",
+          "why": "The volunteer's core decision is whether to dispatch, and the budget is the binding limit that determines that decision."
+        },
+        "title": "Budget constraint for a single trip",
+        "sourceQuote": "The weekly budget is 100 credits. Run at most one trip and never exceed the budget.",
+        "sourceLine": 3,
+        "why": "The volunteer's core decision is whether to dispatch, and the budget is the binding limit that determines that decision.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Apply",
+        "question": "The memo says the weekly budget is 100 credits and a trip costs 60 credits plus 2 credits per box. If there are 24 confirmed boxes, calculate the total trip cost and state whether dispatching this week stays within the budget.",
+        "history": []
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "If the volunteer fails to check van capacity, they could load more than 30 boxes, and the van cannot carry them, forcing a second trip that would exceed the budget.",
+          "effort": "small",
+          "effortReason": "Capacity checking is a direct comparison of the confirmed box count against the stated 30-box limit, with no hidden conditions.",
+          "why": "The volunteer is explicitly assigned the capacity check, and getting it wrong has a serious operational consequence."
+        },
+        "title": "Van capacity check before dispatch",
+        "sourceQuote": "The route planner may draft the loading list. A volunteer checks both the budget and van capacity before dispatch.",
+        "sourceLine": 5,
+        "why": "The volunteer is explicitly assigned the capacity check, and getting it wrong has a serious operational consequence.",
+        "importance": "core",
+        "requires": [
+          0
+        ],
+        "taskType": "Predict",
+        "question": "The memo states the van can carry 30 boxes per trip and there are 24 confirmed boxes. If the route planner accidentally added 8 extra boxes to the loading list, would the volunteer's capacity check catch the problem before dispatch, and what would the volunteer need to do?",
+        "history": []
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "learn",
+          "impact": "If the volunteer does not understand that leftover boxes wait until next week, they might delay or cancel a trip unnecessarily, or wrongly assume a second trip is needed.",
+          "effort": "small",
+          "effortReason": "The carryover rule is a single factual statement; understanding it requires no calculation.",
+          "why": "This rule clarifies the consequence of not dispatching, which supports the dispatch decision but is not itself the decision."
+        },
+        "title": "Carryover of undelivered boxes",
+        "sourceQuote": "There are 24 confirmed boxes this week. Any boxes left at the library wait until the next week.",
+        "sourceLine": 4,
+        "why": "This rule clarifies the consequence of not dispatching, which supports the dispatch decision but is not itself the decision.",
+        "importance": "supporting",
+        "requires": [
+          0
+        ],
+        "taskType": "Explain",
+        "question": "The memo says any boxes left at the library wait until the next week. If the volunteer decides not to dispatch this week because the budget is exceeded, explain what happens to the 24 confirmed boxes and why that does not force a second trip this week.",
+        "history": []
+      }
+    ],
+    "revision": 1,
+    "created": "2026-11-28T04:02:56.006Z"
+  },
+  "codeCoach": {
+    "request": "What does a strict deadline mean? I get lost when two times are equal.",
+    "sourceQuote": "if (entry && now < entry.expiresAt) {",
+    "foundation": "Strict deadlines exclude the exact time.",
+    "explanation": "A strict deadline means the deadline time itself is not included. The condition `now < entry.expiresAt` is true only when the current time is earlier than the expiry time. If they are equal, the condition is false, so the cached quote is treated as expired and a fresh quote is fetched.",
+    "example": "If a coupon expires at 5:00 and you try to use it at exactly 5:00, it is already expired. The strict check `now < expiresAt` means the coupon is valid only before 5:00, not at 5:00.",
+    "beforeAttempt": 0,
+    "goal": "Maintain this code safely",
+    "at": "2026-11-28T04:02:58.101Z"
+  }
+}

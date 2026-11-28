@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#152921" />
+    <title>OwnIt · Understanding lab</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to workspace</a>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="OwnIt home"
+          ><img src="/mark.svg" alt="" />OwnIt<span>.</span></a
+        >
+        <nav aria-label="Workspace">
+          <button id="homeNav" class="nav active">Workspace</button
+          ><button id="savedNav" class="nav">Sessions</button
+          ><button id="profileNav" class="nav">My evidence</button
+          ><button id="guideNav" class="nav">Field guide</button>
+        </nav>
+        <div class="provider"><i></i> Agentaus <small>/ LOCAL</small></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <span>OwnIt <b>/</b> Understanding lab</span><span>Local workspace</span>
+    </footer>
+    <dialog id="dialog">
+      <div class="dialog-top">
+        <span class="eyebrow">OWNIT / WORKSPACE</span
+        ><button id="closeDialog" aria-label="Close dialog" class="icon">
+          ×
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div class="sr-only" aria-live="polite" id="announce"></div>
+  </body>
+</html>

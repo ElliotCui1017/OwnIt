@@ -1,0 +1,147 @@
+{
+  "synthetic": true,
+  "ordinaryImport": true,
+  "file": "rain-window.js",
+  "stages": [
+    {
+      "stage": "map",
+      "state": "saved",
+      "input": {},
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a weekday planner function that selects the first available outdoor slot in which a courtyard activity can start and finish before both the slot's end and the rain start time, returning null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core scheduling decision depends on how finish is computed and compared against both exclusive limits; misunderstanding this causes incorrect boundary predictions.",
+              "effort": "small",
+              "effortReason": "The comparison logic is a few lines of arithmetic and inequality checks; the learner only needs to trace one slot's values.",
+              "why": "The learner must own this decision to predict which slots are eligible when changing the rule."
+            },
+            "title": "Finish-time and exclusive-limit comparison",
+            "sourceQuote": "    const finish = slot.start + durationMinutes;",
+            "sourceLine": 6,
+            "why": "The learner must own this decision to predict which slots are eligible when changing the rule.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "For a slot starting at minute 30 with durationMinutes 45, slot.end 75, and rainFromMinute 75, explain why the activity is rejected even though finish equals slot.end, and state what change to the comparison would make it accepted.",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the outdoor scheduling rule (for example, allowing finish exactly at rain start) alters which slot is returned; the learner must reason under the modified constraint.",
+              "effort": "small",
+              "effortReason": "Only the inequality on line 7 changes; the loop and return structure stay the same.",
+              "why": "The goal is to change the rule, so the learner must predict outcomes under a modified comparison."
+            },
+            "title": "Effect of relaxing the rain-start boundary",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The goal is to change the rule, so the learner must predict outcomes under a modified comparison.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "If the rule is changed so that finish may equal rainFromMinute (finish <= rainFromMinute becomes finish <= rainFromMinute with equality allowed), and slots are [start 10, end 60] and [start 50, end 90] with durationMinutes 40 and rainFromMinute 90, predict which slot is returned and why the first slot is still rejected.",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "learn",
+              "impact": "The loop skips booked or non-outdoor slots; misreading this causes wrong predictions about which slot is chosen.",
+              "effort": "small",
+              "effortReason": "The condition is a single continue statement; the learner only needs to see which slots are filtered.",
+              "why": "Useful leverage for predicting boundary cases when slots are booked or indoor."
+            },
+            "title": "Slot filtering by kind and booked flag",
+            "sourceQuote": "    if (slot.kind !== \"outdoors\" || slot.booked) continue;",
+            "sourceLine": 5,
+            "why": "Useful leverage for predicting boundary cases when slots are booked or indoor.",
+            "importance": "supporting",
+            "requires": [],
+            "taskType": "Diagnose",
+            "question": "Given slots [kind 'outdoors', booked true, start 0, end 30] and [kind 'outdoors', booked false, start 10, end 40], with durationMinutes 20 and rainFromMinute 50, diagnose why the function returns the second slot and not the first, and identify which condition on line 5 causes the skip.",
+            "history": []
+          }
+        ],
+        "revision": 1,
+        "created": "2026-11-28T13:02:37.845Z",
+        "id": "eea8bc01-11a2-4b0e-b1be-23e79e1a71f0"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "stage": "map",
+      "request": [
+        "summary",
+        "concepts"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795870957",
+      "finish": "stop",
+      "tokens": 5502,
+      "milliseconds": 6982,
+      "result": {
+        "summary": "This artifact is a weekday planner function that selects the first available outdoor slot in which a courtyard activity can start and finish before both the slot's end and the rain start time, returning null if no such slot exists.",
+        "concepts": [
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The core scheduling decision depends on how finish is computed and compared against both exclusive limits; misunderstanding this causes incorrect boundary predictions.",
+            "effort": "small",
+            "effortReason": "The comparison logic is a few lines of arithmetic and inequality checks; the learner only needs to trace one slot's values.",
+            "title": "Finish-time and exclusive-limit comparison",
+            "sourceLine": 6,
+            "importance": "core",
+            "why": "The learner must own this decision to predict which slots are eligible when changing the rule.",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "For a slot starting at minute 30 with durationMinutes 45, slot.end 75, and rainFromMinute 75, explain why the activity is rejected even though finish equals slot.end, and state what change to the comparison would make it accepted."
+          },
+          {
+            "target": "adapt",
+            "treatment": "essential",
+            "impact": "Changing the outdoor scheduling rule (for example, allowing finish exactly at rain start) alters which slot is returned; the learner must reason under the modified constraint.",
+            "effort": "small",
+            "effortReason": "Only the inequality on line 7 changes; the loop and return structure stay the same.",
+            "title": "Effect of relaxing the rain-start boundary",
+            "sourceLine": 7,
+            "importance": "core",
+            "why": "The goal is to change the rule, so the learner must predict outcomes under a modified comparison.",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "If the rule is changed so that finish may equal rainFromMinute (finish <= rainFromMinute becomes finish <= rainFromMinute with equality allowed), and slots are [start 10, end 60] and [start 50, end 90] with durationMinutes 40 and rainFromMinute 90, predict which slot is returned and why the first slot is still rejected."
+          },
+          {
+            "target": "explain",
+            "treatment": "learn",
+            "impact": "The loop skips booked or non-outdoor slots; misreading this causes wrong predictions about which slot is chosen.",
+            "effort": "small",
+            "effortReason": "The condition is a single continue statement; the learner only needs to see which slots are filtered.",
+            "title": "Slot filtering by kind and booked flag",
+            "sourceLine": 5,
+            "importance": "supporting",
+            "why": "Useful leverage for predicting boundary cases when slots are booked or indoor.",
+            "requires": [],
+            "taskType": "Diagnose",
+            "question": "Given slots [kind 'outdoors', booked true, start 0, end 30] and [kind 'outdoors', booked false, start 10, end 40], with durationMinutes 20 and rainFromMinute 50, diagnose why the function returns the second slot and not the first, and identify which condition on line 5 causes the skip."
+          }
+        ]
+      }
+    }
+  ],
+  "sessionId": "eea8bc01-11a2-4b0e-b1be-23e79e1a71f0"
+}

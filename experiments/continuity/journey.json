@@ -1,0 +1,368 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "operation": "answer-retry",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795872786",
+      "finish": "stop",
+      "tokens": 6430,
+      "response": {
+        "answerability": "determinate",
+        "basis": "Line 2 states a failed scan goes to the retry tray immediately. The learner correctly identifies that the failure triggers the move and the operator does not wait for another scan.",
+        "change": "The trigger for routing changes from 'immediately on failure' to 'only after a second scan also fails'.",
+        "lesson": "A scan fails at 10:00. Line 2 says a failed scan goes to the retry tray immediately, so the operator moves it at 10:00 without waiting for a second scan or end of shift. The failure itself is the trigger; the operator's action is to move the item right away.",
+        "quote": "Move the item to the retry tray as soon as its scan fails.",
+        "rationale": "The learner correctly applied line 2: failure triggers immediate routing, so no waiting for another scan. The mechanism and requested application match the rule.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 2,
+        "transferContext": "A new rule replaces line 2: 'A failed scan goes to the retry tray only after a second scan of the same item also fails.' The first scan fails at 10:00; the second scan passes at 10:05.",
+        "transferQuestion": "What happens to the item and when? Explain the causal reasoning."
+      }
+    },
+    {
+      "operation": "answer-retry",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795872788",
+      "finish": "stop",
+      "tokens": 5018,
+      "response": {
+        "answerSpan": 1,
+        "basis": "Line 2 states a failed scan goes to the retry tray immediately, so the item is moved as soon as the failure occurs without waiting for another scan.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 2
+      }
+    },
+    {
+      "operation": "full-diff",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795872799",
+      "finish": "stop",
+      "tokens": 6114,
+      "response": {
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "covers": true,
+            "reason": "The operative rule is identical: two distinct reviewers are required and duplicate signatures count once. The prior answer reasoned about this exact rule and its conditions, so it covers the current decision."
+          },
+          {
+            "index": 1,
+            "previous": 1,
+            "relation": "changed",
+            "oldLine": 2,
+            "newLine": 2,
+            "covers": false,
+            "reason": "The rule changed from immediate routing on any failure to routing only on the second failure, keeping the item at the scanner after the first. The prior answer reasoned about the old immediate-routing rule, so it does not cover the current decision."
+          }
+        ]
+      }
+    }
+  ],
+  "beforeJudgment": {
+    "initialQuestion": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do.",
+    "response": "Move the item to the retry tray as soon as its scan fails. The failure itself triggers that move, so the operator does not wait for another scan."
+  },
+  "learned": {
+    "name": "Desk A",
+    "goal": "Explain and operate the release and retry decisions for this desk.",
+    "source": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.\nA failed scan goes to the retry tray immediately.",
+    "summary": "This artifact defines two operational rules for Desk A: a batch may be released only when two distinct reviewers have signed it (duplicate signatures by the same reviewer count only once), and any failed scan is immediately routed to the retry tray.",
+    "concepts": [
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "Releasing a batch without two distinct reviewer signatures could allow an unreviewed or under-reviewed batch to ship, causing a compliance failure.",
+          "effort": "small",
+          "effortReason": "The rule is a single sentence with a clear condition; the learner only needs to apply the distinctness criterion to a small set of signatures.",
+          "why": "The learner must own the release decision, and misapplying the distinctness rule is the most likely error with serious consequences."
+        },
+        "title": "Two distinct reviewer signatures required for release",
+        "sourceQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "sourceLine": 1,
+        "why": "The learner must own the release decision, and misapplying the distinctness rule is the most likely error with serious consequences.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Apply",
+        "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+        "history": [
+          {
+            "task": {
+              "kind": "Apply",
+              "context": "",
+              "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature."
+            },
+            "answer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+            "state": "supported",
+            "rubric": "ownit-1.1-final",
+            "coached": false,
+            "basisLine": 1,
+            "comparedLine": null,
+            "comparedQuote": null,
+            "signal": "reasoned",
+            "answerability": "determinate",
+            "firstRationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+            "firstSignal": "reasoned",
+            "review": {
+              "quality": "sound",
+              "evidence": "supports",
+              "sourceLine": 1,
+              "excerpt": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+              "basis": "Line 1 requires two different reviewers; A's duplicate signature counts once, and B is a distinct second reviewer, so the two-person requirement is met.",
+              "quote": "A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer."
+            },
+            "goal": "Explain and operate the release and retry decisions for this desk.",
+            "basis": "Line 1 fully specifies the release rule: two different reviewers must sign, and duplicate signatures by one reviewer count once. A signed twice collapses to one distinct reviewer; B adds a second. Two distinct reviewers are present, so release is allowed. The learner's decision and explanation match this derivation exactly.",
+            "basisQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+            "basisSource": "Artifact",
+            "change": "The transfer adds a disqualification rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until the retry passes, so the learner must re-count only eligible distinct reviewers instead of all distinct signers.",
+            "testedChange": null,
+            "quote": "A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer.",
+            "rationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+            "lesson": "Suppose a batch is signed by Reviewer A twice and Reviewer B once. Collapse A's two signatures to one, then add B: two distinct reviewers, so the batch is releasable. The decisive step is collapsing duplicates before counting. Boundary case: if only A signs twice and no one else, the count is one, so release is blocked.",
+            "transferContext": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once. A failed scan goes to the retry tray immediately. New rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until their retry passes.",
+            "transferQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Reviewer B's scan failed and the batch went to the retry tray. May the batch be released now? Trace the consequence of B's failed scan on the reviewer count and state your decision.",
+            "at": "2026-11-28T13:32:54.404Z"
+          }
+        ]
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "A failed scan must be retried; if it is not moved to the retry tray immediately, the item may be lost or delayed, breaking the workflow.",
+          "effort": "small",
+          "effortReason": "The rule is a direct action trigger with no conditions or exceptions; the learner only needs to recognise the trigger event and the required action.",
+          "why": "The learner must operate the retry decision correctly, and the timing of the move is the key operational behaviour."
+        },
+        "title": "Immediate routing of failed scans to retry tray",
+        "sourceQuote": "A failed scan goes to the retry tray immediately.",
+        "sourceLine": 2,
+        "why": "The learner must operate the retry decision correctly, and the timing of the move is the key operational behaviour.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Predict",
+        "question": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do.",
+        "history": [
+          {
+            "task": {
+              "kind": "Predict",
+              "context": "",
+              "question": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do."
+            },
+            "answer": "Move the item to the retry tray as soon as its scan fails. The failure itself triggers that move, so the operator does not wait for another scan.",
+            "state": "supported",
+            "rubric": "ownit-1.1-final",
+            "coached": false,
+            "basisLine": 2,
+            "comparedLine": null,
+            "comparedQuote": null,
+            "signal": "reasoned",
+            "answerability": "determinate",
+            "firstRationale": "The learner correctly applied line 2: failure triggers immediate routing, so no waiting for another scan. The mechanism and requested application match the rule.",
+            "firstSignal": "reasoned",
+            "review": {
+              "quality": "sound",
+              "evidence": "supports",
+              "sourceLine": 2,
+              "excerpt": "A failed scan goes to the retry tray immediately.",
+              "basis": "Line 2 states a failed scan goes to the retry tray immediately, so the item is moved as soon as the failure occurs without waiting for another scan.",
+              "quote": "Move the item to the retry tray as soon as its scan fails."
+            },
+            "goal": "Explain and operate the release and retry decisions for this desk.",
+            "basis": "Line 2 states a failed scan goes to the retry tray immediately. The learner correctly identifies that the failure triggers the move and the operator does not wait for another scan.",
+            "basisQuote": "A failed scan goes to the retry tray immediately.",
+            "basisSource": "Artifact",
+            "change": "The trigger for routing changes from 'immediately on failure' to 'only after a second scan also fails'.",
+            "testedChange": null,
+            "quote": "Move the item to the retry tray as soon as its scan fails.",
+            "rationale": "The learner correctly applied line 2: failure triggers immediate routing, so no waiting for another scan. The mechanism and requested application match the rule.",
+            "lesson": "A scan fails at 10:00. Line 2 says a failed scan goes to the retry tray immediately, so the operator moves it at 10:00 without waiting for a second scan or end of shift. The failure itself is the trigger; the operator's action is to move the item right away.",
+            "transferContext": "A new rule replaces line 2: 'A failed scan goes to the retry tray only after a second scan of the same item also fails.' The first scan fails at 10:00; the second scan passes at 10:05.",
+            "transferQuestion": "What happens to the item and when? Explain the causal reasoning.",
+            "at": "2026-11-28T13:33:08.975Z"
+          }
+        ]
+      }
+    ],
+    "revision": 3,
+    "created": "2026-11-28T13:32:54.224Z",
+    "id": "6c603fa2-ace3-4eb3-a7b1-0cec236d24b2"
+  },
+  "revised": {
+    "name": "Desk A, revision",
+    "goal": "Explain and operate the release and retry decisions for this desk.",
+    "source": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.\nA failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner.",
+    "summary": "This artifact defines two operational rules for Desk A: a batch may be released only when two distinct reviewers have signed it (duplicate signatures by the same reviewer count only once), and a failed scan is moved to the retry tray only on its second failure, remaining at the scanner after the first failure.",
+    "concepts": [
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "Releasing a batch without two distinct reviewer signatures violates the control rule and could allow unapproved work to proceed.",
+          "effort": "small",
+          "effortReason": "The rule is a single conditional statement with one counting nuance; understanding it requires only recognising that duplicate signatures do not satisfy the two-reviewer requirement.",
+          "why": "The learner must own this release decision because releasing on duplicate signatures is the primary failure mode for this desk."
+        },
+        "title": "Two distinct reviewers required for release",
+        "sourceQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "sourceLine": 1,
+        "why": "The learner must own this release decision because releasing on duplicate signatures is the primary failure mode for this desk.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "A batch has been signed twice by Reviewer A and once by Reviewer B. According to the rule, may the batch be released, and why does the duplicate signature by Reviewer A affect the count?",
+        "history": []
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "essential",
+          "impact": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+          "effort": "small",
+          "effortReason": "The rule is a simple two-step condition: first failure keeps the item at the scanner, second failure sends it to the retry tray; no complex logic is involved.",
+          "why": "The learner must operate the retry decision correctly because the distinction between first and second failure determines where the scan is handled."
+        },
+        "title": "Retry tray only on second failure",
+        "sourceQuote": "A failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner.",
+        "sourceLine": 2,
+        "why": "The learner must operate the retry decision correctly because the distinction between first and second failure determines where the scan is handled.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "A scan fails for the first time. Where should it be kept according to the rule, and what must happen before it can be moved to the retry tray?",
+        "history": []
+      }
+    ],
+    "revision": 1,
+    "created": "2026-11-28T13:33:09.289Z",
+    "id": "565d2568-5d61-45f2-b7ec-359d8c70685c"
+  },
+  "diff": {
+    "kind": "version",
+    "previousId": "6c603fa2-ace3-4eb3-a7b1-0cec236d24b2",
+    "currentId": "565d2568-5d61-45f2-b7ec-359d8c70685c",
+    "previousGoal": "Explain and operate the release and retry decisions for this desk.",
+    "currentGoal": "Explain and operate the release and retry decisions for this desk.",
+    "decisions": [
+      {
+        "index": 0,
+        "previous": 0,
+        "relation": "same",
+        "oldLine": 1,
+        "newLine": 1,
+        "reason": "The operative rule is identical: two distinct reviewers are required and duplicate signatures count once. The prior answer reasoned about this exact rule and its conditions, so it covers the current decision.",
+        "covers": true,
+        "attempt": 0,
+        "action": "carry",
+        "oldQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "newQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "oldTitle": "Two distinct reviewer signatures required for release",
+        "oldAnswer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+        "oldQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+        "oldAt": "2026-11-28T13:32:54.404Z",
+        "oldStatus": "Supported on this task"
+      },
+      {
+        "index": 1,
+        "previous": 1,
+        "relation": "changed",
+        "oldLine": 2,
+        "newLine": 2,
+        "reason": "The rule changed from immediate routing on any failure to routing only on the second failure, keeping the item at the scanner after the first. The prior answer reasoned about the old immediate-routing rule, so it does not cover the current decision.",
+        "covers": false,
+        "attempt": 0,
+        "action": "recheck",
+        "oldQuote": "A failed scan goes to the retry tray immediately.",
+        "newQuote": "A failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner.",
+        "oldTitle": "Immediate routing of failed scans to retry tray",
+        "oldAnswer": "Move the item to the retry tray as soon as its scan fails. The failure itself triggers that move, so the operator does not wait for another scan.",
+        "oldQuestion": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do.",
+        "oldAt": "2026-11-28T13:33:08.975Z",
+        "oldStatus": "Supported on this task"
+      }
+    ],
+    "at": "2026-11-28T13:33:19.236Z",
+    "previousName": "Desk A",
+    "stale": false,
+    "removed": [
+      {
+        "line": 2,
+        "text": "A failed scan goes to the retry tray immediately."
+      }
+    ],
+    "added": [
+      {
+        "line": 2,
+        "text": "A failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner."
+      }
+    ],
+    "reordered": false,
+    "unmatchedEarlier": []
+  },
+  "profile": {
+    "actions": [
+      {
+        "id": "565d2568-5d61-45f2-b7ec-359d8c70685c",
+        "name": "Desk A, revision",
+        "index": 1,
+        "title": "Retry tray only on second failure",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:33:09.289Z"
+      }
+    ],
+    "journal": [
+      {
+        "id": "6c603fa2-ace3-4eb3-a7b1-0cec236d24b2",
+        "name": "Desk A",
+        "index": 1,
+        "title": "Immediate routing of failed scans to retry tray",
+        "at": "2026-11-28T13:33:08.975Z",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "question": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do.",
+        "context": "",
+        "answer": "Move the item to the retry tray as soon as its scan fails. The failure itself triggers that move, so the operator does not wait for another scan.",
+        "anchor": "A failed scan goes to the retry tray immediately.",
+        "basisQuote": "A failed scan goes to the retry tray immediately.",
+        "rationale": "The learner correctly applied line 2: failure triggers immediate routing, so no waiting for another scan. The mechanism and requested application match the rule.",
+        "status": "Supported on this task"
+      },
+      {
+        "id": "6c603fa2-ace3-4eb3-a7b1-0cec236d24b2",
+        "name": "Desk A",
+        "index": 0,
+        "title": "Two distinct reviewer signatures required for release",
+        "at": "2026-11-28T13:32:54.404Z",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+        "context": "",
+        "answer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+        "anchor": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "basisQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "rationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+        "status": "Supported on this task"
+      }
+    ]
+  },
+  "status": "saved",
+  "replayedStages": [
+    "map-desk",
+    "answer-desk",
+    "map-revision"
+  ]
+}

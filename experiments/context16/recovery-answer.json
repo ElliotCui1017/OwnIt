@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "context": "Keep the rules of the selected sources. You can choose new inputs.",
+  "question": "Give a fresh concrete example for this decision. State your inputs, what you would do and which source gives you that responsibility. Explain how a different input could change the decision.",
+  "answer": "Two loan requests arrive together, one for a furniture cabinet and one for a textiles hanging. They share a courier but each has its own loan notice. I send the cabinet notice to the workshop lead and the hanging notice to the collections secretary. The routing sheet tells me to consult the register for each object's collection, and those are its two designated recipients. If the cabinet request changes to a textiles item, its notice changes to the secretary as well. Wrapping it or changing the colour of its packing dot would not change either recipient."
+}

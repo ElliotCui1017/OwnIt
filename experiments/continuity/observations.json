@@ -1,0 +1,817 @@
+{
+  "synthetic": true,
+  "sessions": {
+    "desk": "f01027fc-cf58-4995-8981-71ee12062716",
+    "revision": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+    "caption": "40caa3ca-d3ee-4683-96d0-db0b603f1c72",
+    "stamp": "ddc4cc49-1034-4df6-b218-69e5816a0253"
+  },
+  "stages": [
+    {
+      "stage": "map-desk",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872339",
+          "finish": "stop",
+          "tokens": 5266,
+          "response": {
+            "summary": "This artifact defines two operational rules for Desk A: a batch may be released only when two distinct reviewers have signed it (duplicate signatures by the same reviewer count only once), and any failed scan is immediately routed to the retry tray.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Releasing a batch without two distinct reviewer signatures could allow an unreviewed or under-reviewed batch to ship, causing a compliance failure.",
+                "effort": "small",
+                "effortReason": "The rule is a single sentence with a clear condition; the learner only needs to apply the distinctness criterion to a small set of signatures.",
+                "title": "Two distinct reviewer signatures required for release",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own the release decision, and misapplying the distinctness rule is the most likely error with serious consequences.",
+                "requires": [],
+                "taskType": "Apply",
+                "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature."
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "A failed scan must be retried; if it is not moved to the retry tray immediately, the item may be lost or delayed, breaking the workflow.",
+                "effort": "small",
+                "effortReason": "The rule is a direct action trigger with no conditions or exceptions; the learner only needs to recognise the trigger event and the required action.",
+                "title": "Immediate routing of failed scans to retry tray",
+                "sourceLine": 2,
+                "importance": "core",
+                "why": "The learner must operate the retry decision correctly, and the timing of the move is the key operational behaviour.",
+                "requires": [],
+                "taskType": "Predict",
+                "question": "A scan fails during processing. According to line 2, what happens to the item and how soon? Explain what the rule requires the operator to do."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "nextAction": {
+        "id": "f01027fc-cf58-4995-8981-71ee12062716",
+        "name": "Desk A",
+        "index": 0,
+        "title": "Two distinct reviewer signatures required for release",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Releasing a batch without two distinct reviewer signatures could allow an unreviewed or under-reviewed batch to ship, causing a compliance failure.",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:25:39.251Z"
+      },
+      "attemptCount": 0
+    },
+    {
+      "stage": "answer-desk",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872370",
+          "finish": "stop",
+          "tokens": 7168,
+          "response": {
+            "answerability": "determinate",
+            "basis": "Line 1 fully specifies the release rule: two different reviewers must sign, and duplicate signatures by one reviewer count once. A signed twice collapses to one distinct reviewer; B adds a second. Two distinct reviewers are present, so release is allowed. The learner's decision and explanation match this derivation exactly.",
+            "change": "The transfer adds a disqualification rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until the retry passes, so the learner must re-count only eligible distinct reviewers instead of all distinct signers.",
+            "lesson": "Suppose a batch is signed by Reviewer A twice and Reviewer B once. Collapse A's two signatures to one, then add B: two distinct reviewers, so the batch is releasable. The decisive step is collapsing duplicates before counting. Boundary case: if only A signs twice and no one else, the count is one, so release is blocked.",
+            "quote": "A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer.",
+            "rationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+            "reference": "source",
+            "signal": "reasoned",
+            "sourceLine": 1,
+            "transferContext": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once. A failed scan goes to the retry tray immediately. New rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until their retry passes.",
+            "transferQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Reviewer B's scan failed and the batch went to the retry tray. May the batch be released now? Trace the consequence of B's failed scan on the reviewer count and state your decision."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872373",
+          "finish": "stop",
+          "tokens": 5081,
+          "response": {
+            "answerSpan": 2,
+            "basis": "Line 1 requires two different reviewers; A's duplicate signature counts once, and B is a distinct second reviewer, so the two-person requirement is met.",
+            "evidence": "supports",
+            "quality": "sound",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+      "answer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+      "reading": {
+        "task": {
+          "kind": "Apply",
+          "context": "",
+          "question": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature."
+        },
+        "answer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+        "state": "supported",
+        "rubric": "ownit-1.1-final",
+        "coached": false,
+        "basisLine": 1,
+        "comparedLine": null,
+        "comparedQuote": null,
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 1,
+          "excerpt": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+          "basis": "Line 1 requires two different reviewers; A's duplicate signature counts once, and B is a distinct second reviewer, so the two-person requirement is met.",
+          "quote": "A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer."
+        },
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "basis": "Line 1 fully specifies the release rule: two different reviewers must sign, and duplicate signatures by one reviewer count once. A signed twice collapses to one distinct reviewer; B adds a second. Two distinct reviewers are present, so release is allowed. The learner's decision and explanation match this derivation exactly.",
+        "basisQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+        "basisSource": "Artifact",
+        "change": "The transfer adds a disqualification rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until the retry passes, so the learner must re-count only eligible distinct reviewers instead of all distinct signers.",
+        "testedChange": null,
+        "quote": "A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer.",
+        "rationale": "The learner collapses A's duplicate to one, adds B as a second distinct reviewer, and concludes release is allowed, matching line 1 exactly. The mechanism is correct and fully applied to the given facts.",
+        "lesson": "Suppose a batch is signed by Reviewer A twice and Reviewer B once. Collapse A's two signatures to one, then add B: two distinct reviewers, so the batch is releasable. The decisive step is collapsing duplicates before counting. Boundary case: if only A signs twice and no one else, the count is one, so release is blocked.",
+        "transferContext": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once. A failed scan goes to the retry tray immediately. New rule: a reviewer whose scan failed cannot count toward the two-reviewer requirement until their retry passes.",
+        "transferQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Reviewer B's scan failed and the batch went to the retry tray. May the batch be released now? Trace the consequence of B's failed scan on the reviewer count and state your decision.",
+        "at": "2026-11-28T13:26:13.528Z"
+      },
+      "nextAction": {
+        "id": "f01027fc-cf58-4995-8981-71ee12062716",
+        "name": "Desk A",
+        "index": 1,
+        "title": "Immediate routing of failed scans to retry tray",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "A failed scan must be retried; if it is not moved to the retry tray immediately, the item may be lost or delayed, breaking the workflow.",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:25:39.251Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "map-revision",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872388",
+          "finish": "stop",
+          "tokens": 5212,
+          "response": {
+            "summary": "This artifact defines two operational rules for Desk A: a batch may be released only when two distinct reviewers have signed it (duplicate signatures by the same reviewer count only once), and a failed scan is moved to the retry tray only on its second failure, remaining at the scanner after the first failure.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Releasing a batch without two distinct reviewer signatures violates the control rule and could allow unapproved work to proceed.",
+                "effort": "small",
+                "effortReason": "The rule is a single conditional statement with one counting nuance; understanding it requires only recognising that duplicate signatures do not satisfy the two-reviewer requirement.",
+                "title": "Two distinct reviewers required for release",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own this release decision because releasing on duplicate signatures is the primary failure mode for this desk.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "A batch has been signed twice by Reviewer A and once by Reviewer B. According to the rule, may the batch be released, and why does the duplicate signature by Reviewer A affect the count?"
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+                "effort": "small",
+                "effortReason": "The rule is a simple two-step condition: first failure keeps the item at the scanner, second failure sends it to the retry tray; no complex logic is involved.",
+                "title": "Retry tray only on second failure",
+                "sourceLine": 2,
+                "importance": "core",
+                "why": "The learner must operate the retry decision correctly because the distinction between first and second failure determines where the scan is handled.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "A scan fails for the first time. Where should it be kept according to the rule, and what must happen before it can be moved to the retry tray?"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "nextAction": {
+        "id": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "name": "Desk A, revision",
+        "index": 0,
+        "title": "Two distinct reviewers required for release",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Releasing a batch without two distinct reviewer signatures violates the control rule and could allow unapproved work to proceed.",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:26:29.082Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "compare-revision",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872404",
+          "finish": "stop",
+          "tokens": 6052,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "covers": true,
+                "reason": "Both sources require two distinct reviewers with duplicate signatures counting once; identical conditions and effect, so the release decision is unchanged."
+              },
+              {
+                "index": 1,
+                "previous": 1,
+                "relation": "changed",
+                "oldLine": 2,
+                "newLine": 2,
+                "covers": false,
+                "reason": "The previous rule sent failed scans to the retry tray immediately, while the revision sends them only on the second failure and keeps them at the scanner after the first; the operative condition and effect differ, so the retry decision changes."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "version",
+        "previousId": "f01027fc-cf58-4995-8981-71ee12062716",
+        "currentId": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "previousGoal": "Explain and operate the release and retry decisions for this desk.",
+        "currentGoal": "Explain and operate the release and retry decisions for this desk.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "Both sources require two distinct reviewers with duplicate signatures counting once; identical conditions and effect, so the release decision is unchanged.",
+            "covers": true,
+            "attempt": 0,
+            "action": "carry",
+            "oldQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+            "newQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+            "oldTitle": "Two distinct reviewer signatures required for release",
+            "oldAnswer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+            "oldQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+            "oldAt": "2026-11-28T13:26:13.528Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 1,
+            "relation": "changed",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "The previous rule sent failed scans to the retry tray immediately, while the revision sends them only on the second failure and keeps them at the scanner after the first; the operative condition and effect differ, so the retry decision changes.",
+            "covers": false,
+            "attempt": -1,
+            "action": "recheck",
+            "oldQuote": "A failed scan goes to the retry tray immediately.",
+            "newQuote": "A failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner.",
+            "oldTitle": "Immediate routing of failed scans to retry tray",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T13:26:44.905Z",
+        "previousName": "Desk A",
+        "stale": false
+      },
+      "mobileFits": true,
+      "nextAction": {
+        "id": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "name": "Desk A, revision",
+        "index": 1,
+        "title": "Retry tray only on second failure",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:26:29.082Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "map-caption",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872412",
+          "finish": "stop",
+          "tokens": 5167,
+          "response": {
+            "summary": "This artifact defines a caption desk's publishing rule: a caption may be published only if two distinct editors approve, with repeated approvals from the same editor counting only once, and the validator logs each approval event.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "core",
+                "effort": "small",
+                "effortReason": "The rule is stated in one sentence; understanding it requires only parsing the distinct-editor condition and the counting rule.",
+                "title": "Two distinct approvals required for publication",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "This is the central release decision for the desk; the user must own it to operate correctly.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "A caption has received three approvals, all from the same editor. According to the rule, can it be published? Explain your reasoning based on the distinct-editor requirement."
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "supporting",
+                "effort": "small",
+                "effortReason": "The logging behaviour is a single sentence; the user needs to know what is recorded to verify or audit decisions.",
+                "title": "Validator logs each approval event",
+                "sourceLine": 2,
+                "importance": "supporting",
+                "why": "Knowing what is logged lets the user confirm whether the distinct-editor condition has been met and diagnose release failures.",
+                "requires": [
+                  0
+                ],
+                "taskType": "Explain",
+                "question": "If the same editor approves a caption twice, how many log entries will the validator create, and what does that imply for the distinct-editor count?"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "nextAction": {
+        "id": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "name": "Desk A, revision",
+        "index": 1,
+        "title": "Retry tray only on second failure",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:26:29.082Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "compare-caption",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872432",
+          "finish": "stop",
+          "tokens": 6614,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "same",
+                "oldLine": 1,
+                "newLine": 1,
+                "covers": true,
+                "reason": "Both rules require two distinct approvers with duplicates counting once; the caption publication rule is the same operative rule as the batch release rule, so the prior reasoning applies directly."
+              },
+              {
+                "index": 1,
+                "previous": -1,
+                "relation": "new",
+                "oldLine": 0,
+                "newLine": 2,
+                "covers": false,
+                "reason": "The current rule concerns logging approvals, which has no counterpart in the prior artifact; the prior line 2 concerned retry routing of failed scans, a different mechanism."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "artifact",
+        "previousId": "f01027fc-cf58-4995-8981-71ee12062716",
+        "currentId": "40caa3ca-d3ee-4683-96d0-db0b603f1c72",
+        "previousGoal": "Explain and operate the release and retry decisions for this desk.",
+        "currentGoal": "Explain and operate the release and retry decisions for this desk.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "same",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "Both rules require two distinct approvers with duplicates counting once; the caption publication rule is the same operative rule as the batch release rule, so the prior reasoning applies directly.",
+            "covers": true,
+            "attempt": 0,
+            "action": "verify",
+            "oldQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+            "newQuote": "A caption may be published only if two distinct editors approve. Repeated approvals from one editor count once.",
+            "oldTitle": "Two distinct reviewer signatures required for release",
+            "oldAnswer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+            "oldQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+            "oldAt": "2026-11-28T13:26:13.528Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": -1,
+            "relation": "new",
+            "oldLine": 0,
+            "newLine": 2,
+            "reason": "The current rule concerns logging approvals, which has no counterpart in the prior artifact; the prior line 2 concerned retry routing of failed scans, a different mechanism.",
+            "covers": false,
+            "attempt": -1,
+            "action": "study",
+            "newQuote": "The validator logs each approval.",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T13:27:12.995Z",
+        "previousName": "Desk A",
+        "stale": false
+      },
+      "mobileFits": true,
+      "nextAction": {
+        "id": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "name": "Desk A, revision",
+        "index": 1,
+        "title": "Retry tray only on second failure",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:26:29.082Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "map-stamp",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872441",
+          "finish": "stop",
+          "tokens": 5177,
+          "response": {
+            "summary": "This artifact describes two operational rules for a stamp desk: a batch may be released once it has two signatures (counted per event, so the same reviewer signing twice counts as two), and a failed scan is sent immediately to the retry tray.",
+            "concepts": [
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "The release decision is the core gate for this desk; misapplying the two-signature rule could release an unapproved batch or block a legitimate one.",
+                "effort": "small",
+                "effortReason": "The rule is a single sentence with one explicit counting detail; the learner only needs to track signature events per batch.",
+                "title": "Two-signature release rule",
+                "sourceLine": 1,
+                "importance": "core",
+                "why": "The learner must own the release decision, and the per-event counting detail is the main source of error.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "A batch has been signed once by reviewer A and once by reviewer B. A third signature event occurs when reviewer A signs again. According to the rule, how many signatures does the batch now have, and is it eligible for release? Explain your reasoning."
+              },
+              {
+                "target": "explain",
+                "treatment": "essential",
+                "impact": "A failed scan must be routed to the retry tray without delay; missing this step would leave the batch stuck in the scan queue.",
+                "effort": "small",
+                "effortReason": "The rule is a single unconditional statement; the learner only needs to recognise the trigger condition.",
+                "title": "Immediate retry tray routing",
+                "sourceLine": 2,
+                "importance": "core",
+                "why": "The learner must operate the retry decision, and the immediacy requirement is the key operational detail.",
+                "requires": [],
+                "taskType": "Explain",
+                "question": "A scan of a batch fails partway through. According to the rule, where should the batch go and how quickly? Explain what happens if this step is skipped."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "nextAction": {
+        "id": "48eae639-39df-4da9-8d6b-d80989dcd4fd",
+        "name": "Desk A, revision",
+        "index": 1,
+        "title": "Retry tray only on second failure",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "Moving a scan to the retry tray after only one failure bypasses the intended first-failure handling and could cause premature reprocessing.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:26:29.082Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "compare-stamp",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872459",
+          "finish": "stop",
+          "tokens": 6445,
+          "response": {
+            "decisions": [
+              {
+                "index": 0,
+                "previous": 0,
+                "relation": "changed",
+                "oldLine": 1,
+                "newLine": 1,
+                "covers": false,
+                "reason": "The previous rule required two distinct reviewers with duplicates counting once, while the current rule counts signatures per event so one reviewer signing twice satisfies release. This changes the operative condition, so the prior reasoning about distinct reviewers does not apply to the current release decision."
+              },
+              {
+                "index": 1,
+                "previous": 1,
+                "relation": "same",
+                "oldLine": 2,
+                "newLine": 2,
+                "covers": false,
+                "reason": "Both sources state identically that a failed scan goes to the retry tray immediately, with the same scope and no exceptions. The rules are equivalent, so the prior decision carries over unchanged."
+              }
+            ]
+          }
+        }
+      ],
+      "status": "saved",
+      "diff": {
+        "kind": "artifact",
+        "previousId": "f01027fc-cf58-4995-8981-71ee12062716",
+        "currentId": "ddc4cc49-1034-4df6-b218-69e5816a0253",
+        "previousGoal": "Explain and operate the release and retry decisions for this desk.",
+        "currentGoal": "Explain and operate the release and retry decisions for this desk.",
+        "decisions": [
+          {
+            "index": 0,
+            "previous": 0,
+            "relation": "changed",
+            "oldLine": 1,
+            "newLine": 1,
+            "reason": "The previous rule required two distinct reviewers with duplicates counting once, while the current rule counts signatures per event so one reviewer signing twice satisfies release. This changes the operative condition, so the prior reasoning about distinct reviewers does not apply to the current release decision.",
+            "covers": false,
+            "attempt": 0,
+            "action": "recheck",
+            "oldQuote": "A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.",
+            "newQuote": "A batch may be released after two signatures. Signatures are counted per event, even if the same reviewer signs twice.",
+            "oldTitle": "Two distinct reviewer signatures required for release",
+            "oldAnswer": "Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement.",
+            "oldQuestion": "A batch has been signed by Reviewer A twice and by Reviewer B once. Based on the rule in line 1, may the batch be released? State your decision and explain how the rule treats the duplicate signature.",
+            "oldAt": "2026-11-28T13:26:13.528Z",
+            "oldStatus": "Supported on this task"
+          },
+          {
+            "index": 1,
+            "previous": 1,
+            "relation": "same",
+            "oldLine": 2,
+            "newLine": 2,
+            "reason": "Both sources state identically that a failed scan goes to the retry tray immediately, with the same scope and no exceptions. The rules are equivalent, so the prior decision carries over unchanged.",
+            "covers": false,
+            "attempt": -1,
+            "action": "study",
+            "oldQuote": "A failed scan goes to the retry tray immediately.",
+            "newQuote": "A failed scan goes to the retry tray immediately.",
+            "oldTitle": "Immediate routing of failed scans to retry tray",
+            "oldStatus": null
+          }
+        ],
+        "at": "2026-11-28T13:27:40.013Z",
+        "previousName": "Desk A",
+        "stale": false
+      },
+      "mobileFits": true,
+      "nextAction": {
+        "id": "ddc4cc49-1034-4df6-b218-69e5816a0253",
+        "name": "Stamp desk",
+        "index": 0,
+        "title": "Two-signature release rule",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "The release decision is the core gate for this desk; misapplying the two-signature rule could release an unapproved batch or block a legitimate one.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:27:21.521Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "fresh-caption",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872516",
+          "finish": "stop",
+          "tokens": 4860,
+          "response": {
+            "change": "",
+            "context": "The artifact states: 'A caption may be published only if two distinct editors approve. Repeated approvals from one editor count once. The validator logs each approval.'",
+            "question": "A caption has been approved by Editor C once and by Editor D twice. Based on the rule, may the caption be published? State your decision and explain how the rule treats Editor D's repeated approvals."
+          }
+        }
+      ],
+      "status": "failed",
+      "error": "Agentaus did not return a different question. Your work is saved. Use the current question, or ask for a new one."
+    },
+    {
+      "stage": "fresh2-caption",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872570",
+          "finish": "stop",
+          "tokens": 4990,
+          "response": {
+            "change": "The learner must now reason about whether the validator's log entries themselves satisfy the distinct-editor condition, rather than relying on the number of approvals.",
+            "context": "The rule states that a caption may be published only if two distinct editors approve, and repeated approvals from one editor count once. The validator logs each approval.",
+            "question": "The validator's log shows three entries: one from Editor C, one from Editor D, and one from Editor C again. Based on the rule, may the caption be published? State your decision and explain how the log entries are counted toward the distinct-editor requirement."
+          }
+        }
+      ],
+      "status": "saved",
+      "task": {
+        "key": "b87a2c24-8fea-402c-85eb-30e53d75c896",
+        "kind": "Independent",
+        "question": "The validator's log shows three entries: one from Editor C, one from Editor D, and one from Editor C again. Based on the rule, may the caption be published? State your decision and explain how the log entries are counted toward the distinct-editor requirement.",
+        "context": "The rule states that a caption may be published only if two distinct editors approve, and repeated approvals from one editor count once. The validator logs each approval."
+      },
+      "nextAction": {
+        "id": "ddc4cc49-1034-4df6-b218-69e5816a0253",
+        "name": "Stamp desk",
+        "index": 0,
+        "title": "Two-signature release rule",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "The release decision is the core gate for this desk; misapplying the two-signature rule could release an unapproved batch or block a legitimate one.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:27:21.521Z"
+      },
+      "attemptCount": 1
+    },
+    {
+      "stage": "answer-caption",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872629",
+          "finish": "stop",
+          "tokens": 6907,
+          "response": {
+            "answerability": "determinate",
+            "basis": "Line 1 states the rule: two distinct editors are required and repeated approvals from one editor count once. The log shows three entries but only two distinct editors, C and D. Two distinct approvals satisfy the requirement, so the caption may be published. The learner's reasoning matches this derivation.",
+            "change": "The threshold changes from two to three distinct editors, requiring the learner to re-count distinct editors against the new minimum instead of reusing the two-editor conclusion.",
+            "lesson": "The log shows C, D, C. Count distinct editors only: C and D are two distinct editors; C's second entry adds no new editor. Two distinct approvals meet the two-editor requirement, so the caption may be published. Repeats never increase the count.",
+            "quote": "The log identifies two distinct approving editors for this caption, C and D.",
+            "rationale": "The learner correctly identified two distinct editors, correctly treated C's repeat as adding no new editor, and correctly concluded the caption may be published. The mechanism and its application are both sound.",
+            "reference": "source",
+            "signal": "reasoned",
+            "sourceLine": 1,
+            "transferContext": "The rule now states that a caption may be published only if three distinct editors approve. Repeated approvals from one editor count once. The validator logs each approval. The log shows three entries: one from Editor C, one from Editor D, and one from Editor C again.",
+            "transferQuestion": "May the caption be published? Explain how the three log entries are counted toward the three-distinct-editor requirement and state the decision."
+          }
+        },
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872647",
+          "finish": "stop",
+          "tokens": 7191,
+          "response": {
+            "answerSpan": 0,
+            "basis": "The prior teaching already solved the identical decision: two distinct approvers with a duplicate counting once (Reviewer A twice plus Reviewer B once → releasable). The current task only renames the editors (C, D, C) and swaps the caption/batch context, testing the same decision without a new mechanism, so it is withheld as same_reasoning. The answer itself correctly applies the line 1 rule.",
+            "evidence": "supports",
+            "quality": "same_reasoning",
+            "sourceLine": 1
+          }
+        }
+      ],
+      "status": "saved",
+      "question": "The validator's log shows three entries: one from Editor C, one from Editor D, and one from Editor C again. Based on the rule, may the caption be published? State your decision and explain how the log entries are counted toward the distinct-editor requirement.",
+      "answer": "The log identifies two distinct approving editors for this caption, C and D. C's last event adds no editor. With the two editors' approvals the caption may be published.",
+      "reading": {
+        "task": {
+          "key": "b87a2c24-8fea-402c-85eb-30e53d75c896",
+          "kind": "Independent",
+          "question": "The validator's log shows three entries: one from Editor C, one from Editor D, and one from Editor C again. Based on the rule, may the caption be published? State your decision and explain how the log entries are counted toward the distinct-editor requirement.",
+          "context": "The rule states that a caption may be published only if two distinct editors approve, and repeated approvals from one editor count once. The validator logs each approval."
+        },
+        "answer": "The log identifies two distinct approving editors for this caption, C and D. C's last event adds no editor. With the two editors' approvals the caption may be published.",
+        "state": "unverified",
+        "rubric": "ownit-1.1-final",
+        "coached": false,
+        "basisLine": 0,
+        "comparedLine": 1,
+        "comparedQuote": "A caption may be published only if two distinct editors approve. Repeated approvals from one editor count once.",
+        "signal": "unscorable",
+        "answerability": "determinate",
+        "firstRationale": "The learner correctly identified two distinct editors, correctly treated C's repeat as adding no new editor, and correctly concluded the caption may be published. The mechanism and its application are both sound.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "same_reasoning",
+          "evidence": "supports",
+          "sourceLine": 1,
+          "excerpt": "A caption may be published only if two distinct editors approve. Repeated approvals from one editor count once.",
+          "basis": "The prior teaching already solved the identical decision: two distinct approvers with a duplicate counting once (Reviewer A twice plus Reviewer B once → releasable). The current task only renames the editors (C, D, C) and swaps the caption/batch context, testing the same decision without a new mechanism, so it is withheld as same_reasoning. The answer itself correctly applies the line 1 rule.",
+          "quote": ""
+        },
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "basis": "Line 1 states the rule: two distinct editors are required and repeated approvals from one editor count once. The log shows three entries but only two distinct editors, C and D. Two distinct approvals satisfy the requirement, so the caption may be published. The learner's reasoning matches this derivation.",
+        "basisQuote": "The rule states that a caption may be published only if two distinct editors approve, and repeated approvals from one editor count once. The validator logs each approval.",
+        "basisSource": "Check scenario",
+        "change": "The threshold changes from two to three distinct editors, requiring the learner to re-count distinct editors against the new minimum instead of reusing the two-editor conclusion.",
+        "testedChange": "The learner must now reason about whether the validator's log entries themselves satisfy the distinct-editor condition, rather than relying on the number of approvals.",
+        "quote": "The log identifies two distinct approving editors for this caption, C and D.",
+        "rationale": "Judgment withheld. The prior teaching already solved the identical decision: two distinct approvers with a duplicate counting once (Reviewer A twice plus Reviewer B once → releasable). The current task only renames the editors (C, D, C) and swaps the caption/batch context, testing the same decision without a new mechanism, so it is withheld as same_reasoning. The answer itself correctly applies the line 1 rule.",
+        "lesson": "Use the next question to trace the decision from the stated inputs. Compare your result with the condition that produced it.",
+        "transferContext": "The rule now states that a caption may be published only if three distinct editors approve. Repeated approvals from one editor count once. The validator logs each approval. The log shows three entries: one from Editor C, one from Editor D, and one from Editor C again.",
+        "transferQuestion": "May the caption be published? Explain how the three log entries are counted toward the three-distinct-editor requirement and state the decision.",
+        "at": "2026-11-28T13:30:47.195Z"
+      },
+      "nextAction": {
+        "id": "ddc4cc49-1034-4df6-b218-69e5816a0253",
+        "name": "Stamp desk",
+        "index": 0,
+        "title": "Two-signature release rule",
+        "goal": "Explain and operate the release and retry decisions for this desk.",
+        "treatment": "essential",
+        "reason": "The release decision is the core gate for this desk; misapplying the two-signature rule could release an unapproved batch or block a legitimate one.",
+        "change": "recheck",
+        "unlocks": 0,
+        "prerequisite": false,
+        "created": "2026-11-28T13:27:21.521Z"
+      },
+      "attemptCount": 2
+    },
+    {
+      "stage": "fresh-stamp",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872674",
+          "finish": "stop",
+          "tokens": 5047,
+          "response": {
+            "change": "The learner must now reason about the retry tray rule, which was not part of the earlier comparison or prior tasks, and apply it to a new scenario about a failed scan.",
+            "context": "The desk rule states: 'A batch may be released after two signatures. Signatures are counted per event, even if the same reviewer signs twice. A failed scan goes to the retry tray immediately.'",
+            "question": "A scan of a batch fails partway through. According to the rule, where should the batch go and how quickly? Explain what happens if this step is skipped."
+          }
+        }
+      ],
+      "status": "failed",
+      "error": "Agentaus did not return a different question. Your work is saved. Use the current question, or ask for a new one."
+    },
+    {
+      "stage": "fresh2-stamp",
+      "calls": [
+        {
+          "status": "returned",
+          "model": "agentaus",
+          "id": "chatcmpl-1795872727",
+          "finish": "stop",
+          "tokens": 5149,
+          "response": {
+            "change": "The learner must now reason about the retry tray rule, which is the second line of the artifact and was not part of the earlier comparison.",
+            "context": "The desk rule states: a batch may be released after two signatures, and signatures are counted per event, so the same reviewer signing twice counts as two. Separately, a failed scan goes to the retry tray immediately. The learner has already worked through release decisions involving duplicate signatures.",
+            "question": "A scan of a batch fails partway through. According to the rule, where should the batch go and how quickly? Explain what happens if this step is skipped."
+          }
+        }
+      ],
+      "status": "failed",
+      "error": "Agentaus did not return a different question. Your work is saved. Use the current question, or ask for a new one."
+    }
+  ]
+}

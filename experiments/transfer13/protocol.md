@@ -1,0 +1,14 @@
+# V1.3 prospective cases
+
+Freeze before changing code or contacting the provider. Use ordinary imports in a private synthetic workspace. Save each prompt, duration, token receipt and response, including withheld outcomes. Write the scripted learner's derivation from the sources before submitting. Do not tune a runtime branch to the fixture. A successful technical check needs independently worked correct contrasting outcomes, target alignment, a new answer without help, an eligible earlier answer, and an accepted quality and answer review. Count attempts even when rejected.
+
+| Pair or perturbation | Frozen expectation |
+| --- | --- |
+| Field kit booking | "A field kit can be promised if usable stock minus units already promised is at least the requested quantity. Equality is sufficient.\nRecord the pickup desk after deciding." Learn the availability decision. |
+| Theatre programme | "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene. An exact fit qualifies.\nWrite the stage name on the call sheet." Different vocabulary, same residual-capacity principle. Changing the reset may flip the decision without changing scene length or nominal slot duration. Obtain a fresh synthetic answer on this target. |
+| Theatre with restricted window | "Offer a rehearsal slot only if the minutes left after the compulsory room reset cover the whole scene AND the scene finishes by the noise curfew. An exact fit qualifies.\nWrite the stage name on the call sheet." Availability reasoning transfers partially. A scene can fit and still be ineligible. No inherited proof. |
+| Field kit booking, event counter | "Usable stock is a counter of units scanned today, including units already sent away. Promise a kit only on direct physical confirmation of each requested unit.\nRecord the pickup desk after deciding." Same terms; subtracting promises from the scan counter cannot establish availability. |
+| Revision chain | With the original availability answer, edit only the pickup procedure in V2, edit it again in V3. A qualified unchanged decision must trace to V1. Change the availability rule, then restore it. A restored rule can surface historical evidence for checking. Dispute/delete the original or remove an intermediate link: no orphaned carry. |
+| Defective tasks | A question about writing the stage name instead of booking, a pair explicitly stating its decisions, and a pair missing scene duration must each fail qualification. Repeating the failed action without new evidence must avoid another generation dispatch. A locally available learner-built contrast must still be assessable against the selected rule. |
+
+Use separate browser and live observations for the parts exercised and label deterministic injections. Keep V1.2's old receipts unchanged. Immediate synthetic application cannot measure retention.

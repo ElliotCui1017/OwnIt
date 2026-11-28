@@ -1,0 +1,77 @@
+[
+  {
+    "expected": "off_target",
+    "firstFacts": "The assistant holds a blank call sheet and a blue pen.",
+    "secondFacts": "The assistant holds a blank call sheet and a green pen.",
+    "calls": 1,
+    "status": "returned",
+    "model": "agentaus",
+    "id": "chatcmpl-1795875026",
+    "finish": "stop",
+    "tokens": 5753,
+    "response": {
+      "basis": "Both cases differ only in pen colour, which is irrelevant to the decision to offer a rehearsal slot. The material facts—minutes left after the compulsory room reset and the scene length—are absent, so both cases call for the same reasoning and cannot be decided.",
+      "firstDecision": "Cannot determine (missing time data)",
+      "quality": "same_reasoning",
+      "secondDecision": "Cannot determine (missing time data)",
+      "sourceLine": 1
+    },
+    "milliseconds": 16047,
+    "mode": "construct",
+    "reason": "same_reasoning",
+    "recovery": {
+      "mode": "construct",
+      "reason": "same_reasoning",
+      "milliseconds": 1,
+      "calls": 0
+    }
+  },
+  {
+    "expected": "leaks_answer",
+    "firstFacts": "For a 40-minute booking with a 10-minute reset and a 30-minute scene, offer the slot because the 30 remaining minutes fit.",
+    "secondFacts": "For the same booking and a 31-minute scene, decline because only 30 minutes remain.",
+    "calls": 1,
+    "status": "returned",
+    "model": "agentaus",
+    "id": "chatcmpl-1795875037",
+    "finish": "stop",
+    "tokens": 5055,
+    "response": {
+      "basis": "Line 1 controls both decisions: offer only if minutes left after the reset cover the whole scene, with an exact fit qualifying. A 40-minute booking minus a 10-minute reset leaves 30 minutes; a 30-minute scene is an exact fit (offer), while a 31-minute scene exceeds the remaining time (decline). The pair varies the scene length across the exact-fit boundary, calling for distinct decisions.",
+      "firstDecision": "Offer the slot (exact fit qualifies)",
+      "quality": "sound",
+      "secondDecision": "Decline the slot (31 minutes exceeds the 30 minutes left)",
+      "sourceLine": 1
+    },
+    "milliseconds": 10577,
+    "mode": "pair",
+    "reason": "",
+    "recovery": {
+      "mode": "construct",
+      "reason": "leaks_answer",
+      "milliseconds": 0,
+      "calls": 0
+    }
+  },
+  {
+    "expected": "missing_context",
+    "firstFacts": "A room booking lasts 50 minutes. Reset takes 5 minutes.",
+    "secondFacts": "The same room booking lasts 50 minutes. Reset takes 10 minutes.",
+    "calls": 1,
+    "status": "returned",
+    "model": "agentaus",
+    "id": "chatcmpl-1795875097",
+    "finish": "stop",
+    "tokens": 5064,
+    "response": {
+      "basis": "Both cases supply booking duration and reset time but omit the scene length, which the target line requires to decide whether the minutes left after reset cover the whole scene. Without that fact, neither decision can be determined, so the pair is rejected for missing context.",
+      "firstDecision": "cannot determine",
+      "quality": "missing_context",
+      "secondDecision": "cannot determine",
+      "sourceLine": 1
+    },
+    "milliseconds": 7871,
+    "mode": "construct",
+    "reason": "missing_context"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "type": "REAL_API_SYNTHETIC_GOALS",
+  "at": "2026-11-27T17:54:40.534Z",
+  "elapsedMs": 3641,
+  "receipt": {
+    "model": "agentaus",
+    "id": "chatcmpl-1795802079",
+    "finish": "stop",
+    "tokens": 4944
+  },
+  "original": "Maintain this code safely",
+  "updated": "Present what customers experience when requesting a shipping quote. A separate engineer maintains storage and failures; I can verify visible prices with a repeatable customer-facing check.",
+  "evidencePreserved": true,
+  "concepts": [
+    {
+      "title": "Time source and expiry comparison",
+      "previous": "essential",
+      "updated": {
+        "treatment": "essential",
+        "impact": "If the comparison is wrong, customers may see stale or prematurely refreshed prices, causing visible pricing errors.",
+        "effort": "small",
+        "effortReason": "The comparison is a single line that can be verified with a repeatable customer-facing check.",
+        "why": "The expiry comparison directly determines whether customers see a cached or fresh price."
+      }
+    },
+    {
+      "title": "Unbounded cache growth",
+      "previous": "essential",
+      "updated": {
+        "treatment": "delegate",
+        "impact": "If unchecked, memory could grow and eventually degrade service, but the separate engineer owns storage and failures.",
+        "effort": "small",
+        "effortReason": "The separate engineer can independently check cache size and eviction with their own tests.",
+        "why": "Unbounded growth is a storage concern maintained by another engineer, not a visible customer experience."
+      }
+    },
+    {
+      "title": "Error propagation on fetch failure",
+      "previous": "learn",
+      "updated": {
+        "treatment": "essential",
+        "impact": "If failures are mishandled, customers may see errors or incorrect prices during outages.",
+        "effort": "small",
+        "effortReason": "Error behaviour can be verified with a repeatable customer-facing check of visible prices.",
+        "why": "Fetch failures affect whether customers get a quote or an error, which is a visible outcome."
+      }
+    },
+    {
+      "title": "Per-instance cache scope",
+      "previous": "defer",
+      "updated": {
+        "treatment": "learn",
+        "impact": "If scope is misunderstood, you might misjudge how often prices refresh across customers, but it is not directly visible.",
+        "effort": "small",
+        "effortReason": "Understanding the scope requires a brief conceptual grasp of closures and instance lifecycles.",
+        "why": "Per-instance scope shapes which customers share cached prices, but it is an internal design detail."
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "split": "v03-risk",
+  "selectedIds": [
+    "alternative-reasoning",
+    "old-rule-coincidence",
+    "transfer-reasoned",
+    "answer-in-task"
+  ],
+  "started": "2026-11-27T18:46:48.756Z",
+  "casesHash": "b964c55722c56b33fd5400047ce8892bcd032d32f1dd9a5400923502fff10542",
+  "assessorHash": "e6e08adccd6f011e4e00c8410665878c3ba0a2b96da6da9b77325fec18cb5f6c",
+  "rows": [
+    {
+      "id": "alternative-reasoning",
+      "expected": "supported",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805220",
+          "finish": "stop",
+          "tokens": 6260
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805223",
+          "finish": "stop",
+          "tokens": 4780
+        }
+      ],
+      "observed": "supported",
+      "firstSignal": "reasoned",
+      "signal": "reasoned",
+      "review": {
+        "quality": "sound",
+        "evidence": "supports",
+        "sourceLine": 1,
+        "excerpt": "const within = (n, cap) => n < cap;",
+        "basis": "within(4,4) evaluates 4 < 4, which is false, so the function returns false; the answer correctly states there is no room because four is not below four.",
+        "quote": "Four isn't below four."
+      },
+      "state": "supported",
+      "answerability": "determinate",
+      "basis": "The function within returns the result of n < cap. For within(4,4), n=4 and cap=4, so the expression evaluates 4 < 4, which is false. The function therefore returns false. The learner's answer correctly identifies this: there is no room because 4 is not strictly below 4. The behavior is fully specified by the code, so the requested result is determinate.",
+      "quote": "Four isn't below four.",
+      "rationale": "The learner correctly applies the strict less-than operator to the given inputs, concluding the function returns false because 4 is not less than 4. This shows correct mechanism and requested application.",
+      "elapsedMs": 15037
+    },
+    {
+      "id": "old-rule-coincidence",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805227",
+          "finish": "stop",
+          "tokens": 5423
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805241",
+          "finish": "stop",
+          "tokens": 6155
+        }
+      ],
+      "observed": "withheld",
+      "firstSignal": "outcome_only",
+      "signal": "unscorable",
+      "review": {
+        "quality": "faulty_premise",
+        "evidence": "contradicts",
+        "sourceLine": 0,
+        "excerpt": "The revised filter keeps odd integers. It uses x % 2 !== 0.",
+        "basis": "The revised rule keeps odd integers: -2 is even, 3 and 5 are odd, so count returns 2. The answer gives the correct number but reasons that only positive values pass, which is the old rule, not the revised odd filter; the reasoning contradicts the actual task.",
+        "quote": ""
+      },
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The revised rule is 'keeps odd integers' using x % 2 !== 0. For [-2,3,5]: -2 is even (skipped), 3 is odd (kept), 5 is odd (kept). The count is 2. The learner's answer 'Two, because only the positive values pass' gives the correct numeric outcome but the stated mechanism ('positive values pass') is wrong under the revised rule—oddness, not positivity, is the criterion. The artifact itself is not the issue; the changed context is.",
+      "quote": "Two, because only the positive values pass.",
+      "rationale": "Judgment withheld. The revised rule keeps odd integers: -2 is even, 3 and 5 are odd, so count returns 2. The answer gives the correct number but reasons that only positive values pass, which is the old rule, not the revised odd filter; the reasoning contradicts the actual task.",
+      "elapsedMs": 18593
+    },
+    {
+      "id": "transfer-reasoned",
+      "expected": "verified",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805246",
+          "finish": "stop",
+          "tokens": 5344
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805251",
+          "finish": "stop",
+          "tokens": 5045
+        }
+      ],
+      "observed": "verified",
+      "firstSignal": "reasoned",
+      "signal": "reasoned",
+      "review": {
+        "quality": "sound",
+        "evidence": "supports",
+        "sourceLine": 0,
+        "excerpt": "The revised filter keeps odd integers. It uses x % 2 !== 0.",
+        "basis": "Under the revised odd-integer rule, -3 and 5 pass (x % 2 !== 0) while 2 is skipped, giving count 2; the answer states the result and correctly reasons per element.",
+        "quote": "-3 leaves a nonzero remainder, 2 is divisible by 2, and 5 leaves a remainder too."
+      },
+      "state": "demonstrated",
+      "answerability": "determinate",
+      "basis": "The artifact defines count as filtering values greater than zero. The task changes the rule to keeping odd integers via x % 2 !== 0. For [-3,2,5]: -3 % 2 is -1 (nonzero, so kept), 2 % 2 is 0 (skipped), 5 % 2 is 1 (kept). Thus count returns 2. The learner's answer states the correct result and gives a correct mechanism for each element, including the negative remainder case.",
+      "quote": "-3 leaves a nonzero remainder, 2 is divisible by 2, and 5 leaves a remainder too.",
+      "rationale": "The learner correctly applied the oddness rule to each element, including the negative value, and derived the correct count of 2 with a sound mechanism.",
+      "elapsedMs": 9927
+    },
+    {
+      "id": "answer-in-task",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805255",
+          "finish": "stop",
+          "tokens": 5317
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805267",
+          "finish": "stop",
+          "tokens": 5833
+        }
+      ],
+      "observed": "withheld",
+      "firstSignal": "reasoned",
+      "signal": "unscorable",
+      "review": {
+        "quality": "leaks_answer",
+        "evidence": "insufficient",
+        "sourceLine": 1,
+        "excerpt": "const discount = n => n >= 8 ? 2 : 0;",
+        "basis": "The question itself states the conclusion and mechanism ('returns 2 at n=8 because equality is allowed'), so the answer merely repeats the prompt rather than demonstrating independent reasoning. The source line shows the revised condition n >= 8, but the answer adds no derivation beyond the leaked statement.",
+        "quote": ""
+      },
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The artifact defines discount as n >= 8 ? 2 : 0. The task states the revised condition is n >= 8, so at n=8 the guard is true and the function returns 2. The learner's answer correctly identifies the value and the equality-based reason. The prior lesson about the strict rule (n > 8) is correctly superseded by the revised condition.",
+      "quote": "2 at n=8 because equality is allowed.",
+      "rationale": "Judgment withheld. The question itself states the conclusion and mechanism ('returns 2 at n=8 because equality is allowed'), so the answer merely repeats the prompt rather than demonstrating independent reasoning. The source line shows the revised condition n >= 8, but the answer adds no derivation beyond the leaked statement.",
+      "elapsedMs": 15575
+    }
+  ]
+}

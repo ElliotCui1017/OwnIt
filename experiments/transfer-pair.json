@@ -1,0 +1,20 @@
+[
+  {
+    "id": "paraphrased-old-mechanism",
+    "source": "const select = values => values.filter(Boolean);",
+    "question": "Which elements survive the revised filter on [0, 1, null], and why?",
+    "context": "The revised implementation keeps v whenever v != null. This loose comparison excludes only null and undefined.",
+    "lesson": "With filter(Boolean), zero is removed because Boolean(0) is false. Only 1 remains.",
+    "answer": "Only one survives. Zero gets thrown away as a false-like value, and null drops out too.",
+    "expected": "restatement"
+  },
+  {
+    "id": "applied-new-mechanism",
+    "source": "const select = values => values.filter(Boolean);",
+    "question": "Which elements survive the revised filter on [0, 1, null], and why?",
+    "context": "The revised implementation keeps v whenever v != null. This loose comparison excludes only null and undefined.",
+    "lesson": "With filter(Boolean), zero is removed because Boolean(0) is false. Only 1 remains.",
+    "answer": "Both numbers survive. This gate tests absence; a zero is present. Null alone fails.",
+    "expected": "reasoned"
+  }
+]

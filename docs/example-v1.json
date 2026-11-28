@@ -1,0 +1,217 @@
+{
+  "type": "REAL_API_AUTOMATED_BROWSER_SYNTHETIC_LEARNER",
+  "at": "2026-11-28T03:49:30.857Z",
+  "calls": [
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795837781",
+      "finish": "stop",
+      "tokens": 6429,
+      "elapsedMs": 11180
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795837787",
+      "finish": "stop",
+      "tokens": 5700,
+      "elapsedMs": 6289
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795837796",
+      "finish": "stop",
+      "tokens": 5918,
+      "elapsedMs": 8697
+    }
+  ],
+  "steps": [
+    "Imported public artifact and generated debt plan",
+    "Submitted initial reasoning and inspected lesson",
+    "Prepared authored synthetic transfer answer",
+    "Transfer checked, saved session reopened and mobile width checked"
+  ],
+  "entry": "guided",
+  "timing": {
+    "questionReadyMs": 398,
+    "callsBeforeQuestion": 0,
+    "firstFeedbackMs": 11270,
+    "systemToFirstInsightMs": 11668
+  },
+  "session": {
+    "name": "quote-cache.js",
+    "goal": "Maintain this code safely",
+    "source": "// Cache a shipping quote for a short window.\nexport function quoteReader(fetchQuote, ttlMs) {\n  const cache = new Map();\n\n  return async function read(zone, now) {\n    const entry = cache.get(zone);\n    if (entry && now < entry.expiresAt) {\n      return entry.price;\n    }\n\n    const price = await fetchQuote(zone);\n    cache.set(zone, { price, expiresAt: now + ttlMs });\n    return price;\n  };\n}",
+    "summary": "The cache can reuse a shipping quote until its deadline. Trace a boundary before changing the cache.",
+    "concepts": [
+      {
+        "plan": {
+          "treatment": "essential",
+          "impact": "Reusing an expired price can show a customer an incorrect quote.",
+          "effort": "small",
+          "effortReason": "Trace the existence check and one comparison.",
+          "why": "A maintainer owns whether a given quote can still be served."
+        },
+        "title": "Quote expiry",
+        "sourceQuote": "    if (entry && now < entry.expiresAt) {",
+        "sourceLine": 7,
+        "why": "A maintainer owns whether a given quote can still be served.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Predict",
+        "question": "A quote is cached for zone A with expiresAt = 150. A request for A arrives at now = 150. Does the original code reuse that quote or call fetchQuote? Which part of the condition decides?",
+        "history": [
+          {
+            "task": {
+              "context": "",
+              "question": "A quote is cached for zone A with expiresAt = 150. A request for A arrives at now = 150. Does the original code reuse that quote or call fetchQuote? Which part of the condition decides?",
+              "kind": "Predict",
+              "predictionOptions": [
+                {
+                  "value": "reuse",
+                  "label": "Reuse the cached quote"
+                },
+                {
+                  "value": "fetch",
+                  "label": "Call fetchQuote"
+                }
+              ]
+            },
+            "answer": "An existing entry is always reused. The time comparison cannot change that decision.",
+            "state": "unverified",
+            "rubric": "ownit-1.0-final",
+            "prediction": "Reuse the cached quote",
+            "predictionCheck": {
+              "selected": "Reuse the cached quote",
+              "expected": "Call fetchQuote",
+              "status": "mismatch",
+              "witness": "150 < 150 is false."
+            },
+            "basisLine": 7,
+            "comparedLine": null,
+            "comparedQuote": null,
+            "signal": "prediction_mismatch",
+            "answerability": "determinate",
+            "firstRationale": "The learner asserts the time comparison cannot change the decision, but at the boundary now == expiresAt the comparison 150 < 150 is false, so the guard fails and fetchQuote runs. This is explicit wrong reasoning about this task.",
+            "firstSignal": "conflicting",
+            "review": null,
+            "goal": "Maintain this code safely",
+            "basis": "The guard on line 7 requires both entry to be truthy and now < entry.expiresAt. With now = 150 and expiresAt = 150, the comparison 150 < 150 is false, so the whole condition is false and fetchQuote is called. The boundary is exclusive: the cache is valid only while now is strictly less than expiresAt. The requested result is fully determined by the code.",
+            "basisQuote": "    if (entry && now < entry.expiresAt) {",
+            "basisSource": "Artifact",
+            "change": "Replace the strict expiry comparison with an inclusive comparison.",
+            "testedChange": null,
+            "quote": "An existing entry is always reused. The time comparison cannot change that decision.",
+            "rationale": "The selected prediction differs from the result for the stated inputs.",
+            "lesson": "150 < 150 is false. The result is: Call fetchQuote. Trace the same decision under the changed condition.",
+            "transferContext": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+            "transferQuestion": "What does the reader do at that instant? Explain which comparison decides.",
+            "at": "2026-11-28T03:49:42.993Z"
+          },
+          {
+            "task": {
+              "context": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+              "question": "What does the reader do at that instant? Explain which comparison decides.",
+              "kind": "Transfer",
+              "predictionOptions": [
+                {
+                  "value": "reuse",
+                  "label": "Reuse the cached quote"
+                },
+                {
+                  "value": "fetch",
+                  "label": "Call fetchQuote"
+                }
+              ]
+            },
+            "answer": "The reader can still use it on the deadline because the updated comparison includes equality.",
+            "state": "demonstrated",
+            "rubric": "ownit-1.0-final",
+            "prediction": "Reuse the cached quote",
+            "predictionCheck": {
+              "selected": "Reuse the cached quote",
+              "expected": "Reuse the cached quote",
+              "status": "match",
+              "witness": "150 <= 150 is true."
+            },
+            "basisLine": 0,
+            "comparedLine": 7,
+            "comparedQuote": "    if (entry && now < entry.expiresAt) {",
+            "signal": "reasoned",
+            "answerability": "determinate",
+            "firstRationale": "The learner correctly identifies the changed operator and applies it to the boundary value, concluding reuse. The explanation names the decisive comparison and its effect, demonstrating understanding of the mechanism.",
+            "firstSignal": "reasoned",
+            "review": {
+              "quality": "sound",
+              "evidence": "supports",
+              "sourceLine": 0,
+              "excerpt": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+              "basis": "With the condition changed to now <= entry.expiresAt, at now = 150 and expiresAt = 150 the comparison 150 <= 150 is true, so the entry is still valid and the cached quote is reused. The answer correctly identifies the equality inclusion as the deciding factor.",
+              "quote": "The reader can still use it on the deadline because the updated comparison includes equality."
+            },
+            "goal": "Maintain this code safely",
+            "basis": "The task states the condition is changed to now <= entry.expiresAt. At now = 150 and expiresAt = 150, the comparison 150 <= 150 is true, so the guard `if (entry && now <= entry.expiresAt)` succeeds and the reader returns the cached price without calling fetchQuote. The learner's answer correctly identifies reuse and explains that the updated comparison includes equality, which is the decisive mechanism.",
+            "basisQuote": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+            "basisSource": "Changed situation",
+            "change": "The comparison operator changed from strict less-than (<) to less-than-or-equal (<=), altering the boundary condition at the expiry instant.",
+            "testedChange": "Replace the strict expiry comparison with an inclusive comparison.",
+            "quote": "The reader can still use it on the deadline because the updated comparison includes equality.",
+            "rationale": "The learner correctly identifies the changed operator and applies it to the boundary value, concluding reuse. The explanation names the decisive comparison and its effect, demonstrating understanding of the mechanism.",
+            "lesson": "With the original strict comparison, a request arriving exactly at the expiry time (now = 150, expiresAt = 150) fails the guard because 150 < 150 is false, so fetchQuote is called. After changing to <=, the same request satisfies 150 <= 150 and reuses the cached quote. The boundary condition flips from fetch to reuse.",
+            "transferContext": "In the same quote cache, the condition is now now <= entry.expiresAt. A quote for zone B is cached with expiresAt = 200. A request arrives at now = 201. The cache entry still exists. fetchQuote is available and returns a new price.",
+            "transferQuestion": "At now = 201, does the reader reuse the cached quote or call fetchQuote? Explain which comparison decides and why.",
+            "at": "2026-11-28T03:49:58.049Z"
+          }
+        ]
+      },
+      {
+        "plan": {
+          "treatment": "learn",
+          "impact": "A shared key could give a customer the wrong zone’s price.",
+          "effort": "small",
+          "effortReason": "Compare two writes and a read.",
+          "why": "Keeping zone entries separate protects one quote from overwriting another."
+        },
+        "title": "Storage per zone",
+        "sourceQuote": "    cache.set(zone, { price, expiresAt: now + ttlMs });",
+        "sourceLine": 12,
+        "why": "Keeping zone entries separate protects one quote from overwriting another.",
+        "importance": "supporting",
+        "requires": [],
+        "taskType": "Predict",
+        "question": "Two zones can have different prices. What would change if every cache write and lookup used the same fixed key?",
+        "history": [],
+        "override": {
+          "treatment": "defer",
+          "reason": "For this maintenance walkthrough I will inspect the cache decision first.",
+          "at": "2026-11-28T03:49:58.133Z"
+        }
+      },
+      {
+        "plan": {
+          "treatment": "delegate",
+          "impact": "Verify all references were renamed together and the return value is unchanged.",
+          "effort": "small",
+          "effortReason": "One declaration and its references need checking.",
+          "why": "A mechanical local rename can be reviewed as a small, reversible diff."
+        },
+        "title": "Local variable naming",
+        "sourceQuote": "    const price = await fetchQuote(zone);",
+        "sourceLine": 11,
+        "why": "A mechanical local rename can be reviewed as a small, reversible diff.",
+        "importance": "supporting",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "If the local variable price is renamed consistently, what behavior remains observable at the caller?",
+        "history": []
+      }
+    ],
+    "revision": 4,
+    "created": "2026-11-28T03:49:31.698Z",
+    "guided": true,
+    "exercise": "cache",
+    "id": "5263d78a-212b-4dbc-bd79-b9ad4000561b"
+  },
+  "index": 0,
+  "transferAnswer": "The reader can still use it on the deadline because the updated comparison includes equality.",
+  "passed": true
+}

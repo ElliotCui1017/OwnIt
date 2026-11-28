@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try OwnIt's three-minute interactive demo. Decide what to learn, get help, and see what evidence survives a change.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>OwnIt · The three-minute demo</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <a class="skip" href="#exercise">Skip to the exercise</a>
+  <header class="masthead">
+    <div class="shell bar"><a class="brand" href="#top"><!-- MARK -->OwnIt<span>.</span></a><a href="#trial">Try your own work</a></div>
+  </header>
+  <main class="shell" id="top">
+    <section class="intro" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Understanding Debt</p>
+        <h1 id="headline">Know enough to<br> make the call.</h1>
+        <p>AI can produce a recommendation in seconds. OwnIt helps you learn the part you need to stand behind, then keep that understanding when the work changes.</p>
+      </div>
+      <aside class="mode">
+        <strong>Three-minute interactive demo</strong>
+        <p>Fictional examples, preset choices and saved Agentaus replies. No live AI calls. Choices reset when you reload.</p>
+      </aside>
+    </section>
+    <section id="exercise" class="exercise" aria-label="Interactive exercise" tabindex="-1">
+      <nav id="steps" aria-label="Demo steps">
+        <button type="button" data-step="0">Choose a goal</button>
+        <button type="button" data-step="1">Get unstuck</button>
+        <button type="button" data-step="2">Adapt and stop</button>
+        <button type="button" data-step="3">Revisit the evidence</button>
+      </nav>
+      <div id="lesson"></div>
+      <noscript><p>Enable JavaScript to use the preset choices. This file runs locally in your browser.</p></noscript>
+    </section>
+    <section id="trial" class="trial">
+      <div>
+        <p class="eyebrow">Actual study</p>
+        <h2>Bring one decision you need to own.</h2>
+        <p>Open the OwnIt V1.8.1 source folder with Node.js 24 or later and run <code>npm start</code>. For live learning, copy <code>.env.example</code> to <code>.env</code>, set <code>AGENTAUS_API_KEY</code> there and restart. Open <code>http://127.0.0.1:4328/?import=1</code>. Review the exact material before approving each send.</p>
+        <a id="repository" hidden>Open the source repository</a>
+      </div>
+      <div>
+        <h3>Share what happened</h3>
+        <p>Keep a private note during the first visit and return to it after your next relevant decision. Share only the summary you choose with the person who invited you.</p>
+        <button type="button" id="feedback">Download feedback prompts</button>
+      </div>
+    </section>
+    <footer>OwnIt V1.8.1 · Static companion</footer>
+  </main>
+  <script type="application/json" id="recordings">RECORDINGS</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

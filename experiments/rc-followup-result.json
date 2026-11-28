@@ -1,0 +1,132 @@
+{
+  "split": "rc-risk",
+  "selectedIds": [
+    "zero-as-a-value",
+    "select-the-line"
+  ],
+  "started": "2026-11-27T19:02:59.955Z",
+  "casesHash": "c5f7598316158591c9fe7f899e892fa21d6697caecda59a4f1249b8680d79da9",
+  "assessorHash": "d172477d0fea35a1747a5d0f85ff4ece95d73034cfdd9a9f5bc31e3bb384b28b",
+  "rows": [
+    {
+      "id": "zero-as-a-value",
+      "expected": "verified",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806183",
+          "finish": "stop",
+          "tokens": 5448
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806196",
+          "finish": "stop",
+          "tokens": 6081
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "The revised code uses the nullish coalescing operator (??), which falls back only when the left operand is null or undefined. The number 0 is neither, so the function returns 0. The learner's answer correctly identifies that 0 is not missing and therefore no fallback occurs, though it does not explicitly name the operator or the null/undefined condition.",
+          "change": "The mechanism changes from the falsy-coalescing || operator to the nullish-coalescing ?? operator. New reasoning must distinguish between falsy values (0, '', false, NaN) and nullish values (null, undefined). The learner must recognise that ?? only triggers on null/undefined, so 0 is returned unchanged.",
+          "lesson": "For example, with input 0, the original code return n || 4; treats 0 as falsy and returns 4. The revised code return n ?? 4; checks only whether n is null or undefined. Since 0 is neither, it returns 0 directly. The fallback would trigger only for null or undefined inputs.",
+          "quote": "Zero was supplied, so there is nothing missing to replace.",
+          "rationale": "The learner correctly identifies that 0 does not trigger the fallback, showing understanding of the nullish coalescing operator's behavior. However, the answer omits the explicit mechanism (?? only falls back on null/undefined), so it is partial rather than fully reasoned.",
+          "reference": "situation",
+          "signal": "partial",
+          "sourceLine": 0,
+          "transferContext": "The function is now: function seats(n) { return n ?? 4; }. The input is the string \"0\" (a string containing the character zero, not the number 0). The goal is to determine the return value and explain why the fallback does or does not trigger.",
+          "transferQuestion": "What does the revised function return when called with the string \"0\", and why does the fallback behave this way?"
+        },
+        {
+          "answerSpan": 2,
+          "basis": "With ?? the fallback fires only when n is null or undefined; 0 is a valid value, so the revised function returns 0. The answer supplies that result and correctly identifies that nothing is missing to replace.",
+          "evidence": "supports",
+          "quality": "sound",
+          "sourceLine": 0
+        }
+      ],
+      "observed": "no-credit",
+      "firstRationale": "The learner correctly identifies that 0 does not trigger the fallback, showing understanding of the nullish coalescing operator's behavior. However, the answer omits the explicit mechanism (?? only falls back on null/undefined), so it is partial rather than fully reasoned.",
+      "firstSignal": "partial",
+      "signal": "unconfirmed",
+      "review": {
+        "quality": "sound",
+        "evidence": "supports",
+        "sourceLine": 0,
+        "excerpt": "The return line becomes return n ?? 4; in JavaScript. The input is the number 0.",
+        "basis": "With ?? the fallback fires only when n is null or undefined; 0 is a valid value, so the revised function returns 0. The answer supplies that result and correctly identifies that nothing is missing to replace.",
+        "quote": "Zero was supplied, so there is nothing missing to replace."
+      },
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The revised code uses the nullish coalescing operator (??), which falls back only when the left operand is null or undefined. The number 0 is neither, so the function returns 0. The learner's answer correctly identifies that 0 is not missing and therefore no fallback occurs, though it does not explicitly name the operator or the null/undefined condition.",
+      "basisLine": 0,
+      "basisQuote": "The return line becomes return n ?? 4; in JavaScript. The input is the number 0.",
+      "quote": "Zero was supplied, so there is nothing missing to replace.",
+      "rationale": "The two Agentaus judgments disagree about the answer. Prior evidence stays in force.",
+      "elapsedMs": 16864
+    },
+    {
+      "id": "select-the-line",
+      "expected": "supported",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806205",
+          "finish": "stop",
+          "tokens": 6005
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806210",
+          "finish": "stop",
+          "tokens": 5063
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "The code defines credits(n) with an unused local variable advertised = n + 2 and a return of n - 2. For n = 5, the return evaluates to 3, so the result is determinate from the source alone. The learner's claim matches this mechanism.",
+          "change": "The transfer changes the return statement to return the advertised variable instead of n - 2, so the earlier conclusion that the return subtracts two no longer holds.",
+          "lesson": "For credits(5): advertised = 5 + 2 = 7, but that value is never used. The return statement executes return n - 2, so 5 - 2 = 3 leaves the function. The decisive expression is the return, not the earlier assignment.",
+          "quote": "Three. The advertised seven is never returned; the return subtracts two.",
+          "rationale": "The learner correctly identified that the return statement determines the result and that advertised is unused. The quoted claim matches the code: credits(5) returns 3 via return n - 2.",
+          "reference": "source",
+          "signal": "reasoned",
+          "sourceLine": 3,
+          "transferContext": "Consider this modified function: function credits(n) { const advertised = n + 2; return advertised; } The task is the same: determine what number actually leaves credits(5) and which expression determines it.",
+          "transferQuestion": "What number actually leaves credits(5) in the modified function, and which expression determines it? Explain your reasoning."
+        },
+        {
+          "answerSpan": 2,
+          "basis": "credits(5) evaluates the return statement, n - 2 = 3; the unused advertised variable does not affect the result. The answer states the result and correctly identifies the return as the determining expression.",
+          "evidence": "supports",
+          "quality": "sound",
+          "sourceLine": 3
+        }
+      ],
+      "observed": "supported",
+      "firstRationale": "The learner correctly identified that the return statement determines the result and that advertised is unused. The quoted claim matches the code: credits(5) returns 3 via return n - 2.",
+      "firstSignal": "reasoned",
+      "signal": "reasoned",
+      "review": {
+        "quality": "sound",
+        "evidence": "supports",
+        "sourceLine": 3,
+        "excerpt": "  return n - 2;",
+        "basis": "credits(5) evaluates the return statement, n - 2 = 3; the unused advertised variable does not affect the result. The answer states the result and correctly identifies the return as the determining expression.",
+        "quote": "The advertised seven is never returned; the return subtracts two."
+      },
+      "state": "supported",
+      "answerability": "determinate",
+      "basis": "The code defines credits(n) with an unused local variable advertised = n + 2 and a return of n - 2. For n = 5, the return evaluates to 3, so the result is determinate from the source alone. The learner's claim matches this mechanism.",
+      "basisLine": 3,
+      "basisQuote": "  return n - 2;",
+      "quote": "Three. The advertised seven is never returned; the return subtracts two.",
+      "rationale": "The learner correctly identified that the return statement determines the result and that advertised is unused. The quoted claim matches the code: credits(5) returns 3 via return n - 2.",
+      "elapsedMs": 14368
+    }
+  ]
+}

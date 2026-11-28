@@ -1,0 +1,6 @@
+    .filter(
+      (n) =>
+        !(continuity[n.i] === "carry" && !nodes[n.i].history.length && !nodes[n.i].override) &&
+        !goalEvidence(nodes[n.i], goal).met &&
+        ["essential", "learn"].includes(treatmentOf(nodes[n.i])),
+    );

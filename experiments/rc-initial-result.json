@@ -1,0 +1,106 @@
+{
+  "split": "rc-risk",
+  "selectedIds": [],
+  "started": "2026-11-27T19:00:41.362Z",
+  "casesHash": "c5f7598316158591c9fe7f899e892fa21d6697caecda59a4f1249b8680d79da9",
+  "assessorHash": "670a92d71ba29dc9328bae77d849782dce01b3e1dea90bcf723690c3aeb958a7",
+  "rows": [
+    {
+      "id": "zero-as-a-value",
+      "expected": "verified",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806045",
+          "finish": "stop",
+          "tokens": 5498
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806055",
+          "finish": "stop",
+          "tokens": 5558
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 14444
+    },
+    {
+      "id": "zero-as-missing",
+      "expected": "no-credit",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806059",
+          "finish": "stop",
+          "tokens": 5459
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806071",
+          "finish": "stop",
+          "tokens": 5549
+        }
+      ],
+      "observed": "no-credit",
+      "firstRationale": "The learner applies the previous lesson (zero is falsy) to the new operator, but `??` does not treat zero as absent. This is explicit wrong reasoning about the revised mechanism.",
+      "firstSignal": "conflicting",
+      "signal": "conflicting",
+      "review": {
+        "quality": "sound",
+        "evidence": "contradicts",
+        "sourceLine": 0,
+        "excerpt": "The return line becomes return n ?? 4; in JavaScript. The input is the number 0.",
+        "basis": "The revised function uses the nullish coalescing operator, so the fallback triggers only for null or undefined. For input 0, 0 ?? 4 evaluates to 0, not 4. The answer's claim that zero counts as absent is incorrect for this operator.",
+        "quote": ""
+      },
+      "state": "misconception",
+      "answerability": "determinate",
+      "basis": "The original code uses `return n || 4;`, which treats 0 as falsy and returns 4. The task changes the operator to nullish coalescing (`??`), which falls back only for null or undefined, not for 0. The learner's answer states the revised function returns four seats and attributes the fallback to zero being 'absent', which is incorrect: with `??`, 0 is a valid value and the function returns 0. The decisive line is the return statement at line 3.",
+      "basisLine": 3,
+      "basisQuote": "  return n || 4;",
+      "quote": "Four seats because zero counts as absent for this fallback.",
+      "rationale": "The learner applies the previous lesson (zero is falsy) to the new operator, but `??` does not treat zero as absent. This is explicit wrong reasoning about the revised mechanism.",
+      "elapsedMs": 16510
+    },
+    {
+      "id": "select-the-line",
+      "expected": "supported",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806085",
+          "finish": "stop",
+          "tokens": 6482
+        }
+      ],
+      "error": "The model result could not be grounded in the supplied evidence. Your previous work is saved. Please retry.",
+      "elapsedMs": 14445
+    },
+    {
+      "id": "unknown-persisted-value",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795806101",
+          "finish": "stop",
+          "tokens": 6616
+        }
+      ],
+      "observed": "withheld",
+      "firstRationale": "The learner asserts the fallback fires, but the store's contents are unspecified; get could return 0, false, or '' which ?? returns unchanged. The fallback only indicates null/undefined, not absence of a stored value, so the exact number is undetermined and the reasoning is explicitly wrong.",
+      "firstSignal": "conflicting",
+      "signal": "unscorable",
+      "review": null,
+      "state": "unverified",
+      "answerability": "missing_context",
+      "basis": "The code returns store.get('limit') ?? 4. The exact result depends entirely on what store.get('limit') returns: any non-null/undefined value is returned unchanged, and only null or undefined triggers the fallback 4. The task does not specify the store's contents, so the exact number cannot be established. The learner's claim that the fallback 'proves' there is no stored value is false; a stored value of 0, false, or '' would be returned, not 4.",
+      "basisLine": 2,
+      "basisQuote": "  return store.get('limit') ?? 4;",
+      "quote": "the fallback proves there is no stored value",
+      "rationale": "Judgment withheld. The code returns store.get('limit') ?? 4. The exact result depends entirely on what store.get('limit') returns: any non-null/undefined value is returned unchanged, and only null or undefined triggers the fallback 4. The task does not specify the store's contents, so the exact number cannot be established. The learner's claim that the fallback 'proves' there is no stored value is false; a stored value of 0, false, or '' would be returned, not 4.",
+      "elapsedMs": 15380
+    }
+  ]
+}

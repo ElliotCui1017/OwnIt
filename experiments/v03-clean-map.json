@@ -1,0 +1,36 @@
+{
+  "type": "REAL_API_CLEAN_ARCHIVE_MAP",
+  "at": "2026-11-27T18:50:13.307Z",
+  "receipt": {
+    "model": "agentaus",
+    "id": "chatcmpl-1795805422",
+    "finish": "stop",
+    "tokens": 5661
+  },
+  "elapsedMs": 8766,
+  "concepts": [
+    {
+      "title": "Cache expiry check",
+      "sourceLine": 7,
+      "treatment": "essential",
+      "requires": []
+    },
+    {
+      "title": "Cache key and fetch argument consistency",
+      "sourceLine": 11,
+      "treatment": "essential",
+      "requires": [
+        0
+      ]
+    },
+    {
+      "title": "Unbounded cache growth",
+      "sourceLine": 12,
+      "treatment": "learn",
+      "requires": [
+        0
+      ]
+    }
+  ],
+  "passed": true
+}

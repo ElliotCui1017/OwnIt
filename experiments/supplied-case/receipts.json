@@ -1,0 +1,76 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "hash": "8fcb17209f3005fe35dc0403ecf93a49c1aa69089106969a3d1c96aade5ac686",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795887084",
+      "finish": "stop",
+      "tokens": 4872,
+      "response": {
+        "sourceLine": 1,
+        "variable": "available window duration",
+        "firstFacts": "Today the window is 25 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes.",
+        "secondFacts": "Today the window is 24 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes."
+      },
+      "ms": 4868
+    },
+    {
+      "hash": "dc0df88463212fa26689d76a0a426698bd41ffb415bafe444b8cf9a6c7f93cb3",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795887090",
+      "finish": "stop",
+      "tokens": 5060,
+      "response": {
+        "basis": "Both cases apply the same rule on line 1: depart only if the window covers sailing plus turnaround. Sailing (18) + turnaround (7) = 25 minutes. First case: window 25 covers 25, so depart. Second case: window 24 is less than 25, so do not depart. The pair varies the window by one minute, crossing the decision boundary and yielding distinct decisions, with no verdict or action leaked in either facts field.",
+        "firstDecision": "Depart",
+        "quality": "sound",
+        "secondDecision": "Do not depart",
+        "sourceLine": 1
+      },
+      "ms": 6903
+    },
+    {
+      "hash": "ba2bc48e6a4c56ffa9f6927c69bc0c9c8a426bb599ad63b67954180441770cdd",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795887143",
+      "finish": "stop",
+      "tokens": 5593,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The rule (line 1) requires the window to cover sailing plus turnaround together. Case A: 18 + 7 = 25, equal to the 25-minute window, so departure is allowed. Case B: 18 + 7 = 25 exceeds the 24-minute window by 1 minute, so departure is not allowed. The learner correctly applied the additive check to both cases and identified the decisive changed fact (window size).",
+        "lesson": "For a 25-minute window with 18 minutes sailing and 7 minutes turnaround, the total is 18 + 7 = 25, which exactly fits, so depart. If the window shrinks to 24 minutes, the same 25-minute total exceeds it by 1 minute, so you must wait. Always add sailing and turnaround first, then compare the sum to the window.",
+        "quote": "The sailing and turnaround together need 25 minutes and that just fits.",
+        "rationale": "The learner stated the decisive rule (add sailing and turnaround, compare to window) and applied it to both cases, correctly concluding depart in A and wait in B, identifying the window change as the cause.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 1
+      },
+      "ms": 6971
+    },
+    {
+      "hash": "5ea961428c19109a747e0cb4f54910cd0c218fa2ea2db9f3d236e95a51dbfa05",
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795887149",
+      "finish": "stop",
+      "tokens": 5555,
+      "response": {
+        "answerSpan": 2,
+        "basis": "The rule requires the window to cover sailing plus turnaround together. Sailing (18) plus turnaround (7) totals 25 minutes. Case A's 25-minute window just fits, so departing is correct; Case B's 24-minute window is one minute short, so waiting is correct. The learner states both outcomes and identifies the decisive difference (the one-minute shorter window).",
+        "basisLines": [
+          1,
+          2
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 1
+      },
+      "ms": 6610
+    }
+  ],
+  "taskKey": "f98fa71d-3b2d-4159-b551-b84779637f1c"
+}

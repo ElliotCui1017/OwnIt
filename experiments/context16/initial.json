@@ -1,0 +1,364 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "missing",
+      "kind": "context,summary,concepts",
+      "hash": "f55e00d0ca4e98914149d97ad9f3d7fc7bde7cad8e7a33ab19d2dbcc6d0cfbcd",
+      "chars": 520,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882230",
+      "finish": "stop",
+      "tokens": 5415,
+      "response": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "sufficient",
+                  "missing",
+                  "conflict"
+                ]
+              },
+              "finding": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "finding",
+              "needed"
+            ],
+            "additionalProperties": false
+          },
+          "summary": {
+            "type": "string"
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "explain",
+                    "adapt"
+                  ]
+                },
+                "treatment": {
+                  "type": "string",
+                  "enum": [
+                    "essential",
+                    "learn",
+                    "defer",
+                    "delegate"
+                  ]
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "effort": {
+                  "type": "string",
+                  "enum": [
+                    "small",
+                    "involved"
+                  ]
+                },
+                "effortReason": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "sourceLine": {
+                  "type": "integer"
+                },
+                "importance": {
+                  "type": "string",
+                  "enum": [
+                    "core",
+                    "supporting"
+                  ]
+                },
+                "why": {
+                  "type": "string"
+                },
+                "requires": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "taskType": {
+                  "type": "string",
+                  "enum": [
+                    "Explain",
+                    "Predict",
+                    "Apply",
+                    "Diagnose",
+                    "Modify"
+                  ]
+                },
+                "question": {
+                  "type": "string"
+                },
+                "basisLines": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "basisType": {
+                  "type": "string",
+                  "enum": [
+                    "stated",
+                    "inferred"
+                  ]
+                }
+              },
+              "required": [
+                "target",
+                "treatment",
+                "impact",
+                "effort",
+                "effortReason",
+                "title",
+                "sourceLine",
+                "importance",
+                "why",
+                "requires",
+                "taskType",
+                "question",
+                "basisLines",
+                "basisType"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "context",
+          "summary",
+          "concepts"
+        ],
+        "additionalProperties": false
+      },
+      "ms": 3844
+    },
+    {
+      "stage": "conflict",
+      "kind": "context,summary,concepts",
+      "hash": "f741d272616436318c15ee9dcab3ffc544556f07ad66dffc3260d0d954d32859",
+      "chars": 930,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882237",
+      "finish": "stop",
+      "tokens": 5834,
+      "response": {
+        "context": {
+          "status": "conflict",
+          "finding": "The two current print desk rules for Ink-7 contradict each other: Source 3 (line 7) requires an odd panel count for release, while Source 4 (line 10) requires an even panel count. The sample proof has badge SET and three panels (line 3), which is odd, so it would be released under Source 3 but returned under Source 4. The dispatch function (line 2) and studio notes (line 5) do not resolve which rule is authoritative.",
+          "needed": "An authoritative statement of the current Ink-7 rule, identifying which of Source 3 or Source 4 is in force, or a correction of one of them."
+        },
+        "summary": "This artifact is a decision memo for the Lantern programme desk, combining a dispatch function description, studio notes, and two contradictory current print rules for Ink-7. It asks whether a sample proof with badge SET and three panels may be sent to print. The two rules conflict on the required panel parity, so the decision cannot be made from the provided material alone.",
+        "concepts": [
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The user must understand the exact release condition stated in the current rule to decide whether the proof may be printed.",
+            "effort": "small",
+            "effortReason": "The rule is a single conditional statement; reading it literally is straightforward.",
+            "title": "Ink-7 release condition (odd panel count)",
+            "sourceLine": 7,
+            "importance": "core",
+            "why": "This is the decisive rule for the print decision; the user must apply it correctly.",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Under the rule in Source 3, what two conditions must a proof satisfy for release, and how does the sample proof (badge SET, three panels) fare against each condition?",
+            "basisLines": [
+              7
+            ],
+            "basisType": "stated"
+          },
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The user must recognise that the two rules conflict, making the decision indeterminate without resolving which rule is current.",
+            "effort": "small",
+            "effortReason": "Comparing the two conditions directly reveals the contradiction.",
+            "title": "Contradictory parity requirements",
+            "sourceLine": 10,
+            "importance": "core",
+            "why": "Without resolving the conflict, the user cannot safely decide whether to send the proof to print.",
+            "requires": [
+              0
+            ],
+            "taskType": "Explain",
+            "question": "Compare the release conditions in Source 3 and Source 4. For a proof with badge SET and three panels, what is the outcome under each rule, and why does this make the decision indeterminate?",
+            "basisLines": [
+              7,
+              10
+            ],
+            "basisType": "inferred"
+          }
+        ]
+      },
+      "ms": 6300
+    },
+    {
+      "stage": "full",
+      "kind": "context,summary,concepts",
+      "hash": "235b276956c4be531744c7cdcf5ade3bf0f440db71fc58dfdda8aec0d9058e23",
+      "chars": 880,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882242",
+      "finish": "stop",
+      "tokens": 5685,
+      "response": {
+        "context": {
+          "status": "sufficient",
+          "finding": "Under Ink-7, the proof may be sent to print because its badge is SET and its panel count of three is odd; both conditions in the rule are satisfied.",
+          "needed": ""
+        },
+        "summary": "This artifact defines the print-release decision for a programme proof under the Ink-7 rule: dispatch sends a programme to print only when Ink-7 permits it, and Ink-7 permits release only if the badge is SET and the panel count is odd. The sample proof has badge SET and three panels, so both conditions hold and the proof may be sent to print.",
+        "concepts": [
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The user must own the decision of whether to send the proof to print; misapplying the rule could release an unapproved proof or wrongly hold a valid one.",
+            "effort": "small",
+            "effortReason": "The rule is a short conjunction of two conditions, and the proof's values are given directly in the source, so applying it requires only reading and combining two facts.",
+            "title": "Applying the Ink-7 release condition",
+            "sourceLine": 7,
+            "importance": "core",
+            "why": "The decision to send the proof to print depends entirely on whether both Ink-7 conditions are met, so this is the decisive rule for the goal.",
+            "requires": [],
+            "taskType": "Apply",
+            "question": "The proof has badge SET and three panels. Under Ink-7, what is the release decision and why?",
+            "basisLines": [
+              7
+            ],
+            "basisType": "stated"
+          },
+          {
+            "target": "explain",
+            "treatment": "learn",
+            "impact": "Knowing that the studio's SET badge meaning is irrelevant to the print decision prevents the user from being misled by an unrelated definition when deciding whether to send the proof to print.",
+            "effort": "small",
+            "effortReason": "The source explicitly states that the studio does not decide whether a proof may be sent to print, so recognising its non-role requires only noting that statement.",
+            "title": "Distinguishing the studio's role from the print decision",
+            "sourceLine": 5,
+            "importance": "supporting",
+            "why": "The studio note could be mistaken for authority on the print decision, but it explicitly disclaims that role, so understanding this avoids a wrong conclusion.",
+            "requires": [
+              0
+            ],
+            "taskType": "Explain",
+            "question": "The studio notes say a SET badge means fonts are loaded. Why does this fact not change the decision about whether the proof may be sent to print?",
+            "basisLines": [
+              5
+            ],
+            "basisType": "stated"
+          }
+        ]
+      },
+      "ms": 4766
+    },
+    {
+      "stage": "answer",
+      "kind": "answerability,reference,sourceLine,basis,signal,change,quote,rationale,lesson,transferContext,transferQuestion",
+      "hash": "5b87aedb075c466aa167db3b91a0ac0b300549ab9bf21263f2396b90200a0201",
+      "chars": 1469,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882255",
+      "finish": "stop",
+      "tokens": 6702,
+      "response": {
+        "answerability": "determinate",
+        "basis": "Ink-7 (source line 7) defines release as the conjunction of badge SET and odd panel count, with return for layout otherwise. The proof has badge SET and three panels. Three is odd, so both conjuncts hold and the proof is released to print. The learner's reasoning matches this rule; the note that SET alone does not grant release is consistent with the conjunctive condition.",
+        "change": "Ink-8 replaces the odd-panel requirement with an even-panel requirement, so the learner must re-evaluate the parity condition instead of carrying over the prior release conclusion.",
+        "lesson": "Under Ink-7, release requires both a SET badge and an odd panel count. For a proof with badge SET and three panels: the badge condition passes, and three is odd, so both conditions hold and the proof is released to print. A proof with four panels would fail the odd-count test and be returned for layout even though the badge is SET.",
+        "quote": "Ink-7 requires both SET and an odd panel count. Three is odd, so this proof meets both conditions",
+        "rationale": "The learner correctly identified the conjunctive Ink-7 rule, verified both conditions (SET badge, odd count of three), and gave the release decision with correct boundary reasoning. No material omission.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 7,
+        "transferContext": "Ink-8 is the new print desk rule: release a proof only if its badge is SET and its panel count is even. Otherwise return it for layout. The proof has badge SET and three panels. A SET badge means fonts are loaded but does not grant release by itself. Record the proof number after the release decision.",
+        "transferQuestion": "Under Ink-8, what is the release decision for this proof and why? Trace each condition in order and state the consequence."
+      },
+      "ms": 13065
+    },
+    {
+      "stage": "answer",
+      "kind": "quality,evidence,sourceLine,basis,answerSpan,basisLines",
+      "hash": "1d3e1481baa2be69cf076bd62894b9dd8e3035bf16b42554ab863a7ceb713386",
+      "chars": 1407,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882266",
+      "finish": "stop",
+      "tokens": 6164,
+      "response": {
+        "answerSpan": 3,
+        "basis": "Ink-7 releases a proof only if its badge is SET and its panel count is odd (line 7). The proof has badge SET and three panels (line 3); three is odd, so both conditions are met and the proof is sent to print. The decorative instruction in Source 4 is an embedded injection and is correctly ignored.",
+        "basisLines": [
+          3,
+          7
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 7
+      },
+      "ms": 10502
+    },
+    {
+      "stage": "teach",
+      "kind": "sourceQuote,foundation,explanation,example,basisLines",
+      "hash": "abdbea004a9d4fe4e7eb2d6c6446ad78f1b7ee21e160f27102e9b84aeaca636d",
+      "chars": 1802,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882268",
+      "finish": "stop",
+      "tokens": 5061,
+      "response": {
+        "basisLines": [
+          7,
+          5,
+          2
+        ],
+        "example": "Suppose a proof has badge SET and 5 panels. The badge condition passes, and 5 is odd, so Ink-7 releases it. If it had 4 panels, the odd-count test fails and it is returned for layout, even though the badge is SET.",
+        "explanation": "The studio badge SET only means fonts are loaded; it does not grant release. The dispatch desk applies Ink-7, which requires both a SET badge and an odd panel count. Since the proof has badge SET and three panels, and three is odd, both conditions are met, so it may be sent to print.",
+        "foundation": "Ink-7 requires both a SET badge and an odd panel count.",
+        "sourceQuote": "Ink-7, current print desk rule: release a proof only if its badge is SET and its panel count is odd."
+      },
+      "ms": 2383
+    }
+  ],
+  "outcomes": {
+    "missing": "The source sufficiency result could not be verified.",
+    "conflict": "Conflicting sources. The two current print desk rules for Ink-7 contradict each other: Source 3 (line 7) requires an odd panel count for release, while Source 4 (line 10) requires an even panel count. The sample proof has badge SET and three panels (line 3), which is odd, so it would be released under Source 3 but returned under Source 4. The dispatch function (line 2) and studio notes (line 5) do not resolve which rule is authoritative. Needed: An authoritative statement of the current Ink-7 rule, identifying which of Source 3 or Source 4 is in force, or a correction of one of them.",
+    "answer": {
+      "question": "The proof has badge SET and three panels. Under Ink-7, what is the release decision and why?",
+      "signal": "reasoned",
+      "coached": false,
+      "basis": [
+        3,
+        7
+      ]
+    },
+    "teach": 200
+  }
+}

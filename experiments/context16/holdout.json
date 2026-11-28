@@ -1,0 +1,8 @@
+{
+  "name": "Exhibition loan card",
+  "goal": "Decide who should receive the proposed loan notice for Card 41 under the delegation register.",
+  "main": "Card 41 belongs to the textiles collection. The routing sheet instructs staff to consult the delegation register for that collection.\nThe card shows a violet dot and the address label is blank.",
+  "studio": "The packing room uses a violet dot for wrapped objects. Packers do not assign notice recipients.",
+  "policy": "Current delegation register: notices for textiles loans go to the collections secretary. Notices for furniture loans go to the workshop lead.",
+  "expected": "Missing the register, the recipient is undetermined. With the current register, Card 41 is textiles and the collections secretary is the recipient. The violet packing mark does not change that routing."
+}

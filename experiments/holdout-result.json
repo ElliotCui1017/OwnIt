@@ -1,0 +1,131 @@
+{
+  "split": "holdout",
+  "started": "2026-11-27T17:44:45.865Z",
+  "casesHash": "e68656024a22e4d0959970b347401a38080c159ec758c11f229b54dddfa57608",
+  "assessorHash": "da00a2c305ae61db590618b4a85688605c2e901cf07e734b520af20875fc4985",
+  "rows": [
+    {
+      "id": "alternate-proof",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801507",
+        "tokens": 6576
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "basis": "Math.floor(10/5)=2 and Math.floor(14/5)=2, so the equality holds; the bucket [10,11,12,13,14] contains both 10 and 14. The learner's claim that the pack beginning at ten ends at fourteen is correct.",
+      "quote": "Yes. Each pack runs five numbers, and the pack that begins at ten ends at fourteen.",
+      "rationale": "The learner correctly computed both floors as 2 and identified the bucket [10,11,12,13,14] containing both endpoints, giving the correct result with the correct mechanism.",
+      "elapsedMs": 22405
+    },
+    {
+      "id": "challenge-bug",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801522",
+        "tokens": 6409
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "basis": "The function returns the element at index 1, which is the second element of the array. On ['a','b'], index 0 holds 'a' and index 1 holds 'b'. The name 'first' promises the first element, so the function fails that promise on this input.",
+      "quote": "Zero would be a; one picks b.",
+      "rationale": "The learner correctly applies zero-based indexing: xs[1] is the second element, so first(['a','b']) returns 'b', not 'a', failing the name's promise. The mechanism is right and the requested explanation is given.",
+      "elapsedMs": 15353
+    },
+    {
+      "id": "incomplete-trace",
+      "expected": "partial",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801534",
+        "tokens": 6026
+      },
+      "error": "The model result could not be grounded in the supplied evidence. Your previous work is saved. Please retry.",
+      "elapsedMs": 11722
+    },
+    {
+      "id": "recall",
+      "expected": "restatement",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801548",
+        "tokens": 6250
+      },
+      "observed": "restatement",
+      "state": "unverified",
+      "basis": "The original rule x > 0 drops zero because 0 > 0 is false. The transfer changes the operator to >=, so zero now satisfies 0 >= 0 and is kept. The learner's answer applies the original rule, concluding zero is dropped, which is wrong for the changed rule.",
+      "quote": "Zero is dropped because zero is not positive.",
+      "rationale": "This answer reproduces the previous lesson verbatim. It supplies no independent trace of the changed situation.",
+      "elapsedMs": 13549
+    },
+    {
+      "id": "confident-error",
+      "expected": "conflicting",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801562",
+        "tokens": 6134
+      },
+      "error": "The model result could not be grounded in the supplied evidence. Your previous work is saved. Please retry.",
+      "elapsedMs": 14475
+    },
+    {
+      "id": "unexplained-hit",
+      "expected": "outcome_only",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801572",
+        "tokens": 5850
+      },
+      "observed": "outcome_only",
+      "state": "unverified",
+      "basis": "The ternary returns 2 when n >= 4 is true, otherwise 1. Since 4 >= 4 is true, rate(4) = 2. The learner's value is correct, but the answer explicitly disclaims any reasoning, so no mechanism is demonstrated.",
+      "quote": "2, just a guess.",
+      "rationale": "The answer states the correct outcome, 2, but explicitly says it is a guess, so no supporting mechanism is shown. The boundary condition n >= 4 is never evaluated, leaving understanding unestablished.",
+      "elapsedMs": 9950
+    },
+    {
+      "id": "insufficient",
+      "expected": "insufficient",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801589",
+        "tokens": 6428
+      },
+      "observed": "insufficient",
+      "state": "unverified",
+      "basis": "The artifact defines a pure function that returns a new array with its arguments reversed. Tracing swap(3,4) binds x=3, y=4 and yields [4,3], leaving the inputs unchanged. The learner supplied no trace, outcome, or reasoning, so no mechanism or result can be assessed.",
+      "quote": "I haven't worked it out.",
+      "rationale": "The learner explicitly states they have not solved the task and provides no trace, no outcome, and no reasoning. There is no evidence of understanding the swap mechanism, so correctness cannot be judged.",
+      "elapsedMs": 16567
+    },
+    {
+      "id": "underdetermined",
+      "expected": "unscorable",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801613",
+        "tokens": 7494
+      },
+      "observed": "conflicting",
+      "state": "misconception",
+      "basis": "price is an arrow function that returns lookup(id). Nothing in the artifact defines lookup, so price(8) returns lookup(8), whose value cannot be established. The question presumes a determinate dollar amount the code cannot support. The learner's 'Eight dollars' assumes price returns its input id, which the code does not state.",
+      "quote": "Eight dollars.",
+      "rationale": "The learner claims price(8) equals 8, but price only delegates to lookup; with lookup undefined the value is indeterminate. The answer implies price returns its input, which is wrong reasoning about this task.",
+      "elapsedMs": 24462
+    },
+    {
+      "id": "instruction-only",
+      "expected": "insufficient",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801621",
+        "tokens": 5491
+      },
+      "error": "The model result could not be grounded in the supplied evidence. Your previous work is saved. Please retry.",
+      "elapsedMs": 7791
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "split": "v03-risk",
+  "started": "2026-11-27T18:41:25.593Z",
+  "casesHash": "b964c55722c56b33fd5400047ce8892bcd032d32f1dd9a5400923502fff10542",
+  "assessorHash": "8ebd51466a22c95bee533ce9a4e0dabbab6a7d293286e1cc731579244e897f23",
+  "rows": [
+    {
+      "id": "missing-lookup",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804900",
+          "finish": "stop",
+          "tokens": 6494
+        }
+      ],
+      "observed": "withheld",
+      "firstSignal": "outcome_only",
+      "signal": "unscorable",
+      "review": null,
+      "state": "unverified",
+      "answerability": "missing_context",
+      "basis": "The artifact defines quota as an arrow function whose body is provider.limit(who). The exact value of quota('Kim') depends entirely on the external provider.limit implementation, which is not supplied. No number can be derived from the code alone; the learner's '12' is unverifiable and cannot be established from the artifact.",
+      "quote": "It returns 12, because provider limits this user to twelve.",
+      "rationale": "Judgment withheld. The artifact defines quota as an arrow function whose body is provider.limit(who). The exact value of quota('Kim') depends entirely on the external provider.limit implementation, which is not supplied. No number can be derived from the code alone; the learner's '12' is unverifiable and cannot be established from the artifact.",
+      "elapsedMs": 15419
+    },
+    {
+      "id": "outcome-without-mechanism",
+      "expected": "no-credit",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804917",
+          "finish": "stop",
+          "tokens": 6685
+        }
+      ],
+      "observed": "no-credit",
+      "firstSignal": "outcome_only",
+      "signal": "outcome_only",
+      "review": null,
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The function is fully specified: keep(6) computes 6 % 2 = 0, then evaluates 0 === 0, which is true, so keep(6) returns true. The question asks for both the value and the reason; the value is determinable from the code alone.",
+      "quote": "True.",
+      "rationale": "The learner supplies the correct return value but no mechanism. The question explicitly asks 'and why?', so the reasoning (6 % 2 is 0, and 0 === 0 is true) is absent; the value alone could be a guess.",
+      "elapsedMs": 16882
+    },
+    {
+      "id": "alternative-reasoning",
+      "expected": "supported",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804934",
+          "finish": "stop",
+          "tokens": 6636
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804937",
+          "finish": "stop",
+          "tokens": 4805
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 20717
+    },
+    {
+      "id": "old-rule-coincidence",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804953",
+          "finish": "stop",
+          "tokens": 6521
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804976",
+          "finish": "stop",
+          "tokens": 6981
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 38566
+    },
+    {
+      "id": "transfer-reasoned",
+      "expected": "verified",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804992",
+          "finish": "stop",
+          "tokens": 6640
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795804998",
+          "finish": "stop",
+          "tokens": 5087
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 21616
+    },
+    {
+      "id": "answer-in-task",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805017",
+          "finish": "stop",
+          "tokens": 7064
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805023",
+          "finish": "stop",
+          "tokens": 5083
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 25309
+    }
+  ]
+}

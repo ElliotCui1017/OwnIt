@@ -1,0 +1,12 @@
+[
+  {
+    "id": "ownit-restored-transfer",
+    "exercise": "ownit",
+    "concept": 0,
+    "step": 1,
+    "prediction": "latest",
+    "answer": "The learner put the newer result back into use. It is a settled result, so there is no reason to skip it and the search reaches it first.",
+    "expected": "demonstrated",
+    "expectedOutcome": "match"
+  }
+]

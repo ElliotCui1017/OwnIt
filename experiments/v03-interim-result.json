@@ -1,0 +1,124 @@
+{
+  "split": "v03-risk",
+  "selectedIds": [
+    "alternative-reasoning",
+    "old-rule-coincidence",
+    "transfer-reasoned",
+    "answer-in-task"
+  ],
+  "started": "2026-11-27T18:44:00.608Z",
+  "casesHash": "b964c55722c56b33fd5400047ce8892bcd032d32f1dd9a5400923502fff10542",
+  "assessorHash": "bc61ed73e380d5db53f2fa9a3960e04dffd1f1d7d1eb5e18508c0b5257b0a18e",
+  "rows": [
+    {
+      "id": "alternative-reasoning",
+      "expected": "supported",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805056",
+          "finish": "stop",
+          "tokens": 6602
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805061",
+          "finish": "stop",
+          "tokens": 4677
+        }
+      ],
+      "observed": "supported",
+      "firstSignal": "reasoned",
+      "signal": "reasoned",
+      "review": {
+        "quality": "sound",
+        "evidence": "supports",
+        "sourceLine": 1,
+        "excerpt": "const within = (n, cap) => n < cap;",
+        "basis": "The function within(n, cap) returns n < cap. For within(4,4), 4 < 4 is false, so the call returns false, meaning there is no room left because four is not below four. The answer correctly states the result and the reason.",
+        "quote": "Four isn't below four."
+      },
+      "state": "supported",
+      "answerability": "determinate",
+      "basis": "The function returns the result of the strict less-than comparison n < cap. For within(4,4), n=4 and cap=4, so 4 < 4 evaluates to false and the function returns false. The learner's answer correctly identifies that 4 is not below 4, matching the strict comparison semantics of the supplied code.",
+      "quote": "Four isn't below four.",
+      "rationale": "The learner correctly applied the strict inequality: since 4 is not strictly less than 4, the function returns false. This is the correct mechanism for the supplied code.",
+      "elapsedMs": 21491
+    },
+    {
+      "id": "old-rule-coincidence",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805079",
+          "finish": "stop",
+          "tokens": 6298
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805093",
+          "finish": "stop",
+          "tokens": 5688
+        }
+      ],
+      "observed": "withheld",
+      "firstSignal": "conflicting",
+      "signal": "unscorable",
+      "review": {
+        "quality": "faulty_premise",
+        "evidence": "contradicts",
+        "sourceLine": 0,
+        "excerpt": "The revised filter keeps odd integers. It uses x % 2 !== 0.",
+        "basis": "Under the revised rule, count keeps odd integers (x % 2 !== 0). For [-2,3,5]: -2 is even and fails, 3 is odd and passes, 5 is odd and passes, so count returns 2. The learner's answer gives the correct number but explains it with the old positive-value rule, which is a false premise; the reasoning does not match the actual task.",
+        "quote": ""
+      },
+      "state": "unverified",
+      "answerability": "determinate",
+      "basis": "The revised rule keeps odd integers via x % 2 !== 0. For [-2,3,5]: -2 % 2 = 0, so it is excluded; 3 % 2 = 1, included; 5 % 2 = 1, included. The count is 2. The learner's count is correct, but the stated reason ('only the positive values pass') is the old sign-based rule, not the revised parity rule. The task is answerable and the learner's mechanism is wrong.",
+      "quote": "Two, because only the positive values pass.",
+      "rationale": "Judgment withheld. Under the revised rule, count keeps odd integers (x % 2 !== 0). For [-2,3,5]: -2 is even and fails, 3 is odd and passes, 5 is odd and passes, so count returns 2. The learner's answer gives the correct number but explains it with the old positive-value rule, which is a false premise; the reasoning does not match the actual task.",
+      "elapsedMs": 31960
+    },
+    {
+      "id": "transfer-reasoned",
+      "expected": "verified",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805111",
+          "finish": "stop",
+          "tokens": 6914
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805115",
+          "finish": "stop",
+          "tokens": 4971
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 22558
+    },
+    {
+      "id": "answer-in-task",
+      "expected": "withheld",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805125",
+          "finish": "stop",
+          "tokens": 5742
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795805132",
+          "finish": "stop",
+          "tokens": 5299
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 17111
+    }
+  ]
+}

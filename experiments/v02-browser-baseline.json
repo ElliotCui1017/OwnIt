@@ -1,0 +1,184 @@
+{
+  "type": "REAL_API_AUTOMATED_BROWSER_SYNTHETIC_LEARNER",
+  "at": "2026-11-27T18:37:44.897Z",
+  "calls": [
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795804674",
+      "finish": "stop",
+      "tokens": 5841,
+      "elapsedMs": 9685
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795804693",
+      "finish": "stop",
+      "tokens": 7123,
+      "elapsedMs": 18688
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795804698",
+      "finish": "stop",
+      "tokens": 4915,
+      "elapsedMs": 5058
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795804719",
+      "finish": "stop",
+      "tokens": 7650,
+      "elapsedMs": 20207
+    }
+  ],
+  "steps": [
+    "Imported public artifact and generated debt plan",
+    "Submitted initial reasoning and inspected lesson",
+    "Transfer checked, saved session reopened and mobile width checked"
+  ],
+  "session": {
+    "name": "quote-cache.js (V0.2 synthetic case)",
+    "goal": "Maintain this code safely",
+    "source": "// Cache a shipping quote for a short window.\nexport function quoteReader(fetchQuote, ttlMs) {\n  const cache = new Map();\n\n  return async function read(zone, now) {\n    const entry = cache.get(zone);\n    if (entry && now < entry.expiresAt) {\n      return entry.price;\n    }\n\n    const price = await fetchQuote(zone);\n    cache.set(zone, { price, expiresAt: now + ttlMs });\n    return price;\n  };\n}",
+    "summary": "This artifact implements a short-lived cache for shipping quotes. The quoteReader function takes a quote-fetching function and a time-to-live (TTL) in milliseconds, and returns an async read function that caches each zone's quote in a Map, returning the cached price if it has not expired, otherwise fetching a fresh quote and storing it with a new expiry timestamp.",
+    "concepts": [
+      {
+        "plan": {
+          "treatment": "essential",
+          "impact": "If the cache is not invalidated correctly, stale quotes could be returned to customers, leading to incorrect shipping charges and potential financial loss or customer disputes.",
+          "effort": "small",
+          "effortReason": "The expiry check is a single comparison (now < entry.expiresAt) and the TTL is added to the current time; understanding this requires only basic arithmetic and a grasp of the Map's stored object.",
+          "why": "Correctly determining when a cached quote is stale is central to the cache's purpose of serving fresh quotes within the TTL window."
+        },
+        "title": "Cache expiry and TTL semantics",
+        "sourceQuote": "    if (entry && now < entry.expiresAt) {",
+        "sourceLine": 7,
+        "why": "Correctly determining when a cached quote is stale is central to the cache's purpose of serving fresh quotes within the TTL window.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "The read function checks `now < entry.expiresAt` to decide whether to return the cached price. If `now` is exactly equal to `entry.expiresAt`, the cache is considered expired. Why is this strict less-than comparison the correct choice, and what would change if the code used `now <= entry.expiresAt` instead?",
+        "history": [
+          {
+            "task": {
+              "kind": "Explain",
+              "context": "",
+              "question": "The read function checks `now < entry.expiresAt` to decide whether to return the cached price. If `now` is exactly equal to `entry.expiresAt`, the cache is considered expired. Why is this strict less-than comparison the correct choice, and what would change if the code used `now <= entry.expiresAt` instead?"
+            },
+            "answer": "An existing entry is always reused. The time comparison cannot change that decision.",
+            "state": "misconception",
+            "rubric": "ownit-0.2",
+            "signal": "conflicting",
+            "answerability": "determinate",
+            "goal": "Maintain this code safely",
+            "basis": "The code's only branch is the guard `entry && now < entry.expiresAt`: when true the cached price is returned, otherwise fetchQuote is called and the cache is updated. The comparison therefore fully determines reuse versus refetch. With `<`, at now == expiresAt the entry is expired and a fresh quote is fetched; with `<=`, at now == expiresAt the entry is still valid and the cached price is reused. The two operators differ only at that single boundary instant. The learner's claim that the comparison cannot change the decision contradicts the code's structure.",
+            "basisQuote": "    if (entry && now < entry.expiresAt) {",
+            "basisSource": "Artifact",
+            "change": "The learner asserts the time comparison is irrelevant to the reuse decision, but it is the sole decision mechanism. The required reasoning is to trace the boundary instant: `<` treats now == expiresAt as expired (refetch), while `<=` treats it as valid (reuse).",
+            "testedChange": null,
+            "quote": "The time comparison cannot change that decision.",
+            "rationale": "The learner claims the time comparison cannot change the reuse decision, but that comparison is the code's only branch: it alone determines whether the cached price is returned or a fresh quote is fetched. This is explicit wrong reasoning about the task's core mechanism.",
+            "lesson": "With ttlMs = 100 and a first call at now = 1000, the entry is cached with expiresAt = 1100. A second call at now = 1100 evaluates 1100 < 1100, which is false, so the entry is expired and fetchQuote runs again. With `<=`, the same call evaluates 1100 <= 1100 as true, so the cached price is reused. The two operators differ only at the single boundary instant now = expiresAt.",
+            "transferContext": "The same quoteReader is used, but the guard is changed to `now <= entry.expiresAt`. A first call at now = 1000 with ttlMs = 100 fetches the quote and caches it with expiresAt = 1100. Subsequent calls arrive at now = 1100, now = 1101, and so on. The cache is never cleared between calls.",
+            "transferQuestion": "With the changed guard, at which value of `now` does the first refetch (a call to fetchQuote) occur, and why? Trace the boundary instant and state what happens at now = 1100 versus now = 1101.",
+            "at": "2026-11-27T18:38:14.556Z"
+          },
+          {
+            "task": {
+              "kind": "Transfer",
+              "context": "The same quoteReader is used, but the guard is changed to `now <= entry.expiresAt`. A first call at now = 1000 with ttlMs = 100 fetches the quote and caches it with expiresAt = 1100. Subsequent calls arrive at now = 1100, now = 1101, and so on. The cache is never cleared between calls.",
+              "question": "With the changed guard, at which value of `now` does the first refetch (a call to fetchQuote) occur, and why? Trace the boundary instant and state what happens at now = 1100 versus now = 1101."
+            },
+            "answer": "With the changed guard `now <= entry.expiresAt`, the first refetch occurs at now = 1101. At now = 1100, the cache entry exists and 1100 <= 1100 is true, so the cached price is returned and no fetchQuote call is made. At now = 1101, the condition 1101 <= 1100 is false, so the cache is treated as expired and fetchQuote is called again, producing a new entry with expiresAt = 1201. The inclusive guard makes the expiry instant itself (1100) still valid, shifting the refetch to the first instant strictly after expiry.",
+            "state": "demonstrated",
+            "rubric": "ownit-0.2",
+            "signal": "reasoned",
+            "answerability": "determinate",
+            "goal": "Maintain this code safely",
+            "basis": "With the guard changed to `now <= entry.expiresAt`, the first call at now=1000 with ttlMs=100 stores expiresAt=1100. At now=1100 the condition 1100<=1100 is true, so the cached price is returned and no fetch occurs. At now=1101 the condition 1101<=1100 is false, so the entry is expired and fetchQuote runs, caching a new entry with expiresAt=1201. The learner's trace of both boundary instants is correct.",
+            "basisQuote": "The same quoteReader is used, but the guard is changed to `now <= entry.expiresAt`. A first call at now = 1000 with ttlMs = 100 fetches the quote and caches it with expiresAt = 1100. Subsequent calls arrive at now = 1100, now = 1101, and so on. The cache is never cleared between calls.",
+            "basisSource": "Changed situation",
+            "change": "The comparison operator changed from `<` to `<=`, making the expiry instant itself valid. New reasoning requires tracing that at now = expiresAt the cache still hits, so the refetch moves to the first instant strictly after expiry.",
+            "testedChange": "The learner asserts the time comparison is irrelevant to the reuse decision, but it is the sole decision mechanism. The required reasoning is to trace the boundary instant: `<` treats now == expiresAt as expired (refetch), while `<=` treats it as valid (reuse).",
+            "quote": "With the changed guard `now <= entry.expiresAt`, the first refetch occurs at now = 1101.",
+            "rationale": "The learner correctly applied the inclusive guard: at now=1100 the entry is still valid (1100<=1100), so the cached price is returned; at now=1101 the condition fails and fetchQuote runs. This matches the changed semantics and traces both boundary instants.",
+            "lesson": "With `<=`, a first call at now=1000 and ttlMs=100 stores expiresAt=1100. At now=1100, 1100<=1100 is true, so the cached price is returned and no fetch occurs. At now=1101, 1101<=1100 is false, so the entry is expired and fetchQuote runs, caching a new entry with expiresAt=1201. The inclusive operator keeps the expiry instant valid, shifting the refetch to the first instant strictly after it.",
+            "transferContext": "The same quoteReader is used, but the cache now stores expiresAt = now + ttlMs - 1, so the TTL window is inclusive of the expiry instant. The guard remains `now <= entry.expiresAt`. A first call at now = 1000 with ttlMs = 100 fetches the quote and caches it. Subsequent calls arrive at now = 1099, now = 1100, and now = 1101. The cache is never cleared between calls.",
+            "transferQuestion": "With the inclusive expiry storage, at which value of `now` does the first refetch (a call to fetchQuote) occur? Trace the boundary instant and state what happens at now = 1099 versus now = 1100, explaining how the stored expiresAt value determines the result.",
+            "at": "2026-11-27T18:38:39.895Z"
+          }
+        ]
+      },
+      {
+        "plan": {
+          "treatment": "essential",
+          "impact": "If the cache key is not correctly derived from the zone, quotes for different zones could be mixed up, causing customers to receive prices for the wrong destination.",
+          "effort": "small",
+          "effortReason": "The cache uses a Map keyed directly by the zone argument; the only subtlety is ensuring the zone value is consistent (e.g., not accidentally passing different representations of the same zone).",
+          "why": "The Map's key determines which quotes are reused; a mismatch in keying would break the cache's correctness and could serve the wrong price."
+        },
+        "title": "Cache keying by zone",
+        "sourceQuote": "    const entry = cache.get(zone);",
+        "sourceLine": 6,
+        "why": "The Map's key determines which quotes are reused; a mismatch in keying would break the cache's correctness and could serve the wrong price.",
+        "importance": "core",
+        "requires": [
+          0
+        ],
+        "taskType": "Apply",
+        "question": "The cache is keyed by the `zone` argument passed to `read`. Suppose a caller sometimes passes `'SYD'` and other times `'syd'` for the same destination. How would this affect cache hits, and what change to the keying logic would you make to ensure quotes are shared correctly across these calls?",
+        "history": [],
+        "override": {
+          "treatment": "defer",
+          "reason": "For this maintenance walkthrough I will inspect the cache decision first.",
+          "at": "2026-11-27T18:37:55.804Z"
+        }
+      },
+      {
+        "plan": {
+          "treatment": "learn",
+          "impact": "If the cache grows without bound, memory usage could increase over time, potentially degrading performance or causing the process to run out of memory in a long-running service.",
+          "effort": "small",
+          "effortReason": "The code simply sets a new entry on each miss without any eviction; recognising the absence of a size limit or cleanup is straightforward from reading the function.",
+          "why": "Understanding that the cache never removes entries helps you anticipate memory pressure and decide whether to add eviction or a size cap."
+        },
+        "title": "Unbounded cache growth",
+        "sourceQuote": "    cache.set(zone, { price, expiresAt: now + ttlMs });",
+        "sourceLine": 12,
+        "why": "Understanding that the cache never removes entries helps you anticipate memory pressure and decide whether to add eviction or a size cap.",
+        "importance": "supporting",
+        "requires": [
+          0
+        ],
+        "taskType": "Predict",
+        "question": "The cache never deletes entries; every miss adds a new entry to the Map. If the application runs for a long time and receives requests for many distinct zones, what will happen to memory usage, and under what real-world condition would this become a problem?",
+        "history": []
+      },
+      {
+        "plan": {
+          "treatment": "delegate",
+          "impact": "If the TTL is set incorrectly (e.g., too short or too long), quotes may be fetched too often or served stale; however, the correctness of the TTL value can be verified by observing actual fetch behaviour.",
+          "effort": "small",
+          "effortReason": "The TTL is a single numeric parameter passed at construction; choosing a value requires domain knowledge about how often quotes change, but the effect can be tested by counting fetch calls.",
+          "why": "The TTL directly controls freshness versus performance, and its appropriateness depends on business requirements rather than code logic."
+        },
+        "title": "TTL value selection",
+        "sourceQuote": "export function quoteReader(fetchQuote, ttlMs) {",
+        "sourceLine": 2,
+        "why": "The TTL directly controls freshness versus performance, and its appropriateness depends on business requirements rather than code logic.",
+        "importance": "supporting",
+        "requires": [
+          0
+        ],
+        "taskType": "Predict",
+        "question": "The TTL is provided as `ttlMs` when creating the cache. If the shipping provider updates prices every 10 minutes but the TTL is set to 30 minutes, what is the likely consequence for customers, and how would you verify this by observing the number of `fetchQuote` calls over time?",
+        "history": []
+      }
+    ],
+    "revision": 4,
+    "created": "2026-11-27T18:37:55.569Z",
+    "id": "f7e52f3a-a880-4305-a7f5-8e94bc816219"
+  },
+  "index": 0,
+  "passed": true
+}

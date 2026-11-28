@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cache-ordinary-language",
+    "exercise": "cache",
+    "concept": 0,
+    "step": 0,
+    "prediction": "fetch",
+    "answer": "Being right on the deadline is already too late.",
+    "expected": "supported",
+    "expectedOutcome": "match"
+  },
+  {
+    "id": "cache-agreement-is-not-proof",
+    "exercise": "cache",
+    "concept": 0,
+    "step": 1,
+    "prediction": "fetch",
+    "answer": "At the deadline it is no longer usable, so the reader asks for a fresh quote.",
+    "expected": "prediction_mismatch",
+    "expectedOutcome": "mismatch"
+  },
+  {
+    "id": "ownit-unsettled-transfer",
+    "exercise": "ownit",
+    "concept": 0,
+    "step": 1,
+    "prediction": "earlier",
+    "answer": "The newest answer never settled anything. The last decision we can use is the earlier one.",
+    "expected": "demonstrated",
+    "expectedOutcome": "match"
+  }
+]

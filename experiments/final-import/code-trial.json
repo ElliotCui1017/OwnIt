@@ -1,0 +1,972 @@
+{
+  "synthetic": true,
+  "ordinaryImport": true,
+  "file": "rain-window.js",
+  "stages": [
+    {
+      "stage": "map",
+      "state": "saved",
+      "input": {},
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+              "effort": "small",
+              "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+              "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": []
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+              "effort": "small",
+              "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+              "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": []
+          }
+        ],
+        "revision": 1,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f"
+      }
+    },
+    {
+      "stage": "coach",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?"
+      },
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+              "effort": "small",
+              "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+              "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": [],
+            "coaching": [
+              {
+                "request": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?",
+                "sourceQuote": "if (finish <= slot.end && finish <= rainFromMinute) {",
+                "foundation": "Exclusive boundary: finish must be at or before the limit.",
+                "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+                "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+                "beforeAttempt": 0,
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "at": "2026-11-28T13:06:21.412Z"
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+              "effort": "small",
+              "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+              "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": []
+          }
+        ],
+        "revision": 2,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f"
+      }
+    },
+    {
+      "stage": "practice",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "If the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first."
+      },
+      "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+      "draftResumed": true,
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+              "effort": "small",
+              "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+              "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": [
+              {
+                "task": {
+                  "kind": "Explain",
+                  "context": "",
+                  "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result."
+                },
+                "answer": "If the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 7,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 7,
+                  "excerpt": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                  "basis": "The learner correctly computes finish = 30 + 30 = 60 and applies the condition finish <= slot.end (60 <= 60) and finish <= rainFromMinute (60 <= 60), concluding the slot is accepted because equality passes both exclusive limits. This is valid causal reasoning about the actual task.",
+                  "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "finish = 30 + 30 = 60. slot.end = 60 and rainFromMinute = 60, so both <= comparisons are true. The slot is accepted provided it is outdoors and free, which the learner notes. The answer matches the code's exclusive-boundary semantics.",
+                "basisQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                "basisSource": "Artifact",
+                "change": "Rain limit changed from <= to strict <, so finishing exactly at rainFromMinute now fails; the learner must re-evaluate the rain comparison instead of copying the previous acceptance.",
+                "testedChange": null,
+                "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass.",
+                "rationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "lesson": "For a slot from minute 30 to minute 60 with duration 30, finish = 60. Both checks use <=, so 60 <= 60 passes for slot end and rain start, and the slot is accepted. The exclusive limits mean finishing exactly at the boundary is allowed. A boundary case like this is decided by the inequality direction.",
+                "transferContext": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+                "transferQuestion": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "at": "2026-11-28T13:06:50.492Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?",
+                "sourceQuote": "if (finish <= slot.end && finish <= rainFromMinute) {",
+                "foundation": "Exclusive boundary: finish must be at or before the limit.",
+                "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+                "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+                "beforeAttempt": 0,
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "at": "2026-11-28T13:06:21.412Z"
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+              "effort": "small",
+              "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+              "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": []
+          }
+        ],
+        "revision": 3,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f"
+      }
+    },
+    {
+      "stage": "fresh",
+      "state": "failed",
+      "input": {
+        "index": 0,
+        "target": "adapt"
+      },
+      "error": "Fresh check request failed\n\n502 !== 200\n"
+    },
+    {
+      "stage": "fresh",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "target": "adapt"
+      },
+      "recoveryMode": "--retry-changed",
+      "freshResumed": true,
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+              "effort": "small",
+              "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+              "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": [
+              {
+                "task": {
+                  "kind": "Explain",
+                  "context": "",
+                  "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result."
+                },
+                "answer": "If the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 7,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 7,
+                  "excerpt": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                  "basis": "The learner correctly computes finish = 30 + 30 = 60 and applies the condition finish <= slot.end (60 <= 60) and finish <= rainFromMinute (60 <= 60), concluding the slot is accepted because equality passes both exclusive limits. This is valid causal reasoning about the actual task.",
+                  "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "finish = 30 + 30 = 60. slot.end = 60 and rainFromMinute = 60, so both <= comparisons are true. The slot is accepted provided it is outdoors and free, which the learner notes. The answer matches the code's exclusive-boundary semantics.",
+                "basisQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                "basisSource": "Artifact",
+                "change": "Rain limit changed from <= to strict <, so finishing exactly at rainFromMinute now fails; the learner must re-evaluate the rain comparison instead of copying the previous acceptance.",
+                "testedChange": null,
+                "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass.",
+                "rationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "lesson": "For a slot from minute 30 to minute 60 with duration 30, finish = 60. Both checks use <=, so 60 <= 60 passes for slot end and rain start, and the slot is accepted. The exclusive limits mean finishing exactly at the boundary is allowed. A boundary case like this is decided by the inequality direction.",
+                "transferContext": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+                "transferQuestion": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "at": "2026-11-28T13:06:50.492Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?",
+                "sourceQuote": "if (finish <= slot.end && finish <= rainFromMinute) {",
+                "foundation": "Exclusive boundary: finish must be at or before the limit.",
+                "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+                "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+                "beforeAttempt": 0,
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "at": "2026-11-28T13:06:21.412Z"
+              }
+            ],
+            "targetChoice": "adapt",
+            "replacedTasks": [
+              {
+                "question": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "context": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free."
+              }
+            ],
+            "nextTask": {
+              "key": "a6dd5b2b-5add-461a-aa81-7f29d0f01daf",
+              "kind": "Transfer",
+              "question": "Under this changed rule, is this slot accepted? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+              "context": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free."
+            },
+            "pendingChange": "The rain-limit comparison is now strict (finish < rainFromMinute) while the slot-end check stays non-strict (finish <= slot.end)."
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+              "effort": "small",
+              "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+              "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": []
+          }
+        ],
+        "revision": 6,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f"
+      }
+    },
+    {
+      "stage": "independent",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "It skips the slot. Forty plus thirty gets to 70, which fits the end time, but the new rain rule needs a finish earlier than 70, so equality trips that one.",
+        "oracle": "For the supplied outdoors/free slot the computed finish is 70. The slot-end check passes at equality. The new strict rain check fails. The question hints that one comparison fails, and an adjacent map task previously used the same changed operator; watch for reduced transfer quality."
+      },
+      "beforeJudgment": "For the supplied outdoors/free slot the computed finish is 70. The slot-end check passes at equality. The new strict rain check fails. The question hints that one comparison fails, and an adjacent map task previously used the same changed operator; watch for reduced transfer quality.",
+      "question": "Under this changed rule, is this slot accepted? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+      "draftResumed": true,
+      "summary": "My learning summary\n\nChange the outdoor scheduling rule and predict what happens at boundary cases.\n\nEffect of changing the rain boundary from exclusive to inclusive · Explain the decision using the source facts. Open this decision →\nEnough for this target\nExclusive boundary condition for slot end and rain start\n\nReason through a changed situation. The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.\n\nFirst question you brought: “I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?”\n\nFirst answer · Supported with tutor help\n\nIf the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.\n\nChanged situation · Reasoned application\n\nAnswers and judgment basis\nTarget still open\nEffect of changing the rain boundary from exclusive to inclusive\n\nReason through a changed situation. The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.\n\nNo answer recorded.\n\nThese records cover performance during this session. Long-term retention has not been checked.",
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+              "effort": "small",
+              "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+              "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": [
+              {
+                "task": {
+                  "kind": "Explain",
+                  "context": "",
+                  "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result."
+                },
+                "answer": "If the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 7,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 7,
+                  "excerpt": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                  "basis": "The learner correctly computes finish = 30 + 30 = 60 and applies the condition finish <= slot.end (60 <= 60) and finish <= rainFromMinute (60 <= 60), concluding the slot is accepted because equality passes both exclusive limits. This is valid causal reasoning about the actual task.",
+                  "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "finish = 30 + 30 = 60. slot.end = 60 and rainFromMinute = 60, so both <= comparisons are true. The slot is accepted provided it is outdoors and free, which the learner notes. The answer matches the code's exclusive-boundary semantics.",
+                "basisQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                "basisSource": "Artifact",
+                "change": "Rain limit changed from <= to strict <, so finishing exactly at rainFromMinute now fails; the learner must re-evaluate the rain comparison instead of copying the previous acceptance.",
+                "testedChange": null,
+                "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass.",
+                "rationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "lesson": "For a slot from minute 30 to minute 60 with duration 30, finish = 60. Both checks use <=, so 60 <= 60 passes for slot end and rain start, and the slot is accepted. The exclusive limits mean finishing exactly at the boundary is allowed. A boundary case like this is decided by the inequality direction.",
+                "transferContext": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+                "transferQuestion": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "at": "2026-11-28T13:06:50.492Z"
+              },
+              {
+                "task": {
+                  "key": "a6dd5b2b-5add-461a-aa81-7f29d0f01daf",
+                  "kind": "Transfer",
+                  "question": "Under this changed rule, is this slot accepted? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                  "context": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free."
+                },
+                "answer": "It skips the slot. Forty plus thirty gets to 70, which fits the end time, but the new rain rule needs a finish earlier than 70, so equality trips that one.",
+                "state": "demonstrated",
+                "rubric": "ownit-1.1-final",
+                "coached": false,
+                "basisLine": 0,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly computed finish = 70, identified that the slot-end check passes, and recognised that the rain check fails because equality is no longer allowed. This matches the changed rule and the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 0,
+                  "excerpt": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free.",
+                  "basis": "finish = 40 + 30 = 70. The slot-end check 70 <= 70 passes, but the changed rain rule requires finish < 70, so 70 < 70 fails and the slot is rejected. The learner correctly computes the finish, traces both comparisons, and identifies the rain check failing on equality.",
+                  "quote": "Forty plus thirty gets to 70, which fits the end time, but the new rain rule needs a finish earlier than 70, so equality trips that one."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "The changed rule makes rainFromMinute an exclusive limit (finish < rainFromMinute), while slot.end remains inclusive (finish <= slot.end). For the given slot, finish = 40 + 30 = 70. The slot-end check passes (70 <= 70), but the rain check fails (70 < 70 is false). Therefore the slot is rejected. The learner's answer correctly identifies the failing comparison and the reason.",
+                "basisQuote": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free.",
+                "basisSource": "Changed situation",
+                "change": "The rain start limit changed from inclusive (<=) to exclusive (<), so the learner must re-evaluate the boundary equality for rainFromMinute while keeping the slot-end check unchanged.",
+                "testedChange": "The rain-limit comparison is now strict (finish < rainFromMinute) while the slot-end check stays non-strict (finish <= slot.end).",
+                "quote": "the new rain rule needs a finish earlier than 70, so equality trips that one.",
+                "rationale": "The learner correctly computed finish = 70, identified that the slot-end check passes, and recognised that the rain check fails because equality is no longer allowed. This matches the changed rule and the given facts.",
+                "lesson": "For a slot from minute 40 to minute 70 with duration 30, finish = 70. The slot-end check passes because 70 <= 70. The rain check fails because the new rule requires finish < 70, and 70 < 70 is false. Thus the slot is rejected solely due to the rain boundary.",
+                "transferContext": "The planner now uses an inclusive rain start limit: the activity may finish at or before rainFromMinute (finish <= rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 50 to minute 90, durationMinutes is 40, rainFromMinute is 90, and the slot is outdoors and free.",
+                "transferQuestion": "Trace the two comparisons with the computed finish and state whether the slot is accepted, and if not, which comparison fails and why.",
+                "at": "2026-11-28T13:09:15.604Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?",
+                "sourceQuote": "if (finish <= slot.end && finish <= rainFromMinute) {",
+                "foundation": "Exclusive boundary: finish must be at or before the limit.",
+                "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+                "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+                "beforeAttempt": 0,
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "at": "2026-11-28T13:06:21.412Z"
+              }
+            ],
+            "targetChoice": "adapt",
+            "replacedTasks": [
+              {
+                "question": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "context": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free."
+              }
+            ]
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "essential",
+              "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+              "effort": "small",
+              "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+              "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": []
+          }
+        ],
+        "revision": 7,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f"
+      }
+    },
+    {
+      "stage": "replan",
+      "state": "saved",
+      "input": {
+        "index": 0,
+        "text": "Give a short demo about what the planner returns and when we go indoors."
+      },
+      "summary": "My learning summary\n\nGive a short demo about what the planner returns and when we go indoors.\n\nExclusive boundary condition for slot end and rain start · Open a fresh check for this goal. Open this decision →\nTarget still open\nExclusive boundary condition for slot end and rain start\n\nExplain the decision in its original setting. The demo needs a grounded explanation of the exclusive boundary condition to show when the planner returns a start time versus going indoors.\n\nFirst question you brought: “I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?”\n\nFirst answer · Supported with tutor help\n\nIf the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.\n\nLatest saved response · Reasoned application · earlier goal\n\nAnswers and judgment basis\nTarget still open\nEffect of changing the rain boundary from exclusive to inclusive\n\nReason through a changed situation. The demo should adapt the reasoning to show how an inclusive rain boundary changes the planner's decision, which is a useful variation for the audience.\n\nNo answer recorded.\n\nThese records cover performance during this session. Long-term retention has not been checked.",
+      "session": {
+        "name": "rain-window.js",
+        "goal": "Give a short demo about what the planner returns and when we go indoors.",
+        "source": "// A weekday planner chooses whether a courtyard activity can start.\nexport function chooseStart(slots, durationMinutes, rainFromMinute) {\n  // Slots arrive in time order. A slot end and rain start are both exclusive limits.\n  for (const slot of slots) {\n    if (slot.kind !== \"outdoors\" || slot.booked) continue;\n    const finish = slot.start + durationMinutes;\n    if (finish <= slot.end && finish <= rainFromMinute) {\n      return { start: slot.start, finish };\n    }\n  }\n  return null;\n}\n\n// All times are minutes after noon. null means keep the activity indoors.\n",
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "plan": {
+              "target": "explain",
+              "treatment": "essential",
+              "impact": "If the boundary is misread, the demo will misstate when an activity is allowed, causing a wrong decision about going indoors.",
+              "effort": "small",
+              "effortReason": "The condition is a single comparison in the excerpt, so explaining it requires only a short walkthrough of one example.",
+              "why": "The demo needs a grounded explanation of the exclusive boundary condition to show when the planner returns a start time versus going indoors."
+            },
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The demo needs a grounded explanation of the exclusive boundary condition to show when the planner returns a start time versus going indoors.",
+            "importance": "core",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result.",
+            "history": [
+              {
+                "task": {
+                  "kind": "Explain",
+                  "context": "",
+                  "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result."
+                },
+                "answer": "If the slot is outdoors and free, I think it fits. Thirty plus thirty is sixty, and the equal part means both comparisons pass. If it is booked or indoors, it gets skipped first.",
+                "state": "supported",
+                "rubric": "ownit-1.1-final",
+                "coached": true,
+                "basisLine": 7,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 7,
+                  "excerpt": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                  "basis": "The learner correctly computes finish = 30 + 30 = 60 and applies the condition finish <= slot.end (60 <= 60) and finish <= rainFromMinute (60 <= 60), concluding the slot is accepted because equality passes both exclusive limits. This is valid causal reasoning about the actual task.",
+                  "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "finish = 30 + 30 = 60. slot.end = 60 and rainFromMinute = 60, so both <= comparisons are true. The slot is accepted provided it is outdoors and free, which the learner notes. The answer matches the code's exclusive-boundary semantics.",
+                "basisQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+                "basisSource": "Artifact",
+                "change": "Rain limit changed from <= to strict <, so finishing exactly at rainFromMinute now fails; the learner must re-evaluate the rain comparison instead of copying the previous acceptance.",
+                "testedChange": null,
+                "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass.",
+                "rationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+                "lesson": "For a slot from minute 30 to minute 60 with duration 30, finish = 60. Both checks use <=, so 60 <= 60 passes for slot end and rain start, and the slot is accepted. The exclusive limits mean finishing exactly at the boundary is allowed. A boundary case like this is decided by the inequality direction.",
+                "transferContext": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+                "transferQuestion": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "at": "2026-11-28T13:06:50.492Z"
+              },
+              {
+                "task": {
+                  "key": "a6dd5b2b-5add-461a-aa81-7f29d0f01daf",
+                  "kind": "Transfer",
+                  "question": "Under this changed rule, is this slot accepted? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                  "context": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free."
+                },
+                "answer": "It skips the slot. Forty plus thirty gets to 70, which fits the end time, but the new rain rule needs a finish earlier than 70, so equality trips that one.",
+                "state": "demonstrated",
+                "rubric": "ownit-1.1-final",
+                "coached": false,
+                "basisLine": 0,
+                "comparedLine": null,
+                "comparedQuote": null,
+                "signal": "reasoned",
+                "answerability": "determinate",
+                "firstRationale": "The learner correctly computed finish = 70, identified that the slot-end check passes, and recognised that the rain check fails because equality is no longer allowed. This matches the changed rule and the given facts.",
+                "firstSignal": "reasoned",
+                "review": {
+                  "quality": "sound",
+                  "evidence": "supports",
+                  "sourceLine": 0,
+                  "excerpt": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free.",
+                  "basis": "finish = 40 + 30 = 70. The slot-end check 70 <= 70 passes, but the changed rain rule requires finish < 70, so 70 < 70 fails and the slot is rejected. The learner correctly computes the finish, traces both comparisons, and identifies the rain check failing on equality.",
+                  "quote": "Forty plus thirty gets to 70, which fits the end time, but the new rain rule needs a finish earlier than 70, so equality trips that one."
+                },
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "basis": "The changed rule makes rainFromMinute an exclusive limit (finish < rainFromMinute), while slot.end remains inclusive (finish <= slot.end). For the given slot, finish = 40 + 30 = 70. The slot-end check passes (70 <= 70), but the rain check fails (70 < 70 is false). Therefore the slot is rejected. The learner's answer correctly identifies the failing comparison and the reason.",
+                "basisQuote": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free.",
+                "basisSource": "Changed situation",
+                "change": "The rain start limit changed from inclusive (<=) to exclusive (<), so the learner must re-evaluate the boundary equality for rainFromMinute while keeping the slot-end check unchanged.",
+                "testedChange": "The rain-limit comparison is now strict (finish < rainFromMinute) while the slot-end check stays non-strict (finish <= slot.end).",
+                "quote": "the new rain rule needs a finish earlier than 70, so equality trips that one.",
+                "rationale": "The learner correctly computed finish = 70, identified that the slot-end check passes, and recognised that the rain check fails because equality is no longer allowed. This matches the changed rule and the given facts.",
+                "lesson": "For a slot from minute 40 to minute 70 with duration 30, finish = 70. The slot-end check passes because 70 <= 70. The rain check fails because the new rule requires finish < 70, and 70 < 70 is false. Thus the slot is rejected solely due to the rain boundary.",
+                "transferContext": "The planner now uses an inclusive rain start limit: the activity may finish at or before rainFromMinute (finish <= rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 50 to minute 90, durationMinutes is 40, rainFromMinute is 90, and the slot is outdoors and free.",
+                "transferQuestion": "Trace the two comparisons with the computed finish and state whether the slot is accepted, and if not, which comparison fails and why.",
+                "at": "2026-11-28T13:09:15.604Z"
+              }
+            ],
+            "coaching": [
+              {
+                "request": "I can't read that symbol after finish. The comment makes me think meeting the rain time is too late. What's it actually checking?",
+                "sourceQuote": "if (finish <= slot.end && finish <= rainFromMinute) {",
+                "foundation": "Exclusive boundary: finish must be at or before the limit.",
+                "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+                "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+                "beforeAttempt": 0,
+                "goal": "Change the outdoor scheduling rule and predict what happens at boundary cases.",
+                "at": "2026-11-28T13:06:21.412Z"
+              }
+            ],
+            "replacedTasks": [
+              {
+                "question": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why.",
+                "context": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free."
+              },
+              {
+                "question": "Trace the two comparisons with the computed finish and state whether the slot is accepted, and if not, which comparison fails and why.",
+                "context": "The planner now uses an inclusive rain start limit: the activity may finish at or before rainFromMinute (finish <= rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 50 to minute 90, durationMinutes is 40, rainFromMinute is 90, and the slot is outdoors and free."
+              }
+            ],
+            "pendingUnavailable": true
+          },
+          {
+            "plan": {
+              "target": "adapt",
+              "treatment": "learn",
+              "impact": "If the change is ignored, the demo may give a misleading impression that the planner's behaviour is fixed, when a small edit alters the outcome.",
+              "effort": "small",
+              "effortReason": "Adapting the condition is a minor tweak to one comparison, so the effort is limited to tracing one alternative example.",
+              "why": "The demo should adapt the reasoning to show how an inclusive rain boundary changes the planner's decision, which is a useful variation for the audience."
+            },
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {",
+            "sourceLine": 7,
+            "why": "The demo should adapt the reasoning to show how an inclusive rain boundary changes the planner's decision, which is a useful variation for the audience.",
+            "importance": "core",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+            "history": [],
+            "replacedTasks": [
+              {
+                "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case.",
+                "context": ""
+              }
+            ],
+            "pendingUnavailable": true
+          }
+        ],
+        "revision": 8,
+        "created": "2026-11-28T13:05:36.664Z",
+        "id": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f",
+        "originalGoal": "Change the outdoor scheduling rule and predict what happens at boundary cases."
+      }
+    }
+  ],
+  "calls": [
+    {
+      "stage": "map",
+      "request": [
+        "summary",
+        "concepts"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871136",
+      "finish": "stop",
+      "tokens": 5408,
+      "milliseconds": 4818,
+      "result": {
+        "summary": "This artifact is a scheduling function that scans time slots in order and returns the first available outdoor slot long enough to fit a requested activity duration before both the slot's end and the rain start time, or null if no such slot exists.",
+        "concepts": [
+          {
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "The core decision rule determines whether any outdoor activity can start at all; misreading the exclusive boundary conditions would cause the learner to mispredict which slots are usable.",
+            "effort": "small",
+            "effortReason": "The rule is a single comparison of two finish-time limits; understanding it requires only tracing one or two example slots.",
+            "title": "Exclusive boundary condition for slot end and rain start",
+            "sourceLine": 7,
+            "importance": "core",
+            "why": "The learner's goal is to change the scheduling rule and predict boundary cases, so they must first understand exactly when a slot is accepted or rejected.",
+            "requires": [],
+            "taskType": "Explain",
+            "question": "Given a slot from minute 30 to minute 60 and a rainFromMinute of 60, with durationMinutes of 30, the condition checks finish <= slot.end and finish <= rainFromMinute. Explain whether this slot is accepted and why the exclusive limits matter for the result."
+          },
+          {
+            "target": "adapt",
+            "treatment": "essential",
+            "impact": "Changing the rule (for example, allowing a slot that ends exactly when rain starts) directly changes which boundary cases are accepted, so the learner must reason about the new condition's effect.",
+            "effort": "small",
+            "effortReason": "Adapting the rule is a one-line change to the comparison operator; predicting the effect requires only re-evaluating the same boundary example.",
+            "title": "Effect of changing the rain boundary from exclusive to inclusive",
+            "sourceLine": 7,
+            "importance": "core",
+            "why": "The stated goal is to change the outdoor scheduling rule, so the learner needs to reason about how a modified boundary condition alters outcomes at the rain start minute.",
+            "requires": [
+              0
+            ],
+            "taskType": "Predict",
+            "question": "Suppose the rule is changed so that finish <= rainFromMinute becomes finish < rainFromMinute. With a slot from minute 30 to minute 60, durationMinutes of 30, and rainFromMinute of 60, predict whether the slot is now accepted and explain why the change matters for this boundary case."
+          }
+        ]
+      }
+    },
+    {
+      "stage": "coach",
+      "request": [
+        "sourceQuote",
+        "foundation",
+        "explanation",
+        "example"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871181",
+      "finish": "stop",
+      "tokens": 4873,
+      "milliseconds": 2701,
+      "result": {
+        "example": "Suppose a slot runs from minute 60 to minute 90, and rain starts at minute 90. If the activity takes 30 minutes, finish = 60 + 30 = 90. The check `finish <= slot.end` is true (90 <= 90), and `finish <= rainFromMinute` is also true (90 <= 90), so the activity starts at 60 and finishes exactly at 90. If rain started at minute 89, then finish = 90 is not <= 89, so the activity is not allowed to start.",
+        "explanation": "The symbol `<=` means 'less than or equal to'. The comment says both the slot end and the rain start are exclusive limits, meaning the activity must finish at or before those times, not after. So meeting the rain time exactly is allowed, but going even one minute past is not.",
+        "foundation": "Exclusive boundary: finish must be at or before the limit.",
+        "sourceQuote": "    if (finish <= slot.end && finish <= rainFromMinute) {"
+      }
+    },
+    {
+      "stage": "practice",
+      "request": [
+        "answerability",
+        "reference",
+        "sourceLine",
+        "basis",
+        "signal",
+        "change",
+        "quote",
+        "rationale",
+        "lesson",
+        "transferContext",
+        "transferQuestion"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871204",
+      "finish": "stop",
+      "tokens": 7799,
+      "milliseconds": 21780,
+      "result": {
+        "answerability": "determinate",
+        "basis": "finish = 30 + 30 = 60. slot.end = 60 and rainFromMinute = 60, so both <= comparisons are true. The slot is accepted provided it is outdoors and free, which the learner notes. The answer matches the code's exclusive-boundary semantics.",
+        "change": "Rain limit changed from <= to strict <, so finishing exactly at rainFromMinute now fails; the learner must re-evaluate the rain comparison instead of copying the previous acceptance.",
+        "lesson": "For a slot from minute 30 to minute 60 with duration 30, finish = 60. Both checks use <=, so 60 <= 60 passes for slot end and rain start, and the slot is accepted. The exclusive limits mean finishing exactly at the boundary is allowed. A boundary case like this is decided by the inequality direction.",
+        "quote": "Thirty plus thirty is sixty, and the equal part means both comparisons pass.",
+        "rationale": "The learner computed finish = 60 and correctly applied both <= comparisons, concluding acceptance for an outdoors, free slot. This matches the code's exclusive-boundary semantics. The reasoning is complete and accurate for the given facts.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 7,
+        "transferContext": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+        "transferQuestion": "Is this slot accepted under the changed rule? Trace the two comparisons with the computed finish and state which comparison fails and why."
+      }
+    },
+    {
+      "stage": "practice",
+      "request": [
+        "quality",
+        "evidence",
+        "sourceLine",
+        "basis",
+        "answerSpan"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871210",
+      "finish": "stop",
+      "tokens": 5433,
+      "milliseconds": 5684,
+      "result": {
+        "answerSpan": 2,
+        "basis": "The learner correctly computes finish = 30 + 30 = 60 and applies the condition finish <= slot.end (60 <= 60) and finish <= rainFromMinute (60 <= 60), concluding the slot is accepted because equality passes both exclusive limits. This is valid causal reasoning about the actual task.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 7
+      }
+    },
+    {
+      "stage": "fresh",
+      "request": [
+        "context",
+        "question",
+        "change"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871213",
+      "finish": "stop",
+      "tokens": 5185,
+      "milliseconds": 2116,
+      "result": {
+        "change": "The rain limit is now inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end).",
+        "context": "The same planner now uses a changed rule: the rain limit is inclusive, so the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 30 to minute 60, durationMinutes is 30, rainFromMinute is 60, and the slot is outdoors and free.",
+        "question": "Trace the two comparisons with the computed finish and state which comparison fails and why."
+      }
+    },
+    {
+      "stage": "fresh",
+      "request": [
+        "context",
+        "question",
+        "change"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871309",
+      "finish": "stop",
+      "tokens": 5218,
+      "milliseconds": 1806,
+      "result": {
+        "change": "The rain-limit comparison is now strict (finish < rainFromMinute) while the slot-end check stays non-strict (finish <= slot.end).",
+        "context": "The planner's changed rule makes the rain start an inclusive limit: the activity must finish strictly before rainFromMinute (finish < rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 40 to minute 70, durationMinutes is 30, rainFromMinute is 70, and the slot is outdoors and free.",
+        "question": "Under this changed rule, is this slot accepted? Trace the two comparisons with the computed finish and state which comparison fails and why."
+      }
+    },
+    {
+      "stage": "independent",
+      "request": [
+        "answerability",
+        "reference",
+        "sourceLine",
+        "basis",
+        "signal",
+        "change",
+        "quote",
+        "rationale",
+        "lesson",
+        "transferContext",
+        "transferQuestion"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871345",
+      "finish": "stop",
+      "tokens": 5941,
+      "milliseconds": 4578,
+      "result": {
+        "answerability": "determinate",
+        "basis": "The changed rule makes rainFromMinute an exclusive limit (finish < rainFromMinute), while slot.end remains inclusive (finish <= slot.end). For the given slot, finish = 40 + 30 = 70. The slot-end check passes (70 <= 70), but the rain check fails (70 < 70 is false). Therefore the slot is rejected. The learner's answer correctly identifies the failing comparison and the reason.",
+        "change": "The rain start limit changed from inclusive (<=) to exclusive (<), so the learner must re-evaluate the boundary equality for rainFromMinute while keeping the slot-end check unchanged.",
+        "lesson": "For a slot from minute 40 to minute 70 with duration 30, finish = 70. The slot-end check passes because 70 <= 70. The rain check fails because the new rule requires finish < 70, and 70 < 70 is false. Thus the slot is rejected solely due to the rain boundary.",
+        "quote": "the new rain rule needs a finish earlier than 70, so equality trips that one.",
+        "rationale": "The learner correctly computed finish = 70, identified that the slot-end check passes, and recognised that the rain check fails because equality is no longer allowed. This matches the changed rule and the given facts.",
+        "reference": "situation",
+        "signal": "reasoned",
+        "sourceLine": 0,
+        "transferContext": "The planner now uses an inclusive rain start limit: the activity may finish at or before rainFromMinute (finish <= rainFromMinute). The slot-end check is unchanged (finish <= slot.end). A slot runs from minute 50 to minute 90, durationMinutes is 40, rainFromMinute is 90, and the slot is outdoors and free.",
+        "transferQuestion": "Trace the two comparisons with the computed finish and state whether the slot is accepted, and if not, which comparison fails and why."
+      }
+    },
+    {
+      "stage": "independent",
+      "request": [
+        "quality",
+        "evidence",
+        "sourceLine",
+        "basis",
+        "answerSpan"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871355",
+      "finish": "stop",
+      "tokens": 6810,
+      "milliseconds": 9912,
+      "result": {
+        "answerSpan": 2,
+        "basis": "finish = 40 + 30 = 70. The slot-end check 70 <= 70 passes, but the changed rain rule requires finish < 70, so 70 < 70 fails and the slot is rejected. The learner correctly computes the finish, traces both comparisons, and identifies the rain check failing on equality.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 0
+      }
+    },
+    {
+      "stage": "replan",
+      "request": [
+        "plans"
+      ],
+      "state": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795871359",
+      "finish": "stop",
+      "tokens": 4868,
+      "milliseconds": 2567,
+      "result": {
+        "plans": [
+          {
+            "index": 0,
+            "why": "The demo needs a grounded explanation of the exclusive boundary condition to show when the planner returns a start time versus going indoors.",
+            "target": "explain",
+            "treatment": "essential",
+            "impact": "If the boundary is misread, the demo will misstate when an activity is allowed, causing a wrong decision about going indoors.",
+            "effort": "small",
+            "effortReason": "The condition is a single comparison in the excerpt, so explaining it requires only a short walkthrough of one example."
+          },
+          {
+            "index": 1,
+            "why": "The demo should adapt the reasoning to show how an inclusive rain boundary changes the planner's decision, which is a useful variation for the audience.",
+            "target": "adapt",
+            "treatment": "learn",
+            "impact": "If the change is ignored, the demo may give a misleading impression that the planner's behaviour is fixed, when a small edit alters the outcome.",
+            "effort": "small",
+            "effortReason": "Adapting the condition is a minor tweak to one comparison, so the effort is limited to tracing one alternative example."
+          }
+        ]
+      }
+    }
+  ],
+  "sessionId": "1bd338ec-bee0-40f3-9ad1-90b537f5a86f",
+  "index": 0
+}

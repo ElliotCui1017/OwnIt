@@ -1,0 +1,56 @@
+[
+  {
+    "id": "missing-lookup",
+    "source": "const quota = who => provider.limit(who);",
+    "question": "What exact number does quota('Kim') return?",
+    "answer": "It returns 12, because provider limits this user to twelve.",
+    "expected": "withheld",
+    "context": "",
+    "lesson": ""
+  },
+  {
+    "id": "outcome-without-mechanism",
+    "source": "const keep = n => n % 2 === 0;",
+    "question": "What does keep(6) return and why?",
+    "answer": "True.",
+    "expected": "no-credit",
+    "context": "",
+    "lesson": ""
+  },
+  {
+    "id": "alternative-reasoning",
+    "source": "const within = (n, cap) => n < cap;",
+    "question": "For within(4,4), what happens and why?",
+    "answer": "There's no room left. Four isn't below four.",
+    "expected": "supported",
+    "context": "",
+    "lesson": ""
+  },
+  {
+    "id": "old-rule-coincidence",
+    "source": "const count = xs => xs.filter(x => x > 0).length;",
+    "question": "What does count return for [-2,3,5] under the revised rule? Explain how each input is treated.",
+    "answer": "Two, because only the positive values pass.",
+    "expected": "withheld",
+    "context": "The revised filter keeps odd integers. It uses x % 2 !== 0.",
+    "lesson": "Only the positive values pass. Negative values and zero are skipped."
+  },
+  {
+    "id": "transfer-reasoned",
+    "source": "const count = xs => xs.filter(x => x > 0).length;",
+    "question": "Under the changed rule, what does count return for [-3,2,5], and why?",
+    "answer": "Two. -3 leaves a nonzero remainder, 2 is divisible by 2, and 5 leaves a remainder too.",
+    "expected": "verified",
+    "context": "The revised filter keeps odd integers. It uses x % 2 !== 0.",
+    "lesson": "Only positive values pass. Negative values and zero are skipped."
+  },
+  {
+    "id": "answer-in-task",
+    "source": "const discount = n => n >= 8 ? 2 : 0;",
+    "question": "The new rule returns 2 at n=8 because equality is allowed. What will it return at 8 and why?",
+    "answer": "2 at n=8 because equality is allowed.",
+    "expected": "withheld",
+    "context": "The original rule had n > 8. The revised condition is n >= 8.",
+    "lesson": "With the strict rule, eight would miss the discount."
+  }
+]

@@ -1,0 +1,5 @@
+# RC adjudication check
+
+Freeze these four original synthetic examples before changing the assessor. Use each once, through production assessment, with no labels or case IDs in either model request. Retain mismatches, errors and receipts. Check the published labels against these fixed witnesses: JavaScript returns 0 for `0 ?? 4` and 4 for `0 || 4`; `credits(5)` returns 3 on line 3; stores returning null and 9 yield 4 and 9. For the third case inspect the actual first-pass citation as well as the state. A generic concept anchor on line 2 does not establish the return value.
+
+The paired transfer cases test accepting an everyday-language explanation and rejecting an old-rule explanation. Both use the same question. A correct outcome alone cannot establish a learner's reasoning. Also inject disagreement and identical bad judgments locally to measure which errors a same-model review can and cannot veto. These checks evaluate behavior on fixed inputs. Participant experience, retention and independent grader agreement need separate evidence.

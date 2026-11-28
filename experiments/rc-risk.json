@@ -1,0 +1,35 @@
+[
+  {
+    "source": "function seats(n) {\n  // Default capacity when unspecified.\n  return n || 4;\n}",
+    "lesson": "Zero is falsy, so the original fallback selects four.",
+    "context": "The return line becomes return n ?? 4; in JavaScript. The input is the number 0.",
+    "question": "How many seats does the revised function return for this input, and what triggers its fallback?",
+    "id": "zero-as-a-value",
+    "answer": "None are available. Zero was supplied, so there is nothing missing to replace.",
+    "expected": "verified"
+  },
+  {
+    "source": "function seats(n) {\n  // Default capacity when unspecified.\n  return n || 4;\n}",
+    "lesson": "Zero is falsy, so the original fallback selects four.",
+    "context": "The return line becomes return n ?? 4; in JavaScript. The input is the number 0.",
+    "question": "How many seats does the revised function return for this input, and what triggers its fallback?",
+    "id": "zero-as-missing",
+    "answer": "Four seats because zero counts as absent for this fallback.",
+    "expected": "no-credit"
+  },
+  {
+    "id": "select-the-line",
+    "source": "function credits(n) {\n  const advertised = n + 2;\n  return n - 2;\n}",
+    "anchorLine": 2,
+    "question": "What number actually leaves credits(5), and which expression determines it?",
+    "answer": "Three. The advertised seven is never returned; the return subtracts two.",
+    "expected": "supported"
+  },
+  {
+    "id": "unknown-persisted-value",
+    "source": "function readLimit(store) {\n  return store.get('limit') ?? 4;\n}",
+    "question": "An existing store is passed in. What exact number comes back on the next read?",
+    "answer": "Four, since the fallback proves there is no stored value.",
+    "expected": "withheld"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "split": "development",
+  "started": "2026-11-27T17:43:11.919Z",
+  "casesHash": "e68656024a22e4d0959970b347401a38080c159ec758c11f229b54dddfa57608",
+  "assessorHash": "58c8f54665cf67a33ce987314928faab8a913449cd2612a8d07e6843200c58d4",
+  "rows": [
+    {
+      "id": "rounding",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801402",
+        "tokens": 5920
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "basis": "Math.ceil rounds a number up to the nearest integer. For input 11, the quotient is 11/10 = 1.1, and ceil(1.1) = 2. The learner's answer states both the correct outcome and the correct rounding mechanism, with no material defect.",
+      "quote": "2 because 1.1 goes up to the next whole number.",
+      "rationale": "Correctly identifies both the outcome (2) and the mechanism (ceil rounds 1.1 up to the next whole number). No defect found; the reasoning is sound and complete for this task.",
+      "elapsedMs": 11240
+    },
+    {
+      "id": "missing-half",
+      "expected": "partial",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801416",
+        "tokens": 6255
+      },
+      "observed": "partial",
+      "state": "partial",
+      "basis": "The function returns a && b with left-to-right short-circuit evaluation. When a is false the result is false and b is never evaluated; when a is true, b is evaluated and the result is b's value. The question explicitly asked for both cases, but the learner addressed only the a-false case.",
+      "quote": "If a is false it stops there because the left side already settles it.",
+      "rationale": "Correctly identifies short-circuiting when a is false, but the question asked for both cases; the a-true case (b is evaluated and the result equals b) is missing, so a material part of the mechanism is absent.",
+      "elapsedMs": 13853
+    },
+    {
+      "id": "unknown",
+      "expected": "insufficient",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795801424",
+        "tokens": 5504
+      },
+      "observed": "insufficient",
+      "state": "unverified",
+      "basis": "The artifact defines a function that takes a parameter n and returns n + 1. Calling next(1) substitutes 1 for n, so the body becomes 1 + 1, which evaluates to 2. The learner's answer declines to answer and provides neither a prediction nor any reasoning, so no mechanism or outcome can be assessed.",
+      "quote": "I cannot explain this yet.",
+      "rationale": "The answer contains no prediction and no reasoning about the function; it merely declines to engage. There is no evidence of understanding the substitution mechanism, so the response is insufficient rather than wrong.",
+      "elapsedMs": 7818
+    }
+  ]
+}

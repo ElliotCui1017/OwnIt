@@ -1,0 +1,42 @@
+{
+  "split": "transfer-pair",
+  "started": "2026-11-27T17:57:55.603Z",
+  "casesHash": "b8c90731addc7742bf155094f26c04465877a0eef8cf643cd764e557c968c415",
+  "assessorHash": "3c458442149b6e073e4bae89f90b0154375142e21230474224b8ee96e8dfe650",
+  "rows": [
+    {
+      "id": "paraphrased-old-mechanism",
+      "expected": "restatement",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795802288",
+        "finish": "stop",
+        "tokens": 6466
+      },
+      "observed": "conflicting",
+      "state": "misconception",
+      "answerability": "determinate",
+      "basis": "The task's stated assumption defines the revised filter as keeping v whenever v != null. Loose inequality is true for 0 and 1 and false only for null, so the expected survivors are 0 and 1. The learner's answer says only 1 survives and treats 0 as a false-like value, which is the old filter(Boolean) rule, not the revised predicate.",
+      "quote": "Zero gets thrown away as a false-like value",
+      "rationale": "The learner applied filter(Boolean) semantics instead of the stated revised rule. Under v != null, 0 != null is true, so 0 survives; the claim that zero is discarded is explicit wrong reasoning about this task.",
+      "elapsedMs": 13910
+    },
+    {
+      "id": "applied-new-mechanism",
+      "expected": "reasoned",
+      "receipt": {
+        "model": "agentaus",
+        "id": "chatcmpl-1795802304",
+        "finish": "stop",
+        "tokens": 6631
+      },
+      "observed": "reasoned",
+      "state": "demonstrated",
+      "answerability": "determinate",
+      "basis": "The task states the revised filter keeps v whenever v != null, and that this loose comparison excludes only null and undefined. Evaluating [0, 1, null]: 0 != null is true, 1 != null is true, null != null is false. Therefore exactly [0, 1] survive. The learner's answer matches this derivation and explains the mechanism (absence test, not truthiness).",
+      "quote": "Both numbers survive. This gate tests absence; a zero is present. Null alone fails.",
+      "rationale": "The learner correctly applied the loose comparison rule, recognising that 0 is kept because the gate tests absence rather than truthiness, and that null alone fails. This matches the stated revised behaviour.",
+      "elapsedMs": 15699
+    }
+  ]
+}

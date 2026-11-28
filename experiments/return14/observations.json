@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "simulatedIntervalDays": 3,
+  "calls": [
+    {
+      "status": "returned",
+      "kind": "grade",
+      "inputCharacters": 1723,
+      "model": "agentaus",
+      "id": "chatcmpl-1795880056",
+      "finish": "stop",
+      "tokens": 7060,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The rule is fully specified: promise if usable − promised ≥ requested, with equality sufficient. The learner's cases are determinate: 18 − 11 = 7 ≥ 6 so the request is promised; 18 − 13 = 5 < 6 so it is declined. Both decisions follow the stated rule with correct arithmetic and a clear comparison, and the learner changed one relevant fact (promised units) while holding stock and request constant.",
+        "change": "The boundary changes from 'at least' (equality sufficient) to 'strictly greater' (equality fails), so a balance exactly equal to the request now requires a decline instead of a promise.",
+        "lesson": "With 20 usable kits and 14 already promised, the available balance is 20 − 14 = 6. A request for 6 is promised because the rule accepts 'at least', so 6 ≥ 6 holds. The equality boundary is decisive: if the rule required strictly more than the request, the same balance of 6 would fail and the request would be declined.",
+        "quote": "Case B: Keep stock and request the same, but 13 kits are already promised. Only 5 remain, less than 6, so I must decline.",
+        "rationale": "Both cases apply the rule correctly: 18−11=7≥6 promises; 18−13=5<6 declines. The learner changed the promised count while holding stock and request constant, correctly tracing the balance and comparison. No material omission; the mechanism and equality boundary are properly applied.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 1,
+        "transferContext": "The rule is changed: a field kit can be promised only if usable stock minus units already promised is strictly greater than the requested quantity; equality is no longer sufficient. Usable stock is 20, units already promised is 14, and the request is for 6. The pickup desk is still recorded after deciding.",
+        "transferQuestion": "Under the changed rule, with 20 usable kits, 14 already promised and a request for 6, what do you decide and why? Trace the available balance and the comparison, and state whether the equality boundary now changes the outcome."
+      },
+      "elapsedMs": 14827
+    },
+    {
+      "status": "returned",
+      "kind": "review",
+      "inputCharacters": 3992,
+      "model": "agentaus",
+      "id": "chatcmpl-1795880062",
+      "finish": "stop",
+      "tokens": 6244,
+      "response": {
+        "answerSpan": 1,
+        "basis": "Both cases apply the controlling rule from line 1: available balance = usable stock minus already promised. Case A: 18 − 11 = 7 ≥ 6, so the request is promised. Case B: 18 − 13 = 5 < 6, so it is declined. Each case states a concrete outcome and traces the deciding fact (the remaining balance versus the requested quantity), with one relevant fact changed (promised units) while stock and request stay the same. This is a genuine new application, not a repeat of the prior 10 − 7 = 3 equality example.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 1
+      },
+      "elapsedMs": 6600
+    }
+  ],
+  "result": {
+    "status": "Independent delayed application",
+    "at": "2026-11-28T15:34:23.004Z",
+    "baselineAt": "2026-11-25T15:34:01.135Z",
+    "gapMs": 259200122
+  },
+  "answer": "Case A: There are 18 usable kits and 11 already promised, so 7 remain. A request for 6 fits and I can promise it. Case B: Keep stock and request the same, but 13 kits are already promised. Only 5 remain, less than 6, so I must decline.",
+  "verified": true
+}

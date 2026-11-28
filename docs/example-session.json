@@ -1,0 +1,117 @@
+{
+  "type": "REAL_API_SYNTHETIC_LEARNER",
+  "at": "2026-11-27T16:48:27.841Z",
+  "receipts": [
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795798112",
+      "tokens": 5027
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795798124",
+      "tokens": 6126
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795798152",
+      "tokens": 7946
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795798159",
+      "tokens": 5059
+    },
+    {
+      "model": "agentaus",
+      "id": "chatcmpl-1795798174",
+      "tokens": 6652
+    }
+  ],
+  "session": {
+    "name": "quote-cache.js (synthetic demo)",
+    "goal": "Maintain this code safely",
+    "source": "// Cache a shipping quote for a short window.\nexport function quoteReader(fetchQuote, ttlMs) {\n  const cache = new Map();\n\n  return async function read(zone, now) {\n    const entry = cache.get(zone);\n    if (entry && now < entry.expiresAt) {\n      return entry.price;\n    }\n\n    const price = await fetchQuote(zone);\n    cache.set(zone, { price, expiresAt: now + ttlMs });\n    return price;\n  };\n}",
+    "summary": "This artifact is a small caching wrapper around an asynchronous quote-fetching function. It stores each zone's quote with an expiry time and returns the cached price if it is still valid, otherwise it fetches a fresh quote and updates the cache.",
+    "concepts": [
+      {
+        "title": "Cache hit condition",
+        "sourceQuote": "if (entry && now < entry.expiresAt) {",
+        "why": "The correctness of the cache depends on correctly checking both that an entry exists and that it has not expired.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "Why does the condition require both `entry` and `now < entry.expiresAt`? What could go wrong if only the expiry check were used?",
+        "history": [
+          {
+            "task": {
+              "kind": "Explain",
+              "context": "",
+              "question": "Why does the condition require both `entry` and `now < entry.expiresAt`? What could go wrong if only the expiry check were used?"
+            },
+            "answer": "An existing entry is always reused, even at or after its expiry. Looking up the zone is the only condition.",
+            "state": "misconception",
+            "quote": "An existing entry is always reused, even at or after its expiry.",
+            "rationale": "The learner claims entries are reused even after expiry, which contradicts the expiry check's purpose, and omits that `entry` guards against dereferencing `expiresAt` on an undefined cache miss. This is an explicit incorrect claim, so misconception.",
+            "lesson": "Worked example: first call read(\"A\", 100) with ttlMs=50: cache.get returns undefined, so `entry && ...` short-circuits to false; fetchQuote runs and cache stores {price, expiresAt:150}. Second call read(\"A\", 160): entry exists but 160 < 150 is false, so refetch. If only the expiry check were used, the first call would throw TypeError reading expiresAt of undefined.",
+            "transferContext": "The cache stores entries with a price and expiresAt. The original guard `entry && now < entry.expiresAt` short-circuits so a missing entry is handled safely. Suppose the guard is reordered to `now < entry.expiresAt && entry`. On a cache miss, cache.get returns undefined. Rule: accessing a property of undefined throws a TypeError, and && evaluates left to right, stopping at the first false.",
+            "transferQuestion": "With the reordered guard, trace read(\"B\", 200) on a cold cache (no entry for \"B\"). What happens at the first operation, and why? Give the concrete decision and causal reasoning.",
+            "at": "2026-11-27T16:48:45.356Z"
+          },
+          {
+            "task": {
+              "kind": "Transfer",
+              "context": "The cache stores entries with a price and expiresAt. The original guard `entry && now < entry.expiresAt` short-circuits so a missing entry is handled safely. Suppose the guard is reordered to `now < entry.expiresAt && entry`. On a cache miss, cache.get returns undefined. Rule: accessing a property of undefined throws a TypeError, and && evaluates left to right, stopping at the first false.",
+              "question": "With the reordered guard, trace read(\"B\", 200) on a cold cache (no entry for \"B\"). What happens at the first operation, and why? Give the concrete decision and causal reasoning."
+            },
+            "answer": "On a cold cache, cache.get(\"B\") returns undefined, so entry is undefined. The reordered guard `now < entry.expiresAt && entry` evaluates left to right: the first operand `now < entry.expiresAt` dereferences `entry` by accessing `.expiresAt` on undefined. Property access on undefined throws a TypeError (e.g. \"Cannot read property 'expiresAt' of undefined\"). Because the exception occurs while evaluating the first operand, the `&&` operator never reaches its second operand, so short-circuiting cannot help. The concrete decision: the call throws a TypeError immediately at the guard, and the fetchQuote fallback is never reached. The original guard `entry && now < entry.expiresAt` was safe precisely because it tested `entry` first, so the reordering introduces a crash on any cache miss.",
+            "state": "demonstrated",
+            "quote": "the call throws a TypeError immediately at the guard, and the fetchQuote fallback is never reached",
+            "rationale": "The learner correctly traces the reordered guard: on a cold cache entry is undefined, the first operand dereferences entry.expiresAt and throws a TypeError, short-circuiting never engages, and fetchQuote is never reached. This is a complete causal explanation of the cache hit condition and the reordering's consequence.",
+            "lesson": "Consider an entry cached at now = 100 with ttlMs = 100, so expiresAt = 200. A later call read('A', 200) evaluates now < entry.expiresAt as 200 < 200, which is false, so the guard fails and fetchQuote('A') runs, refreshing the entry with expiresAt = 300. The boundary condition is that an entry is valid only while now is strictly less than expiresAt; at the exact expiry instant it is treated as expired.",
+            "transferContext": "The cache stores entries with price and expiresAt. The original guard `entry && now < entry.expiresAt` treats an entry as valid only while now is strictly before expiresAt. Suppose the guard is changed to `entry && now <= entry.expiresAt`, so an entry whose expiresAt equals now is still considered a hit. Rule: `<=` is true when the two values are equal, and a cache hit returns entry.price without calling fetchQuote.",
+            "transferQuestion": "An entry for zone 'C' was cached at now = 100 with ttlMs = 100, so expiresAt = 200. Trace read('C', 200) under the changed guard. What is the concrete decision — is fetchQuote called, and what price is returned — and why? Give the causal reasoning.",
+            "at": "2026-11-27T16:49:35.140Z"
+          }
+        ]
+      },
+      {
+        "title": "Expiry timestamp calculation",
+        "sourceQuote": "cache.set(zone, { price, expiresAt: now + ttlMs });",
+        "why": "The expiry time is computed from the `now` value at fetch time; using a stale or inconsistent `now` would make the cache invalid or overly long-lived.",
+        "importance": "core",
+        "requires": [
+          0
+        ],
+        "taskType": "Predict",
+        "question": "If `now` is provided by the caller and is not monotonic (e.g., it goes backwards), what effect would that have on the `expiresAt` values and on subsequent cache hits?",
+        "history": []
+      },
+      {
+        "title": "Asynchronous fetch and cache update",
+        "sourceQuote": "const price = await fetchQuote(zone);\n    cache.set(zone, { price, expiresAt: now + ttlMs });",
+        "why": "The cache is updated only after the fetch resolves; understanding this ordering is essential to avoid race conditions or stale reads when multiple calls occur.",
+        "importance": "supporting",
+        "requires": [
+          0,
+          1
+        ],
+        "taskType": "Apply",
+        "question": "If two concurrent calls for the same zone both miss the cache, what sequence of events occurs, and how could you modify the code to prevent duplicate fetches?",
+        "history": []
+      }
+    ],
+    "revision": 3,
+    "created": "2026-11-27T16:48:32.672Z",
+    "id": "3598922f-f1fe-4cda-b4c2-11ee1630add2"
+  },
+  "phase": "complete",
+  "index": 0,
+  "recallCheck": {
+    "input": "Verbatim previous worked lesson",
+    "state": "unverified",
+    "rationale": "The learner answered the prior question about the original guard, not the transfer task. They traced read(\"A\", ...) with `entry && ...` and never evaluated the reordered `now < entry.expiresAt && entry` guard or traced read(\"B\", 200) on a cold cache. No explicit incorrect claim, but the reasoning is irrelevant to the asked task, so the transfer concept is unverified."
+  },
+  "transferAnswer": "On a cold cache, cache.get(\"B\") returns undefined, so entry is undefined. The reordered guard `now < entry.expiresAt && entry` evaluates left to right: the first operand `now < entry.expiresAt` dereferences `entry` by accessing `.expiresAt` on undefined. Property access on undefined throws a TypeError (e.g. \"Cannot read property 'expiresAt' of undefined\"). Because the exception occurs while evaluating the first operand, the `&&` operator never reaches its second operand, so short-circuiting cannot help. The concrete decision: the call throws a TypeError immediately at the guard, and the fetchQuote fallback is never reached. The original guard `entry && now < entry.expiresAt` was safe precisely because it tested `entry` first, so the reordering introduces a crash on any cache miss.",
+  "passed": true
+}

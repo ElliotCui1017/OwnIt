@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try OwnIt's three-minute interactive demo. Decide what to learn, get help, and see what evidence survives a change.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>OwnIt · The three-minute demo</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #182c23;
+  --quiet: #496256;
+  --ground: #f1f4ea;
+  --panel: #fcfdf8;
+  --line: #cbd6c7;
+  --green: #224d37;
+  --lime: #dff1c4;
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: var(--green); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+button, summary { cursor: pointer; }
+button { font: inherit; font-weight: 650; color: inherit; }
+:focus-visible { outline: 3px solid #2e7650; outline-offset: 4px; }
+.shell { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 2; background: white; padding: .5rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.masthead { background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { min-height: 4rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.bar a { font-weight: 650; }
+.brand { display: flex; align-items: center; gap: .45rem; font-size: 1.4rem; text-decoration: none; letter-spacing: -.06em; }
+.brand svg { width: 1.9rem; height: auto; }
+.brand span { margin-left: -.43rem; color: #548448; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: end; gap: 2rem; padding-block: 2.65rem 1.9rem; }
+.eyebrow { margin: 0 0 .5rem; color: var(--green); font-weight: 750; font-size: .875rem; letter-spacing: .07em; text-transform: uppercase; }
+h1, h2, h3, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(2.55rem, 6.8vw, 5rem); font-weight: 760; letter-spacing: -.075em; line-height: .98; margin-bottom: .9rem; }
+h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: -.045em; line-height: 1.1; }
+h3 { font-size: 1.1rem; line-height: 1.3; }
+.intro p:not(.eyebrow) { max-width: 36rem; color: var(--quiet); }
+.mode { background: #e4eddd; padding: 1.05rem 1.25rem; border-left: 3px solid #527653; border-radius: 0 .4rem .4rem 0; }
+.mode p { margin: .25rem 0 0; }
+.exercise { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; box-shadow: 0 12px 34px #283d2112; }
+#steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; border-bottom: 1px solid var(--line); padding: .65rem; }
+button { padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .42rem; background: var(--panel); }
+button:hover { border-color: var(--green); background: #ecf2e5; }
+button:disabled { cursor: default; }
+#steps button[aria-current="step"], .primary { background: var(--green); color: #fff; border-color: var(--green); }
+.primary:hover { background: #173d2a; }
+#lesson { padding: clamp(1rem, 3vw, 2rem); }
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: clamp(1rem, 3.2vw, 2.6rem); }
+.decision, .result { border: 1px solid var(--line); border-radius: .55rem; padding: .9rem 1rem; background: #f4f7ef; }
+.result { margin-top: 1rem; }
+.result.good { background: var(--lime); border-color: #a5c484; }
+.decision p:last-child, .result p:last-child { margin-bottom: 0; }
+.pairs { display: grid; gap: .65rem; }
+.option { display: block; width: 100%; text-align: left; }
+.option[aria-pressed="true"] { background: #e1ebd9; border-color: #527653; }
+.actions { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; margin-top: 1.05rem; }
+.note, .muted { color: var(--quiet); }
+.note { font-size: .875rem; }
+details { padding-top: .65rem; margin-top: .65rem; border-top: 1px solid var(--line); }
+summary { color: var(--green); font-weight: 650; }
+details > :not(summary) { margin-top: .5rem; }
+blockquote { margin-inline: 0; border-left: 3px solid #89a28a; color: #314e3c; padding-left: .8rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+.workshop-facts table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0 .85rem; }
+.workshop-facts caption { text-align: left; color: var(--quiet); padding-block: .3rem; }
+.workshop-facts th, .workshop-facts td { padding: .43rem .28rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.trial { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1rem, 5vw, 4rem); padding-block: 2.4rem; }
+code { overflow-wrap: anywhere; font-size: .88em; background: #e3eadc; padding: .1em .2em; }
+footer { padding-block: .75rem 1.2rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--quiet); }
+@media (max-width: 46rem) {
+  .shell { width: calc(100% - 1.5rem); }
+  .intro, .lesson-grid, .trial { grid-template-columns: 1fr; }
+  .intro { padding-top: 1.6rem; gap: .75rem; }
+  #steps { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#exercise">Skip to the exercise</a>
+  <header class="masthead">
+    <div class="shell bar"><a class="brand" href="#top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#173a2b"/><g fill="none" stroke="#bcf28a" stroke-width="2.6" stroke-linejoin="round"><path d="m8 16 12-7 12 7-12 7z"/><path d="m8 21 12 7 12-7M8 26l12 7 12-7"/></g></svg>OwnIt<span>.</span></a><a href="#trial">Try your own work</a></div>
+  </header>
+  <main class="shell" id="top">
+    <section class="intro" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Understanding Debt</p>
+        <h1 id="headline">Know enough to<br> make the call.</h1>
+        <p>AI can produce a recommendation in seconds. OwnIt helps you learn the part you need to stand behind, then keep that understanding when the work changes.</p>
+      </div>
+      <aside class="mode">
+        <strong>Three-minute interactive demo</strong>
+        <p>Fictional examples, preset choices and saved Agentaus replies. No live AI calls. Choices reset when you reload.</p>
+      </aside>
+    </section>
+    <section id="exercise" class="exercise" aria-label="Interactive exercise" tabindex="-1">
+      <nav id="steps" aria-label="Demo steps">
+        <button type="button" data-step="0">Choose a goal</button>
+        <button type="button" data-step="1">Get unstuck</button>
+        <button type="button" data-step="2">Adapt and stop</button>
+        <button type="button" data-step="3">Revisit the evidence</button>
+      </nav>
+      <div id="lesson"></div>
+      <noscript><p>Enable JavaScript to use the preset choices. This file runs locally in your browser.</p></noscript>
+    </section>
+    <section id="trial" class="trial">
+      <div>
+        <p class="eyebrow">Actual study</p>
+        <h2>Bring one decision you need to own.</h2>
+        <p>Open the OwnIt V1.8.1 source folder with Node.js 24 or later and run <code>npm start</code>. For live learning, copy <code>.env.example</code> to <code>.env</code>, set <code>AGENTAUS_API_KEY</code> there and restart. Open <code>http://127.0.0.1:4328/?import=1</code>. Review the exact material before approving each send.</p>
+        <a id="repository" hidden>Open the source repository</a>
+      </div>
+      <div>
+        <h3>Share what happened</h3>
+        <p>Keep a private note during the first visit and return to it after your next relevant decision. Share only the summary you choose with the person who invited you.</p>
+        <button type="button" id="feedback">Download feedback prompts</button>
+      </div>
+    </section>
+    <footer>OwnIt V1.8.1 · Static companion</footer>
+  </main>
+  <script type="application/json" id="recordings">{"brief":"\u003cdiv class=\"workshop-facts\">\u003ctable>\u003ccaption>Original weekly estimates\u003c/caption>\n    \u003cthead>\u003ctr>\u003cth scope=\"col\">Workshop\u003c/th>\u003cth scope=\"col\">Buyers\u003c/th>\u003cth scope=\"col\">Per seat after materials\u003c/th>\u003cth scope=\"col\">Setup once\u003c/th>\u003c/tr>\u003c/thead>\n    \u003ctbody>\u003ctr>\u003cth scope=\"row\">Print\u003c/th>\u003ctd>12\u003c/td>\u003ctd>$8\u003c/td>\u003ctd>$24\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Clay\u003c/th>\u003ctd>8\u003c/td>\u003ctd>$14\u003c/td>\u003ctd>$32\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n    \u003cp>The room holds 12. Each buyer takes one seat. Pick one workshop or run neither for $0. Compare what remains after setup. Ignore other costs for this pilot.\u003c/p>\n    \u003cdetails>\u003csummary>Read the original brief\u003c/summary>\u003cpre class=\"anchor\">North Quay Studio · fictional pilot decision\nChoose one of two workshops for next week, or run neither for a contribution of $0.\nConfirmed demand: Print 12 seats, Clay 8 seats. Each attendee buys one seat.\nPer seat after materials: Print contributes $8, Clay contributes $14.\nWeekly setup: Print costs $24 and Clay costs $32, paid once only for the chosen workshop.\nThe room holds 12 people. Sell the smaller of confirmed demand and available places.\nAim: choose the highest weekly contribution after setup. Ignore all other costs for this pilot.\nA coordinator can prepare the booking sheet. Check its seat total against demand and the room limit.\u003c/pre>\u003c/details>\u003c/div>","tutor":"Suppose a stall sells cakes: each cake gives $5 after ingredients, and the stall costs $15 to set up. If you sell 4 cakes, contribution is 4 × $5 = $20, then minus setup $15 leaves $5. Selling more cakes raises contribution, but setup is a fixed cost you pay once, so the best choice depends on both the per-seat amount and the setup cost, not just the number sold.","firstAnswer":"Print has twelve buyers while Clay has eight, so I picked the fuller class.","transferAnswer":"With overflow, Print can serve all 18 buyers rather than just 12. It leaves 18 times 8 minus 24, or 120 dollars. Clay still leaves 8 times 14 minus 32, or 80. Print now leaves more.","transferReview":"The learner correctly identified that overflow raises Print's sellable seats to 18, recomputed both nets (120 vs 80), and concluded Print wins. The mechanism is correct and the requested application is complete.","revision":[{"action":"carry","newQuote":"A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.","oldQuote":"A batch may be released only if two different reviewers have signed it. Duplicate signatures by one reviewer count once.","oldAnswer":"Release the batch. A signed twice but contributes only one reviewer, and B contributes a second distinct reviewer. That meets the two-person requirement."},{"action":"recheck","newQuote":"A failed scan goes to the retry tray only on the second failure. After the first failure, keep it at the scanner.","oldQuote":"A failed scan goes to the retry tray immediately.","oldAnswer":"Move the item to the retry tray as soon as its scan fails. The failure itself triggers that move, so the operator does not wait for another scan."}],"suspendedAction":"study","feedback":"OwnIt trial notes\n=================\nKeep this file private. Share selected observations with the person who invited you.\nLeave out the source itself, names, credentials and other private details.\n\nWhich path did you use? [Static demo / Local trial / Both]\nHow long did it take to reach a useful decision? If you stopped earlier, where and why?\n\nFirst visit\n-----------\nWhat were you responsible for? What could you not explain or decide beforehand?\nWhat did the app suggest learning? Was any important decision missed?\nWhat help did you use? Where did it change your reasoning, if at all?\nWhat happened in a changed case without help on that case? Say if you used outside help.\nWhich operation took effort you did not expect? Which label or judgment was unclear?\nWhat made you stop or continue?\n\nLater visit\n-----------\nWhat new work or change brought you back, and how long after the first visit?\nWhich original answer or rule could you find? Did it save you from repeating any work?\nDid previously supported reasoning fail to apply? What needed a fresh check?\nIf you did not return, what made it unnecessary or impractical?\n"}</script>
+  <script>"use strict";
+// A stopping rule for this goal and decision. Evidence remains attached to its original task.
+const targets = { explain: "Explain the decision in its original setting", adapt: "Reason through a changed situation" };
+function targetOf(node) {
+  return node.targetChoice ?? node.plan?.target ?? (node.plan?.treatment === "essential" ? "adapt" : "explain");
+}
+function goalEvidence(node, goal) {
+  const eligible = node.history.filter(h => (!goal || !h.goal || h.goal === goal) && !h.dispute && !["unconfirmed", "unscorable"].includes(h.signal));
+  const last = eligible.findLast(h => !h.coached) ?? eligible.at(-1);
+  const supported = last?.signal === "reasoned" && !last.coached && ["supported","demonstrated"].includes(last.state);
+  const transfer = supported && last.task.kind === "Transfer" && last.state === "demonstrated" && (Boolean(last.task.key) || eligible.length > 1);
+  const state = !last ? "unverified" : last.coached && last.signal === "reasoned" ? "assisted" :
+    last.state === "demonstrated" && !transfer ? "supported" : last.state;
+  return { state, last, transfer, met: Boolean(targetOf(node) === "adapt" ? transfer : supported) };
+}
+
+const data = JSON.parse(document.querySelector("#recordings").textContent);
+const lesson = document.querySelector("#lesson");
+const tabs = [...document.querySelectorAll("[data-step]")];
+const state = { step: 0, goal: "choose", practice: null, practiceHint: false, adaptHint: false,
+  attempt: null, fresh: false, suspended: false };
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[character]);
+const quote = value => "<blockquote>" + escapeHtml(value) + "</blockquote>";
+const details = (title, body, assistance = false) =>
+  `<details ${assistance ? "data-assistance" : ""}><summary>${title}</summary>${body}</details>`;
+const button = (id, label, className = "") => `<button type="button" id="${id}" class="${className}">${label}</button>`;
+const next = label => button("next", label, "primary");
+const heading = (label, title, text) => `<p class="eyebrow">${label}</p><h2 id="step-title" tabindex="-1">${title}</h2><p>${text}</p>`;
+const layout = (main, side) => `<div class="lesson-grid"><div>${main}</div><div>${side}</div></div>`;
+const choice = (group, value, selected, text, locked = false) =>
+  `<button type="button" class="option" data-${group}="${value}" aria-pressed="${selected === value}" ${locked ? "disabled" : ""}>${text}</button>`;
+const result = (text, good = false) => `<div id="result" role="status" tabindex="-1" class="result ${good ? "good" : ""}">${text}</div>`;
+
+function goalPage() {
+  const selecting = state.goal === "choose";
+  return layout(
+    heading("North Quay Studio", "What are you responsible for?",
+      "The studio has one room and two workshops. Choose a role to see what is worth learning from the same brief.") +
+    '<div class="pairs" aria-label="Your goal">' +
+    choice("goal", "choose", state.goal, "Decide which workshop to run") +
+    choice("goal", "book", state.goal, "Check the booking sheet") +
+    '</div><div id="result" class="result" tabindex="-1" role="status">' +
+    (selecting
+      ? "<strong>Learn the trade-off.</strong> Explain what each workshop leaves after setup and how room capacity could change the result. A coordinator can prepare the booking sheet."
+      : "<strong>Learn the booking limit.</strong> Check each seat total against both demand and available places. Leave the choice of workshop to the person responsible for it.") +
+    '</div><div class="actions">' + next(selecting ? "Try the workshop decision" : "Continue as workshop lead") + "</div>",
+    data.brief + '<p class="note">Goal switch: preset illustration. The remaining exercise follows the workshop lead.</p>',
+  );
+}
+
+function practicePage() {
+  const attempt = state.practice;
+  return layout(
+    heading("Original room · 12 places", "Which workshop leaves more?",
+      "You can open a short worked example before choosing. The same task will then count as practice with help.") +
+    '<div class="pairs">' +
+    choice("practice", "print", attempt?.pick, "Print, because more people will buy seats", attempt) +
+    choice("practice", "clay", attempt?.pick, "Clay, because $80 after setup exceeds Print’s $72", attempt) +
+    "</div>" +
+    (attempt ? result(`<strong>${attempt.pick === "clay" ? "That reasoning fits the brief." : "Buyer count alone misses the costs."}</strong> Print leaves $72 and Clay leaves $80. ${attempt.helped ? "This attempt used in-demo help." : "This attempt had no in-demo hint."} This is still the original room.`, attempt.pick === "clay") : "") +
+    '<div class="actions">' + next("Try the changed room") + "</div>",
+    `<div class="decision">
+      <h3>How is setup counted?</h3>
+      <details data-assistance ${state.practiceHint ? "open" : ""}>
+        <summary>Open a worked example</summary>
+        <p class="note">Saved Agentaus tutor reply from a separate rerun</p>
+        ${quote(data.tutor)}
+      </details>
+      ${details("Read the recorded first attempt", '<p class="note">Scripted learner, earlier workshop run</p>' + quote(data.firstAnswer), true)}
+    </div>` + details("Review the original brief and numbers", data.brief),
+  );
+}
+
+function adaptPage() {
+  const attempt = state.attempt;
+  const correct = state.fresh ? "clay" : "print";
+  const met = attempt && goalEvidence({
+    targetChoice: "adapt",
+    history: [{ coached: attempt.helped, signal: attempt.pick === correct ? "reasoned" : "prediction_mismatch",
+      state: "demonstrated", task: { kind: "Transfer", key: "preset-room" } }],
+  }).met;
+  const feedback = attempt ? result(
+    met ? "<strong>You can stop for this demo goal.</strong> You chose the supported reasoning on a changed task without opening its hint."
+      : attempt.pick !== correct ? "<strong>Keep this decision open.</strong> Compare seats that can actually be sold, then subtract each setup cost once."
+      : "<strong>Correct practice with help.</strong> Try a fresh case before stopping for an independent goal.", met) : "";
+  return layout(
+    heading(state.fresh ? "Fresh case · preset" : "Changed room · preset",
+      state.fresh ? "The extra seats are available, but demand fell." : "Only Print can use overflow.",
+      state.fresh ? "The offer of eight extra places still stands. Print now has 11 confirmed buyers. Clay’s demand, rates and setup are unchanged."
+        : "Print now has 18 confirmed buyers and can use eight free extra places. Clay’s demand, rates and setup are unchanged.") +
+    '<div class="pairs">' +
+    choice("adapt", "print", attempt?.pick, state.fresh
+      ? "Print, because its 20 available places can all earn revenue"
+      : "Print, because serving 18 buyers leaves $120 versus Clay’s $80", attempt) +
+    choice("adapt", "clay", attempt?.pick, state.fresh
+      ? "Clay, because Print can sell only 11 seats and leaves $64 versus $80"
+      : "Clay, because the original room still limits Print to 12 sales", attempt) +
+    "</div>" + feedback +
+    '<div class="actions">' + (attempt && !met && !state.fresh ? button("fresh", "Try a fresh case", "primary") : "") +
+    next("See what carries forward") + "</div>",
+    `<div class="decision"><h3>What would count as enough?</h3>
+      <p>Connect the changed constraint to a choice without help on that task. A preset choice here only demonstrates how OwnIt records this distinction.</p>
+      <details data-assistance ${state.adaptHint ? "open" : ""}><summary>Show the calculation method</summary><p>Use the smaller of buyers and places for each workshop. Multiply by contribution per seat, then subtract setup once.</p></details>
+      ${details("Read the recorded changed-room attempt", '<p class="note">Scripted learner and saved Agentaus review on the 18-buyer task</p>' +
+        quote(data.transferAnswer) + quote(data.transferReview), !state.fresh)}
+    </div>` + details("Review the original rates and setup", data.brief),
+  );
+}
+
+function revisionPage() {
+  const [release, retry] = data.revision;
+  const action = state.suspended ? data.suspendedAction : release.action;
+  return layout(
+    heading("Desk A · a separate fictional case", "What has to be learned again?",
+      "A revised operating rule changes when a failed scan goes to the retry tray. The rule for releasing a batch stays the same.") +
+    `<div class="pairs"><article class="decision"><h3>Release · ${action === "carry" ? "earlier evidence still applies" : "needs a new check"}</h3>
+      <p>${escapeHtml(release.newQuote)}</p>
+      ${details("Original answer remains available", quote(release.oldAnswer))}
+    </article><article class="decision"><h3>Retry · recheck after revision</h3>
+      <p>${escapeHtml(retry.newQuote)}</p>
+      ${details("Earlier rule and answer", quote(retry.oldQuote) + quote(retry.oldAnswer))}
+    </article></div>`,
+    `<div class="decision"><h3>Reusing evidence is reversible</h3>
+      <p>Set aside the release answer to see its effect. The original stays readable while its support is withdrawn from the revision.</p>
+      <div class="actions">${button("dispute", state.suspended ? "Restore the source answer" : "Set aside the source answer")}</div>
+      ${result(state.suspended ? "Reused support withdrawn. Release and retry need attention." : "Only the changed retry decision needs a fresh check.", !state.suspended)}
+      <p class="note">Saved comparison and preset dispute. Both outcomes use OwnIt’s evidence rules.</p>
+    </div><div class="actions"><a href="#trial">Try this on your own work</a></div>`,
+  );
+}
+
+const pages = [goalPage, practicePage, adaptPage, revisionPage];
+function render(focus) {
+  for (const tab of tabs) {
+    if (Number(tab.dataset.step) === state.step) tab.setAttribute("aria-current", "step");
+    else tab.removeAttribute("aria-current");
+  }
+  lesson.innerHTML = pages[state.step]();
+  if (focus) lesson.querySelector(focus)?.focus();
+}
+function go(step) {
+  state.step = step;
+  render("#step-title");
+}
+for (const tab of tabs) tab.onclick = () => go(Number(tab.dataset.step));
+lesson.addEventListener("toggle", event => {
+  if (event.target.matches("details[data-assistance]") && event.target.isConnected && event.target.open) {
+    if (state.step === 1) state.practiceHint = true;
+    if (state.step === 2) state.adaptHint = true;
+  }
+}, true);
+lesson.addEventListener("click", event => {
+  const control = event.target.closest("button");
+  if (!control) return;
+  const { goal, practice, adapt } = control.dataset;
+  if (goal) {
+    state.goal = goal;
+    render('[data-goal="' + goal + '"]');
+  } else if (practice || adapt) {
+    const openedHint = practice ? state.practiceHint : state.adaptHint;
+    const answer = { pick: practice ?? adapt, helped: openedHint || Boolean(lesson.querySelector("details[data-assistance][open]")) };
+    if (practice) state.practice = answer;
+    else state.attempt = answer;
+    render("#result");
+  } else if (control.id === "next") {
+    go(state.step + 1);
+  } else if (control.id === "fresh") {
+    state.fresh = true;
+    state.adaptHint = false;
+    state.attempt = null;
+    render("#step-title");
+  } else if (control.id === "dispute") {
+    state.suspended = !state.suspended;
+    render("#result");
+  }
+});
+document.querySelector("#feedback").onclick = () => {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([data.feedback], { type: "text/plain;charset=utf-8" }));
+  link.href = url;
+  link.download = "OwnIt-feedback.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const owner = location.hostname.match(/^([a-z\d-]+)\.github\.io$/i)?.[1];
+const project = location.pathname.split("/")[1];
+if (owner && /^[a-z\d][a-z\d_.-]*$/i.test(project)) {
+  const source = document.querySelector("#repository");
+  source.href = "https://github.com/" + owner + "/" + project;
+  source.hidden = false;
+}
+render();
+</script>
+</body>
+</html>

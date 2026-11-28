@@ -1,0 +1,120 @@
+{
+  "type": "REAL_AGENTAUS_SYNTHETIC_CASES",
+  "started": "2026-11-28T03:52:16.541Z",
+  "casesSha256": "f7d1cafe5219721cfdf0d589152584a4767948c60fc3edb32a40fe30fda6af8d",
+  "rows": [
+    {
+      "id": "ownit-restored-transfer",
+      "expected": "demonstrated",
+      "expectedOutcome": "match",
+      "task": {
+        "context": "The newer transfer has signal reasoned. The learner had set it aside while checking the source, then used Count this record again. That removes its dispute. The same older supported explanation is still in history.",
+        "question": "Which record drives the plan after that action? Explain why searching the history now leads to that record.",
+        "kind": "Transfer",
+        "predictionOptions": [
+          {
+            "value": "earlier",
+            "label": "Use the earlier explanation"
+          },
+          {
+            "value": "latest",
+            "label": "Use the newer transfer"
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837940",
+          "finish": "stop",
+          "tokens": 6207
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837956",
+          "finish": "stop",
+          "tokens": 6929
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "The task asks which history record drives the plan after the learner re-counts the newer transfer, removing its dispute. The code's currentState uses findLast over history, skipping records with dispute true or signals unscorable/unconfirmed. After re-counting, the newer transfer has signal reasoned and no dispute, so findLast returns it. The older supported explanation is earlier and not reached. The learner's answer states the newer result is back in use and reached first, matching the mechanism.",
+          "change": "The learner's answer omits the decisive mechanism: findLast scans from the end and skips disputed or unscorable/unconfirmed records. It asserts the outcome without showing why the search reaches the newer transfer first.",
+          "lesson": "When a record is re-counted, its dispute flag is removed, so findLast no longer skips it. For example, with history [older supported, newer reasoned], after re-counting the newer record, findLast starts at the end, sees the newer record is not disputed and has signal reasoned, and returns it immediately. The older record is never examined.",
+          "quote": "The learner put the newer result back into use. It is a settled result, so there is no reason to skip it and the search reaches it first.",
+          "rationale": "The learner correctly identifies the newer transfer as the driver and gives a plausible reason (settled, reached first), but does not explicitly state the findLast mechanism or the skip conditions. The reasoning is terse but unambiguously expresses the decisive rule as applied to these facts.",
+          "reference": "source",
+          "signal": "reasoned",
+          "sourceLine": 8,
+          "transferContext": "The history now contains three records in order: an older supported explanation, a newer reasoned transfer, and a newest reasoned transfer. The learner re-counts the newest transfer, removing its dispute. The older supported explanation remains. The currentState function uses findLast to scan history from the end, skipping any record with dispute true or signal unscorable/unconfirmed.",
+          "transferQuestion": "After re-counting the newest transfer, which record does currentState return, and why does findLast select it over the other two records? Trace the scan order and the skip conditions."
+        },
+        {
+          "answerSpan": 2,
+          "basis": "currentState finds the last history entry that is not disputed and not unscorable/unconfirmed (line 8). Removing the dispute makes the newer reasoned transfer eligible, and as the last such entry it is reached first, so it drives the plan.",
+          "evidence": "supports",
+          "quality": "sound",
+          "sourceLine": 8
+        }
+      ],
+      "record": {
+        "task": {
+          "context": "The newer transfer has signal reasoned. The learner had set it aside while checking the source, then used Count this record again. That removes its dispute. The same older supported explanation is still in history.",
+          "question": "Which record drives the plan after that action? Explain why searching the history now leads to that record.",
+          "kind": "Transfer",
+          "predictionOptions": [
+            {
+              "value": "earlier",
+              "label": "Use the earlier explanation"
+            },
+            {
+              "value": "latest",
+              "label": "Use the newer transfer"
+            }
+          ]
+        },
+        "answer": "The learner put the newer result back into use. It is a settled result, so there is no reason to skip it and the search reaches it first.",
+        "state": "demonstrated",
+        "rubric": "ownit-1.0-final",
+        "prediction": "Use the newer transfer",
+        "predictionCheck": {
+          "selected": "Use the newer transfer",
+          "expected": "Use the newer transfer",
+          "status": "match",
+          "witness": "The newer record has no dispute and its signal passes the filter. The backward search reaches it first."
+        },
+        "basisLine": 0,
+        "comparedLine": 8,
+        "comparedQuote": "  n.history.findLast((h) => !h.dispute && ![\"unscorable\", \"unconfirmed\"].includes(h.signal)),",
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner correctly identifies the newer transfer as the driver and gives a plausible reason (settled, reached first), but does not explicitly state the findLast mechanism or the skip conditions. The reasoning is terse but unambiguously expresses the decisive rule as applied to these facts.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 8,
+          "excerpt": "  n.history.findLast((h) => !h.dispute && ![\"unscorable\", \"unconfirmed\"].includes(h.signal)),",
+          "basis": "currentState finds the last history entry that is not disputed and not unscorable/unconfirmed (line 8). Removing the dispute makes the newer reasoned transfer eligible, and as the last such entry it is reached first, so it drives the plan.",
+          "quote": "It is a settled result, so there is no reason to skip it and the search reaches it first."
+        },
+        "goal": "Explain OwnIt's assessment decisions and safely maintain the evidence trail",
+        "basis": "The task asks which history record drives the plan after the learner re-counts the newer transfer, removing its dispute. The code's currentState uses findLast over history, skipping records with dispute true or signals unscorable/unconfirmed. After re-counting, the newer transfer has signal reasoned and no dispute, so findLast returns it. The older supported explanation is earlier and not reached. The learner's answer states the newer result is back in use and reached first, matching the mechanism.",
+        "basisQuote": "The newer transfer has signal reasoned. The learner had set it aside while checking the source, then used Count this record again. That removes its dispute. The same older supported explanation is still in history.",
+        "basisSource": "Changed situation",
+        "change": "The learner's answer omits the decisive mechanism: findLast scans from the end and skips disputed or unscorable/unconfirmed records. It asserts the outcome without showing why the search reaches the newer transfer first.",
+        "testedChange": null,
+        "quote": "The learner put the newer result back into use. It is a settled result, so there is no reason to skip it and the search reaches it first.",
+        "rationale": "The learner correctly identifies the newer transfer as the driver and gives a plausible reason (settled, reached first), but does not explicitly state the findLast mechanism or the skip conditions. The reasoning is terse but unambiguously expresses the decisive rule as applied to these facts.",
+        "lesson": "When a record is re-counted, its dispute flag is removed, so findLast no longer skips it. For example, with history [older supported, newer reasoned], after re-counting the newer record, findLast starts at the end, sees the newer record is not disputed and has signal reasoned, and returns it immediately. The older record is never examined.",
+        "transferContext": "The history now contains three records in order: an older supported explanation, a newer reasoned transfer, and a newest reasoned transfer. The learner re-counts the newest transfer, removing its dispute. The older supported explanation remains. The currentState function uses findLast to scan history from the end, skipping any record with dispute true or signal unscorable/unconfirmed.",
+        "transferQuestion": "After re-counting the newest transfer, which record does currentState return, and why does findLast select it over the other two records? Trace the scan order and the skip conditions.",
+        "at": "2026-11-28T03:52:38.584Z"
+      },
+      "observed": "demonstrated",
+      "observedOutcome": "match",
+      "elapsedMs": 22041
+    }
+  ]
+}

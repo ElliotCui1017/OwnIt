@@ -1,0 +1,5 @@
+# Compare the reviewer on one preserved decision
+
+Reuse the field-kit map, initial answer, first readings and three-day synthetic fixture from V1.3 and V1.4. Measure serialized reviewer data in characters and compare with the V1.4 recorded envelope. Preserve the numbered answer segments and distinct prior examples. Replay the assessment output to isolate the changed reviewer. Request one live review of the original valid pair, and one of the same pair with a false conclusion that five available kits can satisfy a request for six. The first should support the trace on line 1. The second should withhold support. Both reviewers receive the same task and source. Store failures and do not automatically retry. These calls test review behavior on two scripted inputs, not a person's learning.
+
+For the OwnIt code path verify the excerpts against Git, open and resume them without mapping calls, and compare the first and second chapter in a disposable workspace. Use no personal answers or production writes. The current and historical test cases should continue to pass.

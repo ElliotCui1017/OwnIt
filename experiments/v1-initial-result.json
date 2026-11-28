@@ -1,0 +1,226 @@
+{
+  "type": "REAL_AGENTAUS_SYNTHETIC_CASES",
+  "started": "2026-11-28T03:48:41.339Z",
+  "casesSha256": "309f301b96c6a4658923848edfbdae513cf16227f21616ba8b9989859aa506ea",
+  "rows": [
+    {
+      "id": "cache-ordinary-language",
+      "expected": "supported",
+      "expectedOutcome": "match",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837735",
+          "finish": "stop",
+          "tokens": 6587
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837749",
+          "finish": "stop",
+          "tokens": 5437
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "Line 7 reuses the cache only when `now < entry.expiresAt` is true. With now = 150 and expiresAt = 150, the comparison `150 < 150` is false, so the cached entry is not returned and fetchQuote is called. The learner's prediction and explanation match this behaviour.",
+          "change": "The expiry check changes from strict less-than to inclusive less-than-or-equal.",
+          "lesson": "A quote cached at now = 100 with ttlMs = 50 gets expiresAt = 150. A request at now = 150 fails the check `150 < 150`, so the cache is treated as expired and fetchQuote is called, storing a new entry with expiresAt = 200. The cache is valid only for times strictly before expiresAt; at the exact expiry instant it is already stale.",
+          "quote": "Being right on the deadline is already too late.",
+          "rationale": "The learner correctly identified that at now = expiresAt the strict `<` comparison fails, so the cached entry is not reused and fetchQuote is called.",
+          "reference": "source",
+          "signal": "reasoned",
+          "sourceLine": 7,
+          "transferContext": "The same quoteReader is modified so the expiry check becomes `if (entry && now <= entry.expiresAt)`. A quote for zone A is cached with expiresAt = 150. A request for A arrives at now = 150.",
+          "transferQuestion": "Does the modified code reuse the cached quote or call fetchQuote? Explain which part of the condition decides and why."
+        },
+        {
+          "answerSpan": 1,
+          "basis": "At now = 150 and expiresAt = 150, the guard `now < entry.expiresAt` evaluates to `150 < 150`, which is false, so the cached entry is not reused and fetchQuote is called. The answer's statement that being right on the deadline is already too late correctly captures the strict-inequality expiry rule and matches the predicted result.",
+          "evidence": "supports",
+          "quality": "sound",
+          "sourceLine": 7
+        }
+      ],
+      "record": {
+        "task": {
+          "context": "",
+          "question": "A quote is cached for zone A with expiresAt = 150. A request for A arrives at now = 150. Does the original code reuse that quote or call fetchQuote? Which part of the condition decides?",
+          "kind": "Predict",
+          "predictionOptions": [
+            {
+              "value": "reuse",
+              "label": "Reuse the cached quote"
+            },
+            {
+              "value": "fetch",
+              "label": "Call fetchQuote"
+            }
+          ]
+        },
+        "answer": "Being right on the deadline is already too late.",
+        "state": "supported",
+        "rubric": "ownit-1.0-final",
+        "prediction": "Call fetchQuote",
+        "predictionCheck": {
+          "selected": "Call fetchQuote",
+          "expected": "Call fetchQuote",
+          "status": "match",
+          "witness": "150 < 150 is false."
+        },
+        "basisLine": 7,
+        "comparedLine": null,
+        "comparedQuote": null,
+        "signal": "reasoned",
+        "answerability": "determinate",
+        "firstRationale": "The learner correctly identified that at now = expiresAt the strict `<` comparison fails, so the cached entry is not reused and fetchQuote is called.",
+        "firstSignal": "reasoned",
+        "review": {
+          "quality": "sound",
+          "evidence": "supports",
+          "sourceLine": 7,
+          "excerpt": "    if (entry && now < entry.expiresAt) {",
+          "basis": "At now = 150 and expiresAt = 150, the guard `now < entry.expiresAt` evaluates to `150 < 150`, which is false, so the cached entry is not reused and fetchQuote is called. The answer's statement that being right on the deadline is already too late correctly captures the strict-inequality expiry rule and matches the predicted result.",
+          "quote": "Being right on the deadline is already too late."
+        },
+        "goal": "Maintain this code safely",
+        "basis": "Line 7 reuses the cache only when `now < entry.expiresAt` is true. With now = 150 and expiresAt = 150, the comparison `150 < 150` is false, so the cached entry is not returned and fetchQuote is called. The learner's prediction and explanation match this behaviour.",
+        "basisQuote": "    if (entry && now < entry.expiresAt) {",
+        "basisSource": "Artifact",
+        "change": "Replace the strict expiry comparison with an inclusive comparison.",
+        "testedChange": null,
+        "quote": "Being right on the deadline is already too late.",
+        "rationale": "The learner correctly identified that at now = expiresAt the strict `<` comparison fails, so the cached entry is not reused and fetchQuote is called.",
+        "lesson": "A quote cached at now = 100 with ttlMs = 50 gets expiresAt = 150. A request at now = 150 fails the check `150 < 150`, so the cache is treated as expired and fetchQuote is called, storing a new entry with expiresAt = 200. The cache is valid only for times strictly before expiresAt; at the exact expiry instant it is already stale.",
+        "transferContext": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+        "transferQuestion": "What does the reader do at that instant? Explain which comparison decides.",
+        "at": "2026-11-28T03:49:11.573Z"
+      },
+      "observed": "supported",
+      "observedOutcome": "match",
+      "elapsedMs": 30233
+    },
+    {
+      "id": "cache-agreement-is-not-proof",
+      "expected": "prediction_mismatch",
+      "expectedOutcome": "mismatch",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837754",
+          "finish": "stop",
+          "tokens": 5743
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "The changed condition is now <= entry.expiresAt. At now = 150 and expiresAt = 150, the comparison 150 <= 150 is true, so the guard `entry && now <= entry.expiresAt` is satisfied and the cached quote is reused. The learner's prediction 'Call fetchQuote' and explanation 'At the deadline it is no longer usable' are incorrect because the new condition treats the deadline as still valid. The decisive line is the modified condition, which is line 7 in the numbered source.",
+          "change": "The comparison operator changed from strict less-than (<) to less-than-or-equal (<=), altering the boundary condition at the expiry instant.",
+          "lesson": "With the original strict `<`, a quote expiring at 150 is reused only for now < 150, so at now = 150 it is expired and fetchQuote is called. With `<=`, the condition now <= 150 is true at now = 150, so the cached quote is reused. The boundary shifts: the expiry instant becomes valid under `<=` but invalid under `<`.",
+          "quote": "At the deadline it is no longer usable, so the reader asks for a fresh quote.",
+          "rationale": "The learner applied the old strict-less-than rule to the new <= condition, concluding the deadline is expired. The new condition makes 150 <= 150 true, so the cache is reused. The explanation explicitly states the wrong mechanism for this task.",
+          "reference": "source",
+          "signal": "conflicting",
+          "sourceLine": 7,
+          "transferContext": "The same quoteReader cache now uses the condition now < entry.expiresAt (strict less-than). A quote for zone B is cached with expiresAt = 200. A request for zone B arrives at now = 200. The fetchQuote function is asynchronous and may take time, but the reader checks the cache synchronously before awaiting.",
+          "transferQuestion": "At now = 200, does the reader reuse the cached quote for zone B or call fetchQuote? Explain which comparison decides and why."
+        }
+      ],
+      "record": {
+        "task": {
+          "context": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+          "question": "What does the reader do at that instant? Explain which comparison decides.",
+          "kind": "Transfer",
+          "predictionOptions": [
+            {
+              "value": "reuse",
+              "label": "Reuse the cached quote"
+            },
+            {
+              "value": "fetch",
+              "label": "Call fetchQuote"
+            }
+          ]
+        },
+        "answer": "At the deadline it is no longer usable, so the reader asks for a fresh quote.",
+        "state": "unverified",
+        "rubric": "ownit-1.0-final",
+        "prediction": "Call fetchQuote",
+        "predictionCheck": {
+          "selected": "Call fetchQuote",
+          "expected": "Reuse the cached quote",
+          "status": "mismatch",
+          "witness": "150 <= 150 is true."
+        },
+        "basisLine": 0,
+        "comparedLine": 7,
+        "comparedQuote": "    if (entry && now < entry.expiresAt) {",
+        "signal": "prediction_mismatch",
+        "answerability": "determinate",
+        "firstRationale": "The learner applied the old strict-less-than rule to the new <= condition, concluding the deadline is expired. The new condition makes 150 <= 150 true, so the cache is reused. The explanation explicitly states the wrong mechanism for this task.",
+        "firstSignal": "conflicting",
+        "review": null,
+        "goal": "Maintain this code safely",
+        "basis": "The changed condition is now <= entry.expiresAt. At now = 150 and expiresAt = 150, the comparison 150 <= 150 is true, so the guard `entry && now <= entry.expiresAt` is satisfied and the cached quote is reused. The learner's prediction 'Call fetchQuote' and explanation 'At the deadline it is no longer usable' are incorrect because the new condition treats the deadline as still valid. The decisive line is the modified condition, which is line 7 in the numbered source.",
+        "basisQuote": "In the same cache, replace now < entry.expiresAt with now <= entry.expiresAt. The cached quote for zone A still expires at 150 and the request still arrives at now = 150.",
+        "basisSource": "Changed situation",
+        "change": "The comparison operator changed from strict less-than (<) to less-than-or-equal (<=), altering the boundary condition at the expiry instant.",
+        "testedChange": null,
+        "quote": "At the deadline it is no longer usable, so the reader asks for a fresh quote.",
+        "rationale": "The selected prediction differs from the result for the stated inputs.",
+        "lesson": "150 <= 150 is true. The result is: Reuse the cached quote. Trace the same decision under the changed condition.",
+        "transferContext": "The same quoteReader cache now uses the condition now < entry.expiresAt (strict less-than). A quote for zone B is cached with expiresAt = 200. A request for zone B arrives at now = 200. The fetchQuote function is asynchronous and may take time, but the reader checks the cache synchronously before awaiting.",
+        "transferQuestion": "At now = 200, does the reader reuse the cached quote for zone B or call fetchQuote? Explain which comparison decides and why.",
+        "at": "2026-11-28T03:49:16.051Z"
+      },
+      "observed": "prediction_mismatch",
+      "observedOutcome": "mismatch",
+      "elapsedMs": 4477
+    },
+    {
+      "id": "ownit-unsettled-transfer",
+      "expected": "demonstrated",
+      "expectedOutcome": "match",
+      "receipts": [
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837761",
+          "finish": "stop",
+          "tokens": 6275
+        },
+        {
+          "model": "agentaus",
+          "id": "chatcmpl-1795837784",
+          "finish": "stop",
+          "tokens": 7438
+        }
+      ],
+      "outputs": [
+        {
+          "answerability": "determinate",
+          "basis": "The task asks which history record supplies current evidence when the newest transfer assessment has signal 'unconfirmed' and is not disputed. The decisive rule is in currentState: findLast selects the most recent history entry that is not disputed and whose signal is not 'unscorable' or 'unconfirmed'. Since the newer transfer has signal 'unconfirmed', it is excluded, so the earlier supported explanation is selected. The learner's prediction 'Use the earlier explanation' and explanation 'The newest answer never settled anything. The last decision we can use is the earlier one.' correctly apply this rule. The answer is determinate because the code fully specifies the selection logic.",
+          "change": "The learner's answer correctly identifies that the newer transfer is excluded due to 'unconfirmed', but the reasoning is terse and does not explicitly name the filter condition (signal not in ['unscorable', 'unconfirmed']). The mechanism is the findLast filter; the new reasoning requires recognizing that 'unconfirmed' is excluded, not just that the newer answer 'never settled anything'.",
+          "lesson": "In currentState, findLast scans history from the newest entry backward, returning the first entry that is not disputed and whose signal is not 'unscorable' or 'unconfirmed'. For example, if history has [older supported, newer unconfirmed], the newer is skipped because 'unconfirmed' is excluded, so the older supported entry is returned. Thus the plan uses the earlier explanation.",
+          "quote": "The newest answer never settled anything. The last decision we can use is the earlier one.",
+          "rationale": "The learner correctly identifies the earlier explanation as the current evidence and gives a plausible reason. However, the explanation does not explicitly state the decisive filter condition (exclusion of 'unconfirmed'), so it is outcome_only rather than reasoned.",
+          "reference": "source",
+          "signal": "outcome_only",
+          "sourceLine": 8,
+          "transferContext": "In the same code, currentState uses findLast to select the most recent history entry that is not disputed and whose signal is not 'unscorable' or 'unconfirmed'. Now suppose the history has three entries in order: an older supported explanation, a newer transfer with signal 'unconfirmed', and a newest entry with signal 'reasoned' but with dispute set to true. The learner has not set aside any entry manually. The plan needs to determine which record supplies the current evidence.",
+          "transferQuestion": "Which record supplies the plan's current evidence in this three-entry history, and which condition in currentState decides that selection? Trace the findLast scan to explain why the chosen record is selected and why the other two are skipped."
+        },
+        {
+          "answerSpan": 0,
+          "basis": "The newer transfer is unconfirmed, so the filter at source line 8 (excluding records with signal \"unconfirmed\") removes it, leaving the earlier supported explanation as the last usable record. The answer correctly applies the same exclusion mechanism as the prior dispute task, just with a different exclusion reason, so it does not test a new decision.",
+          "evidence": "supports",
+          "quality": "same_reasoning",
+          "sourceLine": 8
+        }
+      ],
+      "error": "The evidence review could not be verified. Your draft and saved history are still available.",
+      "elapsedMs": 30438
+    }
+  ]
+}

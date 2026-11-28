@@ -1,0 +1,3 @@
+# A supplied case for the ferry decision
+
+Reuse the frozen V1.7 synthetic ferry map and source. Ask the ordinary supplied-case function for two unsolved inputs for the adaptation target. Accept a case only if the original combined-time rule controls both, all times are available and the decisions differ. Inspect the first proposal and audit, including failure. If it qualifies, write a short synthetic explanation of the two decisions before sending it for assessment. Expect a grounded review and goal support only for an unassisted answer. Stop at four new Agentaus requests, including failures. Keep raw receipts. This targeted check measures product behavior. No participant is involved.

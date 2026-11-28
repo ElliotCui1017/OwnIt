@@ -1,0 +1,5 @@
+# V1 evidence check
+
+These are original synthetic responses with frozen expectations. Use the actual shipped guided exercises and production assessor. Record provider outputs and receipts. A valid ordinary-language response should receive credit when its separate selected outcome is correct and its explanation states the decisive condition in context. A changed cache guard at equality accepts the cached item. A newer unsettled OwnIt verdict leaves the older usable explanation in force. Exercise the app's real pure functions with repository-owned fixture data for comparison. Do not send the labels or witnesses to the model.
+
+Replay the wrong prediction offline while injecting a supportive first judgment and a would-be supportive second reading. A deterministic mismatch must veto credit even if either assessment would support it. For an unsupported task type, a pair of supportive qualitative judgments can still be wrong. Mark the reach of the verifier explicitly. Preserve real API errors and disagreements. Treat this as a targeted engineering exercise using simulated learners. Results do not estimate grading accuracy or human learning.

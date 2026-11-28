@@ -1,0 +1,15 @@
+export function revisitResult(session,index,attempt,read,diff) {
+  const node=session.concepts[index], h=node.history[attempt], visit=h?.task?.revisit;
+  if (!visit) return null;
+  const ref=visit.reference, source=read(ref.id), original=source?.concepts[ref.index]?.history[ref.attempt];
+  const linked=ref.id===session.id || (diff?.decisions[index]?.action==="carry" &&
+    sameReference(diff.decisions[index].origin,ref));
+  const eligible=linked && original?.at===ref.at && original.signal==="reasoned" && original.coached===false &&
+    !original.dispute && original.goal===h.goal && session.goal===h.goal && source.goal===h.goal;
+  let status="Result withheld or incomplete";
+  if (!eligible || h.dispute) status="Evidence pair no longer in scope";
+  else if (h.coached || h.independence!=="own") status="Practice with assistance";
+  else if (h.signal==="reasoned" && h.review?.quality==="sound" && h.review.sourceLine===node.sourceLine)
+    status=visit.gapMs>=dayMs ? "Independent delayed application" : "Independent immediate application";
+  return {status,at:h.at,baselineAt:ref.at,gapMs:visit.gapMs};
+}

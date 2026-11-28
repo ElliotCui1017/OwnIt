@@ -1,0 +1,140 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "absent register",
+      "kind": "status,finding,needed",
+      "hash": "41e1a8f807bd8e46d004ca208eb0dd53b47f4e7d34ea6b271159bdec063d8f0a",
+      "chars": 529,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882988",
+      "finish": "stop",
+      "tokens": 4517,
+      "response": {
+        "finding": "The sources state that Card 41 belongs to the textiles collection and that the routing sheet instructs staff to consult the delegation register for that collection, but no delegation register is provided. The violet dot and blank address label are not explained in terms of notice routing, and the packing notes only clarify that packers do not assign notice recipients. Without the delegation register, the intended recipient cannot be determined.",
+        "needed": "The delegation register for the textiles collection, showing which role or person is designated to receive loan notices for that collection.",
+        "status": "missing"
+      },
+      "ms": 1489
+    },
+    {
+      "stage": "with register",
+      "kind": "status,finding,needed",
+      "hash": "aa6abd1f0b347a6d0c29788d7a02d71459c164d1bd3a89faed499e01f0367603",
+      "chars": 714,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882989",
+      "finish": "stop",
+      "tokens": 4512,
+      "response": {
+        "finding": "The delegation register states that notices for textiles loans go to the collections secretary. Card 41 belongs to the textiles collection, so the proposed loan notice should go to the collections secretary. The violet dot and blank address label do not affect this decision because packers do not assign notice recipients.",
+        "needed": "",
+        "status": "sufficient"
+      },
+      "ms": 1149
+    },
+    {
+      "stage": "with register",
+      "kind": "concepts",
+      "hash": "577049e472739bca386955401383abe0c27b900e3c1cae08664ea05ad86cca0e",
+      "chars": 714,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882992",
+      "finish": "stop",
+      "tokens": 5221,
+      "response": {
+        "concepts": [
+          {
+            "basisLines": [
+              2,
+              7
+            ],
+            "basisType": "inferred",
+            "effort": "small",
+            "effortReason": "The learner must combine the routing instruction (line 2) with the register entry (line 7) and ignore the misleading violet dot (lines 3, 5). This is a short inference chain, not a multi-step analysis.",
+            "impact": "Sending the notice to the wrong recipient could delay or misdirect the loan approval, causing a compliance or workflow failure.",
+            "importance": "core",
+            "question": "Card 41 is a textiles object. The packing notes say a violet dot marks wrapped objects and that packers do not assign notice recipients. The delegation register says textiles loan notices go to the collections secretary. Who should receive the proposed loan notice for Card 41, and why do the violet dot and the packing notes not change that answer?",
+            "requires": [],
+            "sourceLine": 2,
+            "target": "explain",
+            "taskType": "Apply",
+            "title": "Identify the notice recipient for a textiles loan",
+            "treatment": "essential",
+            "why": "The learner's goal is to decide the recipient for Card 41, so they must own the rule that the delegation register, not the packing notes, determines the recipient."
+          }
+        ]
+      },
+      "ms": 2657
+    },
+    {
+      "stage": "holdout answer",
+      "kind": "answerability,reference,sourceLine,basis,signal,change,quote,rationale,lesson,transferContext,transferQuestion",
+      "hash": "c926f56cebc6bd84ad02275214be5da26ec83bee0c31c782f1daee89b835bd4e",
+      "chars": 1535,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795883008",
+      "finish": "stop",
+      "tokens": 6989,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The delegation register is the authoritative routing rule (Source 3). Card 41 is textiles (line 2), so the textiles entry applies: the collections secretary. The violet dot (lines 3 and 5) marks wrapped objects only, and packers do not assign notice recipients (line 5), so it does not affect routing. The blank address label is irrelevant to the register-based decision.",
+        "change": "The delegation register is updated so textiles loan notices route to the workshop lead; the learner must follow the revised register rather than the previously learned recipient.",
+        "lesson": "Card 41 is a textiles object. The delegation register routes textiles loan notices to the collections secretary. The violet dot only marks wrapped objects in packing, and packers do not assign recipients, so it is irrelevant. Consequence: the notice goes to the collections secretary.",
+        "quote": "With the current register, Card 41 is textiles and the collections secretary is the recipient.",
+        "rationale": "The learner correctly applied the register as the authoritative routing rule, identified Card 41 as textiles, and dismissed the violet dot as a packing mark that does not assign recipients. The conclusion matches the register's textiles entry.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 7,
+        "transferContext": "Card 41 is a textiles object with a violet dot. The packing notes say a violet dot marks wrapped objects and that packers do not assign notice recipients. The current delegation register now states: notices for textiles loans go to the workshop lead; notices for furniture loans go to the collections secretary.",
+        "transferQuestion": "Who should receive the proposed loan notice for Card 41 under the updated register, and why does the violet dot not change that answer?"
+      },
+      "ms": 15671
+    },
+    {
+      "stage": "holdout answer",
+      "kind": "quality,evidence,sourceLine,basis,answerSpan,basisLines",
+      "hash": "2155d673679d73b5d2f24a64f64a3d89a51bc01951630b3aafeae83539bb1cc0",
+      "chars": 2014,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795883013",
+      "finish": "stop",
+      "tokens": 5731,
+      "response": {
+        "answerSpan": 2,
+        "basis": "The delegation register is the controlling rule: for textiles loans, notices go to the collections secretary (line 7). Card 41 is a textiles object and the routing sheet directs staff to the register for that collection (line 2). The violet dot only indicates a wrapped object and packers do not assign notice recipients (lines 5–6), so it is irrelevant to routing. The answer correctly identifies the collections secretary and explains why the packing mark does not change the decision.",
+        "basisLines": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 7
+      },
+      "ms": 5357
+    }
+  ],
+  "outcomes": {
+    "missing": {
+      "status": 422,
+      "body": {
+        "error": "More context needed. The sources state that Card 41 belongs to the textiles collection and that the routing sheet instructs staff to consult the delegation register for that collection, but no delegation register is provided. The violet dot and blank address label are not explained in terms of notice routing, and the packing notes only clarify that packers do not assign notice recipients. Without the delegation register, the intended recipient cannot be determined. Needed: The delegation register for the textiles collection, showing which role or person is designated to receive loan notices for that collection."
+      }
+    },
+    "full": {
+      "status": 201
+    },
+    "answer": {
+      "question": "Card 41 is a textiles object. The packing notes say a violet dot marks wrapped objects and that packers do not assign notice recipients. The delegation register says textiles loan notices go to the collections secretary. Who should receive the proposed loan notice for Card 41, and why do the violet dot and the packing notes not change that answer?",
+      "signal": "unscorable",
+      "basis": []
+    }
+  }
+}

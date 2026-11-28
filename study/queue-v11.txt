@@ -1,0 +1,5 @@
+    .filter(
+      (n) =>
+        !goalEvidence(nodes[n.i], goal).met &&
+        ["essential", "learn"].includes(treatmentOf(nodes[n.i])),
+    );

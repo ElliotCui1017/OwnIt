@@ -1,0 +1,92 @@
+[
+  {
+    "id": "caption",
+    "calls": [
+      {
+        "status": "returned",
+        "model": "agentaus",
+        "id": "chatcmpl-1795875311",
+        "finish": "stop",
+        "tokens": 5117,
+        "response": {
+          "sourceLine": 1,
+          "variable": "whether the two recorded approvals come from two distinct editors or from the same editor",
+          "firstFacts": "A caption has received two approvals: one from Editor Chen and one from Editor Patel. No other approvals have been recorded.",
+          "secondFacts": "A caption has received two approvals, both from Editor Chen. No other approvals have been recorded."
+        },
+        "milliseconds": 6375
+      },
+      {
+        "status": "returned",
+        "model": "agentaus",
+        "id": "chatcmpl-1795875320",
+        "finish": "stop",
+        "tokens": 5628,
+        "response": {
+          "basis": "Both cases are governed by line 1's distinct-editor rule: collapse repeated approvals from one editor and count distinct editors. Case 1 (Chen + Patel) yields two distinct editors, so publication is allowed; case 2 (Chen + Chen) collapses to one distinct editor, so publication is blocked. This is exactly the reasoning already established in the prior example, whose boundary case ('only A signs twice and no one else') is the same as case 2, and whose main scenario (two distinct reviewers) is the same as case 1. The pair only swaps names and changes the approval count from three to two without introducing a new decision boundary or additional reasoning step, so it is a re-run of the solved example.",
+          "firstDecision": "publish",
+          "quality": "same_reasoning",
+          "secondDecision": "block",
+          "sourceLine": 1
+        },
+        "milliseconds": 9270
+      }
+    ],
+    "status": "saved",
+    "mode": "construct",
+    "reason": "same_reasoning",
+    "context": "Use the selected rule in this artifact and state any hypothetical inputs you choose.",
+    "milliseconds": 15649,
+    "finalCheck": {
+      "mode": "construct",
+      "reason": "same_reasoning",
+      "calls": 0,
+      "milliseconds": 1
+    }
+  },
+  {
+    "id": "stamp",
+    "calls": [
+      {
+        "status": "returned",
+        "model": "agentaus",
+        "id": "chatcmpl-1795875325",
+        "finish": "stop",
+        "tokens": 4983,
+        "response": {
+          "sourceLine": 1,
+          "variable": "number of signature events recorded for the batch",
+          "firstFacts": "A batch is ready for release in all other respects. Reviewer A has signed the batch twice, producing two separate signature events. No other reviewer has signed.",
+          "secondFacts": "A batch is ready for release in all other respects. Reviewer A has signed the batch once, producing a single signature event. No other reviewer has signed."
+        },
+        "milliseconds": 5102
+      },
+      {
+        "status": "returned",
+        "model": "agentaus",
+        "id": "chatcmpl-1795875334",
+        "finish": "stop",
+        "tokens": 5673,
+        "response": {
+          "basis": "The target rule counts signatures per event, so two signature events from Reviewer A satisfy the two-signature threshold, while a single signature event does not. The pair varies only the number of signature events (two vs one), which is the material condition controlling the release decision, yielding opposite outcomes. No verdict or action is embedded in the facts fields, and this is not a re-run of the prior example (A twice plus B once).",
+          "firstDecision": "Release",
+          "quality": "sound",
+          "secondDecision": "Do not release",
+          "sourceLine": 1
+        },
+        "milliseconds": 9034
+      }
+    ],
+    "status": "saved",
+    "mode": "construct",
+    "reason": "leaks_answer",
+    "context": "Use the selected rule in this artifact and state any hypothetical inputs you choose.",
+    "milliseconds": 14136,
+    "finalCheck": {
+      "mode": "pair",
+      "reason": "",
+      "calls": 0,
+      "milliseconds": 0
+    }
+  }
+]

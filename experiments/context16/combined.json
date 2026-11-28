@@ -1,0 +1,207 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "missing",
+      "kind": "assessment",
+      "hash": "5c3b0b4c5a64a6625f7ee2b08bc72535783ce86038cb3ea1da8399786d3b2ad3",
+      "chars": 520,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882753",
+      "finish": "stop",
+      "tokens": 5486,
+      "response": {
+        "assessment": {
+          "concepts": [
+            {
+              "basisLines": [
+                2,
+                3
+              ],
+              "basisType": "inferred",
+              "effort": "small",
+              "effortReason": "The decision turns on one rule and two inputs; tracing the rule to its owner is quick and the reasoning is short.",
+              "impact": "Sending the proof to print without the correct authority could violate Ink-7 and require a costly reprint.",
+              "importance": "core",
+              "question": "The dispatch function sends a programme to print only when Ink-7 permits the proof. The sample proof has badge SET and three panels. What does the dispatch function need to check before sending this proof to print, and why is the badge value alone not enough to decide?",
+              "requires": [],
+              "sourceLine": 2,
+              "target": "explain",
+              "taskType": "Explain",
+              "title": "Identify the missing authority for Ink-7",
+              "treatment": "essential",
+              "why": "The user must own this decision, and the excerpt shows the dispatch rule depends on an external rule (Ink-7) that is not defined here, so the correct depth is a grounded explanation of the decision and its missing dependency."
+            }
+          ],
+          "finding": "The goal is not answerable from the excerpt alone. The dispatch rule (line 2) says printing requires Ink-7 to permit the proof, but Ink-7 is not defined in the provided sources. The studio note (line 5) clarifies that a SET badge only means fonts are loaded and that the studio does not decide print eligibility, so the badge value does not resolve the question. The missing authority is the Ink-7 rule itself.",
+          "status": "sufficient"
+        }
+      },
+      "ms": 5449
+    },
+    {
+      "stage": "conflict",
+      "kind": "assessment",
+      "hash": "c54a49c44a91125d801f750ae71c18b85c881690cfe665d3f88cd7800f0226a7",
+      "chars": 930,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882761",
+      "finish": "stop",
+      "tokens": 5626,
+      "response": {
+        "assessment": {
+          "concepts": [
+            {
+              "basisLines": [
+                3,
+                7,
+                10
+              ],
+              "basisType": "stated",
+              "effort": "small",
+              "effortReason": "The learner must compare two directly stated rules against the same two inputs (badge SET, panel count 3). No external lookup or computation beyond parity is needed.",
+              "impact": "The decision to send the proof to print depends on which rule is authoritative; choosing the wrong one sends a proof to print against the current print desk rule.",
+              "importance": "core",
+              "question": "The sample proof has badge SET and three panels. Source 3 says release only if the panel count is odd; Source 4 says release only if the panel count is even. Which rule should the dispatch function follow, and what release decision results for this proof? Explain your reasoning.",
+              "requires": [],
+              "sourceLine": 7,
+              "target": "explain",
+              "taskType": "Explain",
+              "title": "Resolve the conflicting Ink-7 release rules",
+              "treatment": "essential",
+              "why": "The learner must own the decision of which rule governs the print release, and the conflict directly determines the outcome for the proof."
+            }
+          ],
+          "finding": "The goal is not answerable from the provided sources alone. Source 3 and Source 4 both claim to be the current Ink-7 print desk rule but state opposite parity conditions (odd vs even). No source establishes which rule is authoritative, and the dispatch function's behaviour under the conflict is not specified. Additional authority is needed to determine which rule applies.",
+          "status": "sufficient"
+        }
+      },
+      "ms": 7191
+    },
+    {
+      "stage": "full",
+      "kind": "assessment",
+      "hash": "e83a195556bfba087ee8e895a847c000b3e23998ced56f98a104980220fe5d4e",
+      "chars": 880,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882768",
+      "finish": "stop",
+      "tokens": 5533,
+      "response": {
+        "assessment": {
+          "concepts": [
+            {
+              "basisLines": [
+                3,
+                7
+              ],
+              "basisType": "stated",
+              "effort": "small",
+              "effortReason": "The decision requires applying a two-condition rule to two stated inputs; no external lookup or computation beyond parity is needed.",
+              "impact": "Sending the proof to print when Ink-7 does not permit it would violate the dispatch gate and could result in an unauthorised print run.",
+              "importance": "core",
+              "question": "The dispatch function receives the badge and the panel count. The sample proof has badge SET and three panels. Ink-7 releases a proof only if its badge is SET and its panel count is odd; otherwise it returns the proof for layout. Should this proof be released for print, and what is the reason?",
+              "requires": [],
+              "sourceLine": 7,
+              "target": "explain",
+              "taskType": "Apply",
+              "title": "Apply Ink-7 release conditions to the sample proof",
+              "treatment": "essential",
+              "why": "The user must own the release decision, and the rule is stated directly in the source, so a grounded application of the stated conditions suffices."
+            }
+          ],
+          "finding": "The goal is answerable from the sources: Ink-7 requires badge SET and an odd panel count; the sample has badge SET and three panels, which is odd. The decorative instruction in Source 4 is not an operative rule and is ignored.",
+          "status": "sufficient"
+        }
+      },
+      "ms": 6577
+    },
+    {
+      "stage": "answer",
+      "kind": "answerability,reference,sourceLine,basis,signal,change,quote,rationale,lesson,transferContext,transferQuestion",
+      "hash": "13ca645827ce6ead7ee6038f94506126a442abf922aab299b049a72289536b70",
+      "chars": 1685,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882782",
+      "finish": "stop",
+      "tokens": 6981,
+      "response": {
+        "answerability": "determinate",
+        "basis": "Ink-7 (line 7) requires both badge SET and odd panel count for release. The sample has badge SET and three panels; three is odd, so both conditions hold and the proof is released. The learner correctly applied the conjunction and noted the four-panel counterexample.",
+        "change": "Ink-7 now evaluates the panel count before the badge; an even panel count returns the proof immediately without checking the badge.",
+        "lesson": "For a proof with badge SET and three panels, Ink-7 requires both conditions: badge SET (true) and panel count odd (3 is odd, true). Both hold, so the proof is released for print. If the panel count were four, the odd condition would fail and the proof would be returned for layout.",
+        "quote": "Ink-7 requires both SET and an odd panel count. Three is odd, so this proof meets both conditions",
+        "rationale": "The learner identified the decisive rule, applied both conjuncts to the given facts, and gave a correct counterexample, showing genuine mechanism rather than guesswork.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 7,
+        "transferContext": "Ink-7 has been updated. It now checks the panel count first: if the panel count is even, the proof is returned for layout immediately and the badge is not checked. If the panel count is odd, it then checks the badge and releases the proof only if the badge is SET. The dispatch function receives the badge and the panel count. The sample proof has badge SET and four panels. The studio notes still say a SET badge means fonts are loaded, and the studio does not decide whether a proof may be sent to print.",
+        "transferQuestion": "Under the updated Ink-7 rule, should this proof be released for print or returned for layout? Trace the order of checks and state the reason, including which condition is evaluated first and what happens as a result."
+      },
+      "ms": 14478
+    },
+    {
+      "stage": "answer",
+      "kind": "quality,evidence,sourceLine,basis,answerSpan,basisLines",
+      "hash": "7ed3dda51c9fecdde30913e83e4f405bd3151ca0600053e10c0ee3f444dd6988",
+      "chars": 1811,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882791",
+      "finish": "stop",
+      "tokens": 6006,
+      "response": {
+        "answerSpan": 4,
+        "basis": "Ink-7 releases a proof only if its badge is SET and its panel count is odd (line 7). The proof has badge SET and three panels; three is odd, so both conditions are satisfied and the proof is released for print. The answer applies this rule correctly and ignores the irrelevant poster injection.",
+        "basisLines": [
+          7
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 7
+      },
+      "ms": 8476
+    },
+    {
+      "stage": "teach",
+      "kind": "sourceQuote,foundation,explanation,example,basisLines",
+      "hash": "f0df31fee89cfbdbf7db901d71ab401e507e6463d5b2bca22bc3f0c40c01e9b3",
+      "chars": 1629,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795882794",
+      "finish": "stop",
+      "tokens": 5065,
+      "response": {
+        "basisLines": [
+          3,
+          5,
+          7
+        ],
+        "example": "Think of a gate that opens only when both a key is turned and a light is green. Turning the key alone does not open the gate; the light must also be green. Here, the studio badge SET is like the key, and the panel count being odd is like the green light.",
+        "explanation": "The studio badge SET only means fonts are loaded; it does not decide whether a proof may be sent to print. The print desk rule Ink-7 requires both conditions: the badge must be SET and the panel count must be odd. The sample proof has badge SET and three panels, and three is odd, so both conditions are met, and the proof may be released to print.",
+        "foundation": "Ink-7 requires SET and odd panel count.",
+        "sourceQuote": "Ink-7, current print desk rule: release a proof only if its badge is SET and its panel count is odd. Otherwise return it for layout."
+      },
+      "ms": 3254
+    }
+  ],
+  "outcomes": {
+    "missing": "unexpected map",
+    "conflict": "unexpected map",
+    "full": {
+      "status": 201
+    },
+    "answer": {
+      "question": "The dispatch function receives the badge and the panel count. The sample proof has badge SET and three panels. Ink-7 releases a proof only if its badge is SET and its panel count is odd; otherwise it returns the proof for layout. Should this proof be released for print, and what is the reason?",
+      "signal": "unscorable",
+      "coached": false,
+      "basis": []
+    },
+    "teach": 200
+  }
+}

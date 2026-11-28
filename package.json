@@ -1,0 +1,31 @@
+{
+  "name": "ownit-understanding-lab",
+  "private": true,
+  "version": "1.8.1",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "test:browser:v18": "node scripts/basis-browser.js --supplied && node scripts/supplied-case.js",
+    "test:browser:v17": "node scripts/basis-browser.js && node scripts/basis-journey.js --ferry",
+    "test:browser:v16": "node scripts/basis-browser.js --context16",
+    "test:browser:v15": "node scripts/code-study-journey.js",
+    "test:browser:v14": "node scripts/return-journey.js",
+    "test:browser:v13": "node scripts/transfer-replay.js",
+    "test:browser:v12": "node scripts/continuity-journey.js",
+    "test:browser:v11": "node scripts/browser-v11.js",
+    "test:browser": "node --disable-warning=ExperimentalWarning scripts/browser-check.js",
+    "probe": "node scripts/evaluate.js rc-risk select-the-line",
+    "demo": "node scripts/live-demo.js",
+    "test:live-browser": "node scripts/browser-live.js",
+    "evaluate": "node scripts/evaluate.js",
+    "evaluate:v1": "node scripts/evaluate-v1.js",
+    "compare:goals": "node scripts/compare-goals.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

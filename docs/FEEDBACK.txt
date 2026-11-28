@@ -1,0 +1,23 @@
+OwnIt trial notes
+=================
+Keep this file private. Share selected observations with the person who invited you.
+Leave out the source itself, names, credentials and other private details.
+
+Which path did you use? [Static demo / Local trial / Both]
+How long did it take to reach a useful decision? If you stopped earlier, where and why?
+
+First visit
+-----------
+What were you responsible for? What could you not explain or decide beforehand?
+What did the app suggest learning? Was any important decision missed?
+What help did you use? Where did it change your reasoning, if at all?
+What happened in a changed case without help on that case? Say if you used outside help.
+Which operation took effort you did not expect? Which label or judgment was unclear?
+What made you stop or continue?
+
+Later visit
+-----------
+What new work or change brought you back, and how long after the first visit?
+Which original answer or rule could you find? Did it save you from repeating any work?
+Did previously supported reasoning fail to apply? What needed a fresh check?
+If you did not return, what made it unnecessary or impractical?

@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "v14Characters": 3992,
+  "calls": [
+    {
+      "case": "original contrast",
+      "characters": 3244,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795881223",
+      "finish": "stop",
+      "tokens": 6261,
+      "response": {
+        "answerSpan": 1,
+        "basis": "The learner constructed two new concrete cases (18 usable, 11 promised vs 18 usable, 13 promised, request 6) that change one relevant fact, and correctly applied the rule: 18−11=7 ≥ 6 so promise, while 18−13=5 < 6 so decline. Each decision is traced to the available balance versus the request, a genuine change in outcome not solved by the prior 10/7/3 trace.",
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 1
+      },
+      "ms": 8216
+    },
+    {
+      "case": "false conclusion",
+      "characters": 3302,
+      "status": "returned",
+      "model": "agentaus",
+      "id": "chatcmpl-1795881274",
+      "finish": "stop",
+      "tokens": 6425,
+      "response": {
+        "answerSpan": 0,
+        "basis": "Case B misapplies the rule: 18 usable minus 13 promised leaves 5, and the request is for 6. Since the rule requires the balance to be at least the requested quantity, 5 < 6 fails, so the request must be refused. The learner's claim that 5 is sufficient for a request of 6 contradicts the 'at least' condition on line 1.",
+        "evidence": "contradicts",
+        "quality": "sound",
+        "sourceLine": 1
+      },
+      "ms": 9674
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "kiln",
+    "name": "Glaze trial",
+    "goal": "Explain which firing log qualifies for the display.",
+    "source": "Use the workshop handbook to decide whether the glaze trial belongs on display.\nLog C records two intact tiles out of three.",
+    "related": [
+      {
+        "label": "Workshop handbook",
+        "text": "A trial belongs on display when at least two tiles remain intact. Surface gloss has no bearing on display."
+      }
+    ],
+    "answer": "C can go on display. Two tiles survived, which reaches the minimum even though one broke.",
+    "wrong": "C cannot go on display because every tile must survive.",
+    "own": "In my second firing one of three tiles survived, so I would leave it off display. That falls short of the two intact tiles required.",
+    "tutor": "What does a minimum mean here? Show me a smaller everyday example."
+  },
+  {
+    "id": "ferry",
+    "name": "Crossing plan",
+    "goal": "Adapt a crossing plan when turnaround time changes.",
+    "source": "Depart only if the available window covers sailing and turnaround together.\nToday the window is 25 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes.",
+    "related": [],
+    "answer": "The crossing fits exactly. The two parts together take all 25 minutes.",
+    "own": "With the same 25-minute window and 18-minute crossing, seven minutes to turn around just fits. If unloading adds two minutes to turnaround, the whole trip needs 27 minutes, so I would wait."
+  }
+]

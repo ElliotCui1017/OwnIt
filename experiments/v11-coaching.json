@@ -1,0 +1,138 @@
+{
+  "synthetic": true,
+  "provider": "Agentaus",
+  "calls": [
+    {
+      "stage": "foundation",
+      "model": "agentaus",
+      "id": "chatcmpl-1795838515",
+      "finish": "stop",
+      "tokens": 4785,
+      "milliseconds": 2395
+    },
+    {
+      "stage": "simplify",
+      "model": "agentaus",
+      "id": "chatcmpl-1795838517",
+      "finish": "stop",
+      "tokens": 5027,
+      "milliseconds": 2650
+    }
+  ],
+  "completed": [
+    "foundation",
+    "simplify"
+  ],
+  "requestId": "b75f2124-0b8d-4be8-b159-c75df3ad9ca5",
+  "activeStage": "simplify",
+  "session": {
+    "name": "North Quay · workshop decision",
+    "goal": "Choose a workshop and defend the choice if room capacity changes",
+    "source": "North Quay Studio · fictional pilot decision\nChoose one of two workshops for next week, or run neither for a contribution of $0.\nConfirmed demand: Print 12 seats, Clay 8 seats. Each attendee buys one seat.\nPer seat after materials: Print contributes $8, Clay contributes $14.\nWeekly setup: Print costs $24 and Clay costs $32, paid once only for the chosen workshop.\nThe room holds 12 people. Sell the smaller of confirmed demand and available places.\nAim: choose the highest weekly contribution after setup. Ignore all other costs for this pilot.\nA coordinator can prepare the booking sheet. Check its seat total against demand and the room limit.",
+    "summary": "A fictional studio has one week and one room. Decide which workshop pays for its setup and leaves the most money.",
+    "concepts": [
+      {
+        "plan": {
+          "target": "adapt",
+          "treatment": "essential",
+          "impact": "A popular workshop may leave less after materials and setup.",
+          "effort": "small",
+          "effortReason": "Compare two seat totals and subtract each setup once.",
+          "why": "You own the choice even if the room changes."
+        },
+        "title": "Choosing a workshop",
+        "sourceQuote": "The room holds 12 people. Sell the smaller of confirmed demand and available places.",
+        "sourceLine": 6,
+        "why": "You own the choice even if the room changes.",
+        "importance": "core",
+        "requires": [],
+        "taskType": "Predict",
+        "question": "With the original 12-place room, which option leaves the most money this week? Explain how you compared the options.",
+        "history": [],
+        "nextTask": {
+          "kind": "Predict",
+          "context": "",
+          "question": "With the original 12-place room, which option leaves the most money this week? Explain how you compared the options.",
+          "predictionOptions": [
+            {
+              "value": "print",
+              "label": "Print workshop"
+            },
+            {
+              "value": "clay",
+              "label": "Clay workshop"
+            },
+            {
+              "value": "neither",
+              "label": "Run neither"
+            }
+          ]
+        },
+        "coaching": [
+          {
+            "request": "I do not understand what contribution means. Why does selling more seats not settle the decision?",
+            "sourceQuote": "Per seat after materials: Print contributes $8, Clay contributes $14.",
+            "foundation": "Contribution is per-seat profit after materials, minus setup.",
+            "explanation": "Contribution here means the money each seat brings in after paying for materials, before the weekly setup cost is subtracted. Selling more seats increases contribution, but the setup cost is paid once per workshop, so the decision depends on the total contribution minus setup, not just the number of seats sold.",
+            "example": "Suppose a stall sells cakes: each cake gives $5 after ingredients, and the stall costs $15 to set up. If you sell 4 cakes, contribution is 4 × $5 = $20, then minus setup $15 leaves $5. Selling more cakes raises contribution, but setup is a fixed cost you pay once, so the best choice depends on both the per-seat amount and the setup cost, not just the number sold.",
+            "beforeAttempt": 0,
+            "goal": "Choose a workshop and defend the choice if room capacity changes",
+            "at": "2026-11-28T04:01:56.762Z"
+          },
+          {
+            "request": "I still don't get the cost paid once. Can you show it with two or three things I sell at a stall?",
+            "sourceQuote": "Weekly setup: Print costs $24 and Clay costs $32, paid once only for the chosen workshop.",
+            "foundation": "Setup cost is a single fixed charge per workshop.",
+            "explanation": "A cost paid once means it is a fixed setup charge, not a per-item cost. In the artifact, Print costs $24 and Clay costs $32, each paid only if that workshop runs, regardless of how many seats are sold. So you subtract that single amount from the total contribution after materials, not once per seat.",
+            "example": "Suppose you sell three things at a stall: candles at $4 each, soaps at $6 each, and mugs at $3 each. The stall fee is $10, paid once no matter how many you sell. If you sell 2 candles, 1 soap, and 3 mugs, your total before the fee is (2×$4)+(1×$6)+(3×$3)=$8+$6+$9=$23. Then subtract the one-time $10 fee, leaving $13. The fee is not charged per item—it is a single fixed cost for running the stall at all.",
+            "beforeAttempt": 0,
+            "goal": "Choose a workshop and defend the choice if room capacity changes",
+            "at": "2026-11-28T04:01:59.422Z"
+          }
+        ]
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "learn",
+          "impact": "Uncounted costs could matter to a full profit forecast.",
+          "effort": "small",
+          "effortReason": "Read the stated scope of the pilot.",
+          "why": "When presenting the choice, you need to explain what the estimate covers."
+        },
+        "title": "What the estimate includes",
+        "sourceQuote": "Aim: choose the highest weekly contribution after setup. Ignore all other costs for this pilot.",
+        "sourceLine": 7,
+        "why": "When presenting the choice, you need to explain what the estimate covers.",
+        "importance": "supporting",
+        "requires": [],
+        "taskType": "Explain",
+        "question": "A colleague calls the winning weekly contribution the studio's final profit. What assumption in the brief would you point out, and why?",
+        "history": []
+      },
+      {
+        "plan": {
+          "target": "explain",
+          "treatment": "delegate",
+          "impact": "An inflated seat count makes the workshop look more attractive.",
+          "effort": "small",
+          "effortReason": "Check one total against two limits.",
+          "why": "A coordinator or AI can draft the sheet. Check the count against confirmed demand and room capacity."
+        },
+        "title": "Checking the booking sheet",
+        "sourceQuote": "A coordinator can prepare the booking sheet. Check its seat total against demand and the room limit.",
+        "sourceLine": 8,
+        "why": "A coordinator or AI can draft the sheet. Check the count against confirmed demand and room capacity.",
+        "importance": "supporting",
+        "requires": [],
+        "taskType": "Apply",
+        "question": "An AI-produced booking sheet lists ten Clay attendees. Which figures would you check before using it?",
+        "history": []
+      }
+    ],
+    "revision": 3,
+    "created": "2026-11-28T04:01:54.356Z",
+    "exercise": "workshop",
+    "id": "b75f2124-0b8d-4be8-b159-c75df3ad9ca5"
+  }
+}

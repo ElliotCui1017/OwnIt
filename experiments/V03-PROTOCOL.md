@@ -1,0 +1,3 @@
+# V0.3 risk check
+
+Six hand-authored public fixtures frozen before implementation. Record first judgment, second review when dispatched, final disposition, receipts and elapsed time. Report all attempts, including invalid responses. Positive claims require both checks. A refusal, negative assessment or withheld assessment is acceptable for no-credit. For the two invalid transfer tasks the expected disposition is withheld. One is deliberately constructed so the previous rule produces the same numerical answer. No tuning of labels after execution. These small targeted fixtures measure specific failure paths.

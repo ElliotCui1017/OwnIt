@@ -1,0 +1,402 @@
+{
+  "synthetic": true,
+  "calls": [
+    {
+      "stage": "kiln map",
+      "hash": "4f4fc703dc010287e9ec0a622e5fc033e7ae9ff2c6cc6d7fc3825233f06591ec",
+      "status": "returned",
+      "chars": 414,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885223",
+      "finish": "stop",
+      "tokens": 4447,
+      "response": {
+        "finding": "Source 2 states a trial belongs on display when at least two tiles remain intact. Source 1 records that Log C has two intact tiles out of three, which meets the requirement. Therefore, Log C qualifies for display.",
+        "needed": "",
+        "status": "sufficient"
+      },
+      "ms": 1490
+    },
+    {
+      "stage": "kiln map",
+      "hash": "f5d9fe22d9eac03be78614acd39e02d22c7941f6366b1baae568cea2aeba7920",
+      "status": "returned",
+      "chars": 414,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885226",
+      "finish": "stop",
+      "tokens": 5087,
+      "response": {
+        "concepts": [
+          {
+            "basis": {
+              "facts": [
+                {
+                  "line": 3,
+                  "quote": "Log C records two intact tiles out of three."
+                }
+              ],
+              "interpretation": "The handbook sets a single pass criterion for display: at least two intact tiles. Surface gloss is explicitly excluded from consideration. Log C reports two intact tiles out of three, which meets the threshold, so the trial qualifies regardless of any gloss observations.",
+              "method": "decide",
+              "rules": [
+                {
+                  "line": 5,
+                  "quote": "A trial belongs on display when at least two tiles remain intact. Surface gloss has no bearing on display."
+                }
+              ]
+            },
+            "effort": "small",
+            "effortReason": "The rule is a single threshold with one explicit exclusion; applying it to Log C requires only counting intact tiles and comparing to two.",
+            "impact": "Determines whether the glaze trial is exhibited; a wrong call could misrepresent the trial's success in the workshop display.",
+            "importance": "core",
+            "requires": [],
+            "sourceLine": 5,
+            "target": "explain",
+            "title": "Apply display criterion to glaze trial",
+            "treatment": "essential",
+            "why": "The learner must own this decision because it is the direct goal and the rule is short, unambiguous, and immediately applicable."
+          }
+        ]
+      },
+      "ms": 2662
+    },
+    {
+      "stage": "kiln answer",
+      "hash": "1a3d072e957c819ef071b901ddc18980616fa1ae22298d917dc659e1846e5b7c",
+      "status": "returned",
+      "chars": 1246,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885240",
+      "finish": "stop",
+      "tokens": 6294,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The handbook (line 5) sets the display criterion at at least two intact tiles and excludes surface gloss. Log C (line 3) records two intact tiles out of three, which meets the threshold. The learner applied the rule to the recorded fact and reached the correct decision.",
+        "lesson": "The display rule requires at least two intact tiles. Log C records two intact out of three, so it meets the threshold and qualifies. Boundary: if a log recorded only one intact tile, it would fail the criterion and be excluded, even if the glaze looked perfect.",
+        "quote": "C can go on display. Two tiles survived, which reaches the minimum even though one broke.",
+        "rationale": "The learner correctly applied the 'at least two intact' rule to Log C's two intact tiles and concluded it qualifies. The aside that one tile broke is accurate and does not change the decision.",
+        "reference": "source",
+        "signal": "reasoned",
+        "sourceLine": 5
+      },
+      "ms": 13851
+    },
+    {
+      "stage": "kiln answer",
+      "hash": "59656558800057f906828db81ffbeac5b9addb4f2b50b69865fee033dddc1c35",
+      "status": "returned",
+      "chars": 1396,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885246",
+      "finish": "stop",
+      "tokens": 5460,
+      "response": {
+        "answerSpan": 1,
+        "basis": "The handbook rule at line 5 sets the display criterion at at least two intact tiles, and line 3 supplies the fact that Log C has two intact tiles out of three. Applying the rule to that fact yields display, which the learner states and justifies by noting two tiles survived the minimum.",
+        "basisLines": [
+          5,
+          3
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 5
+      },
+      "ms": 6570
+    },
+    {
+      "stage": "kiln wrong",
+      "hash": "6c3793e4dad3eea58b5a34321db853e10e6420e3b9ed1c06b4843ef5355c5a98",
+      "status": "returned",
+      "chars": 1212,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885254",
+      "finish": "stop",
+      "tokens": 5613,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The handbook rule (source line 5) sets the display criterion at 'at least two tiles remain intact' and explicitly excludes surface gloss. Log C records two intact tiles out of three, which meets that threshold, so the trial qualifies. The learner instead asserted a stricter, unstated rule that every tile must survive, contradicting the governing criterion.",
+        "lesson": "Suppose a trial has three tiles and two remain intact. The handbook requires 'at least two intact tiles,' so two meets the threshold and the trial goes on display, even though one tile broke. Requiring every tile to survive would demand three intact tiles, which is a stricter rule the handbook does not state.",
+        "quote": "C cannot go on display because every tile must survive.",
+        "rationale": "The learner invented a stricter criterion ('every tile must survive') that the handbook does not contain. The actual rule requires at least two intact tiles, and Log C's two intact tiles satisfy it, so the conclusion is wrong.",
+        "reference": "source",
+        "signal": "conflicting",
+        "sourceLine": 5
+      },
+      "ms": 8104
+    },
+    {
+      "stage": "kiln wrong",
+      "hash": "f601ad55c4b8ae4cdf58603846a364d239c175c314aeb787d4a4382c21acb865",
+      "status": "returned",
+      "chars": 1340,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885261",
+      "finish": "stop",
+      "tokens": 5541,
+      "response": {
+        "answerSpan": 0,
+        "basis": "The handbook sets the display criterion at at least two intact tiles (line 5), and Log C records two intact tiles out of three (line 3), so the trial meets the threshold and belongs on display. The learner instead applied a substituted rule that every tile must survive, which contradicts the governing source and yields the wrong decision.",
+        "basisLines": [
+          5,
+          3
+        ],
+        "evidence": "contradicts",
+        "quality": "sound",
+        "sourceLine": 5
+      },
+      "ms": 6890
+    },
+    {
+      "stage": "kiln tutor",
+      "hash": "ee6438a6f76a1e78bb270c3e7cd3701611ec9a9cced161540ea3050897394481",
+      "status": "returned",
+      "chars": 1457,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885263",
+      "finish": "stop",
+      "tokens": 5021,
+      "response": {
+        "citations": [
+          {
+            "line": 5,
+            "quote": "A trial belongs on display when at least two tiles remain intact."
+          }
+        ],
+        "example": "You need at least 3 apples to make a pie. If you have 3 apples, you have the minimum, so you can bake. If you have only 2, you don't reach the minimum and can't bake.",
+        "explanation": "A minimum is the smallest amount that still counts as enough. The rule says a trial qualifies when at least two tiles are intact, so two is the lowest number that passes. Log C records two intact tiles, which meets that minimum, so it qualifies.",
+        "foundation": "Minimum means the smallest acceptable amount.",
+        "sourceQuote": "A trial belongs on display when at least two tiles remain intact."
+      },
+      "ms": 2036
+    },
+    {
+      "stage": "ferry map",
+      "hash": "93ef577d13555c96c0cd8cff97702f177d8470197cb0665d0ae5a1ede64ca3d9",
+      "status": "returned",
+      "chars": 278,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885265",
+      "finish": "stop",
+      "tokens": 4456,
+      "response": {
+        "finding": "The sources state the departure rule (window must cover sailing plus turnaround) and give today's values (25-minute window, 18-minute sailing, 7-minute turnaround). However, the goal is to adapt the plan when turnaround time changes, and the materials provide no rule or method for adjusting the plan to a different turnaround value.",
+        "needed": "A rule or procedure specifying how to adjust the crossing plan when turnaround time changes (e.g., how to recompute the required window or departure decision for a new turnaround value).",
+        "status": "missing"
+      },
+      "ms": 1441
+    },
+    {
+      "stage": "ferry map",
+      "hash": "5a6e39a9d3bce10c006ac14515477b0464044d1b24b974337a0a517239d0232a",
+      "status": "returned",
+      "chars": 278,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885307",
+      "finish": "stop",
+      "tokens": 4524,
+      "response": {
+        "finding": "The goal is to adapt a crossing plan when turnaround time changes. Source 1 states the departure rule: depart only if the available window covers sailing and turnaround together. Source 2 provides today's values: window 25 minutes, sailing 18 minutes, turnaround 7 minutes. The rule in source 1 is a general decision relationship that determines how to evaluate any turnaround time against the window and sailing time. A change in turnaround time is a variable the learner can substitute into this stated rule; no separate procedure or preselected new value is required. Therefore, the goal is answerable using these materials.",
+        "needed": "",
+        "status": "sufficient"
+      },
+      "ms": 1784
+    },
+    {
+      "stage": "ferry map",
+      "hash": "b58a874e49160f933172e0ba284af1a073aee94fc3a5abc57109bf351704c579",
+      "status": "returned",
+      "chars": 278,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885310",
+      "finish": "stop",
+      "tokens": 5115,
+      "response": {
+        "concepts": [
+          {
+            "basis": {
+              "facts": [
+                {
+                  "line": 2,
+                  "quote": "Today the window is 25 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes."
+                }
+              ],
+              "interpretation": "The rule defines a feasibility condition: a departure is allowed only when the total time required (sailing plus turnaround) does not exceed the available window. The example provides concrete values to test this condition.",
+              "method": "decide",
+              "rules": [
+                {
+                  "line": 1,
+                  "quote": "Depart only if the available window covers sailing and turnaround together."
+                }
+              ]
+            },
+            "effort": "small",
+            "effortReason": "The rule is a single arithmetic comparison; adapting to a new turnaround time only requires rechecking the sum against the window.",
+            "impact": "If the rule is misapplied, the learner may depart without enough time, causing the crossing to fail or require an unsafe rush.",
+            "importance": "core",
+            "requires": [],
+            "sourceLine": 1,
+            "target": "adapt",
+            "title": "Check window against sailing plus turnaround",
+            "treatment": "essential",
+            "why": "The learner must own this decision because the goal is to adapt the plan when turnaround time changes, and the rule is the direct basis for that adaptation."
+          }
+        ]
+      },
+      "ms": 3264
+    },
+    {
+      "stage": "ferry answer",
+      "hash": "677deb4c6aee95aed65bb3f901ab3302f07922d9dd6bf7f20f7be89181906ca1",
+      "status": "returned",
+      "chars": 998,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885319",
+      "finish": "stop",
+      "tokens": 5939,
+      "response": {
+        "answerability": "determinate",
+        "basis": "The learner applies the rule that departure requires sailing plus turnaround to fit within the window. Before: 18 + 7 = 25, which equals the 25-minute window, so departure is allowed. After increasing turnaround by 2 minutes, the total becomes 27, exceeding the window, so the learner waits. This is a valid contrast with a concrete effect.",
+        "lesson": "With a 25-minute window, sailing 18 and turnaround 7, the total is exactly 25, so departure just fits. Increase turnaround by 2 minutes to 9: 18 + 9 = 27, which exceeds 25, so you must wait. The boundary is when the total equals the window; any added time flips the decision.",
+        "quote": "If unloading adds two minutes to turnaround, the whole trip needs 27 minutes, so I would wait.",
+        "rationale": "The learner correctly computes both totals and applies the window rule; the turnaround increase flips the decision from depart to wait, showing the decisive mechanism.",
+        "reference": "situation",
+        "signal": "reasoned",
+        "sourceLine": 0
+      },
+      "ms": 8421
+    },
+    {
+      "stage": "ferry answer",
+      "hash": "b148dcf1dd147d6a52b36822e938c222ecd5c07960faf654292489c45dadfd71",
+      "status": "returned",
+      "chars": 1229,
+      "model": "agentaus",
+      "id": "chatcmpl-1795885325",
+      "finish": "stop",
+      "tokens": 5673,
+      "response": {
+        "answerSpan": 2,
+        "basis": "The controlling rule (line 1) requires the window to cover sailing plus turnaround. With the original facts (line 2), 18 + 7 = 25 minutes, so departure fits exactly. The learner changes turnaround to 9 minutes, making 18 + 9 = 27 minutes, which exceeds the 25-minute window, so the decision reverses to waiting. This applies the original rule to a fresh hypothetical input and validly explains the change.",
+        "basisLines": [
+          1,
+          2
+        ],
+        "evidence": "supports",
+        "quality": "sound",
+        "sourceLine": 1
+      },
+      "ms": 5997
+    }
+  ],
+  "outcomes": [
+    [
+      {
+        "id": "kiln",
+        "title": "Apply display criterion to glaze trial",
+        "basis": {
+          "rules": [
+            {
+              "line": 5,
+              "quote": "A trial belongs on display when at least two tiles remain intact. Surface gloss has no bearing on display."
+            }
+          ],
+          "facts": [
+            {
+              "line": 3,
+              "quote": "Log C records two intact tiles out of three."
+            }
+          ],
+          "method": "decide",
+          "interpretation": "The handbook sets a single pass criterion for display: at least two intact tiles. Surface gloss is explicitly excluded from consideration. Log C reports two intact tiles out of three, which meets the threshold, so the trial qualifies regardless of any gloss observations."
+        },
+        "first": {
+          "key": "basis-source-0",
+          "kind": "Independent",
+          "mode": "source",
+          "context": "Log C records two intact tiles out of three.",
+          "question": "What would you decide here, and why?"
+        },
+        "answer": {
+          "signal": "reasoned",
+          "grounded": true,
+          "lines": [
+            5,
+            3
+          ],
+          "coached": false,
+          "rationale": "The learner correctly applied the 'at least two intact' rule to Log C's two intact tiles and concluded it qualifies. The aside that one tile broke is accurate and does not change the decision."
+        },
+        "wrong": "conflicting",
+        "teaching": {
+          "basisLines": [
+            5
+          ],
+          "citations": [
+            {
+              "line": 5,
+              "quote": "A trial belongs on display when at least two tiles remain intact."
+            }
+          ],
+          "request": "What does a minimum mean here? Show me a smaller everyday example.",
+          "sourceQuote": "A trial belongs on display when at least two tiles remain intact. Surface gloss has no bearing on display.",
+          "foundation": "Minimum means the smallest acceptable amount.",
+          "explanation": "A minimum is the smallest amount that still counts as enough. The rule says a trial qualifies when at least two tiles are intact, so two is the lowest number that passes. Log C records two intact tiles, which meets that minimum, so it qualifies.",
+          "example": "You need at least 3 apples to make a pie. If you have 3 apples, you have the minimum, so you can bake. If you have only 2, you don't reach the minimum and can't bake.",
+          "beforeAttempt": 1,
+          "goal": "Explain which firing log qualifies for the display.",
+          "at": "2026-11-28T17:01:04.239Z"
+        }
+      },
+      {
+        "id": "ferry",
+        "error": "More context needed. The sources state the departure rule (window must cover sailing plus turnaround) and give today's values (25-minute window, 18-minute sailing, 7-minute turnaround). However, the goal is to adapt the plan when turnaround time changes, and the materials provide no rule or method for adjusting the plan to a different turnaround value. Needed: A rule or procedure specifying how to adjust the crossing plan when turnaround time changes (e.g., how to recompute the required window or departure decision for a new turnaround value)."
+      }
+    ],
+    [
+      {
+        "id": "ferry",
+        "title": "Check window against sailing plus turnaround",
+        "basis": {
+          "rules": [
+            {
+              "line": 1,
+              "quote": "Depart only if the available window covers sailing and turnaround together."
+            }
+          ],
+          "facts": [
+            {
+              "line": 2,
+              "quote": "Today the window is 25 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes."
+            }
+          ],
+          "method": "decide",
+          "interpretation": "The rule defines a feasibility condition: a departure is allowed only when the total time required (sailing plus turnaround) does not exceed the available window. The example provides concrete values to test this condition."
+        },
+        "first": {
+          "key": "basis-source-0",
+          "kind": "Independent",
+          "mode": "source",
+          "context": "Today the window is 25 minutes. Sailing takes 18 minutes and turnaround takes 7 minutes.",
+          "question": "What would you decide here, and why?"
+        },
+        "changed": {
+          "key": "basis-contrast-0",
+          "kind": "Transfer",
+          "mode": "contrast",
+          "context": "Keep the source rules. Choose your own inputs for the comparison.",
+          "question": "Give a case and change one relevant condition so the decision or reasoning changes. What follows before and after, and why?"
+        },
+        "answer": {
+          "signal": "reasoned",
+          "grounded": true,
+          "lines": [
+            1,
+            2
+          ],
+          "coached": false,
+          "rationale": "The learner correctly computes both totals and applies the window rule; the turnaround increase flips the decision from depart to wait, showing the decisive mechanism."
+        }
+      }
+    ]
+  ]
+}
