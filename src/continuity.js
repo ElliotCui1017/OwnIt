@@ -213,7 +213,7 @@ export function profile(sessions, reports, includeJournal=true, diffs=new Map())
         actions.push({...action,id:s.id,name:s.name,goal:s.goal,created:s.created});
     }
     s.concepts.forEach((n,i) => {
-      if(includeJournal) for (const h of n.history) journal.push({ id:s.id, name:s.name, index:i, title:n.title,
+      if(includeJournal) for (const [attempt,h] of n.history.entries()) journal.push({ id:s.id, name:s.name, index:i, attempt, title:n.title,
         from:h.crossApplication && byId.has(h.task.application?.link.id) ? {id:h.task.application.link.id,index:h.task.application.link.index,name:byId.get(h.task.application.link.id).name} : undefined,
         at:h.at, goal:h.goal ?? "Original goal not recorded", question:h.task.question, context:h.task.context, answer:h.answer,
         anchor:n.sourceQuote, basisQuote:h.basisQuote, rationale:h.rationale, status:readingLabel(h) });

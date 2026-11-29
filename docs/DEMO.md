@@ -1,5 +1,9 @@
 # Three-minute walkthrough · One room, two workshops
 
+## Move from the example to your work
+
+After the offline example, open the running workspace. Try “Can we open if a volunteer drops out?” with the fictional reading-room memo. Alternatively pick a folder and compare where an outcome is described with where its conditions are defined. Pause from the decision, reopen it and inspect the original answer once you have one. Choosing a prompt or opening the offline demo makes no model request. [Local workspace](http://127.0.0.1:4328/) · [External trial guide](EXTERNAL-TRIAL.md)
+
 ## Standalone walkthrough
 
 Download and open the demo HTML in your browser. Choose English or Simplified Chinese in the header. The choices and status labels follow that preference. The original brief, tutor reply and evidence excerpts are available in the language in which they were recorded. [Downloadable demo file](try/index.html)

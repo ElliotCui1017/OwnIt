@@ -6,7 +6,7 @@ Keep the source evidence, learner input, hypothetical changes and model interpre
 
 ## Development and release
 
-`main` is the long-term product branch. Verify changes against a disposable database and an extracted source distribution before promoting a revision to the managed host. The current release is `v1.13.0`. Local versions `v1.12.0`, `v1.11.0`, `v1.10.0`, `v1.9.1`, `v1.9.0`, `v1.8.1` and `v1.8.0` are managed rollback points. [Project import and release evidence](docs/DECISION-LOCATION.md)
+`main` is the long-term product branch. Verify changes against a disposable database and an extracted source distribution before promoting a revision to the managed host. The current release is `v1.14.0`. [Workspace review and verification](docs/WORKSPACE-QUALITY.md). Local versions `v1.13.0`, `v1.12.0`, `v1.11.0`, `v1.10.0`, `v1.9.1`, `v1.9.0`, `v1.8.1` and `v1.8.0` are managed rollback points. [Project import and release evidence](docs/DECISION-LOCATION.md)
 
 For a source distribution, use PowerShell 7.4+ in a Git checkout. The packager selects committed source, examples, tests, experiments and the public reviewer documents. It excludes Git history, local environment files, personal SQLite databases, installed dependencies and internal delivery notes. Use a fresh destination.
 

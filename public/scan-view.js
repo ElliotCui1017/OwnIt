@@ -40,13 +40,25 @@ export async function scanView({main,api,html,submit,params}) {
     <label>${ui("What are you responsible for?")}<textarea class="text-input" rows="2" id="scanGoal" maxlength="240" placeholder="${ui("Describe a change, a surprising result, or a decision you need to make.")}"></textarea></label>
     <button class="secondary" id="suggest" disabled>${ui("Suggest a short path")}</button>`}
     <div id="proposals"></div></section>`;
+  let proposedGoal;
+  if (!id) $("#scanGoal").addEventListener("input", () => {
+    const changed = proposedGoal !== undefined && $("#scanGoal").value.trim() !== proposedGoal;
+    $("#proposals").hidden = changed;
+    $("#scanStatus").textContent = changed ? ui("Your question changed. Suggest a path again to use the new goal.") : scan ? scan.records.length + " " + ui("eligible text files") : "";
+  });
+  if (!id && params.get("question") === "1") {
+    try {
+      $("#scanGoal").value = sessionStorage.getItem("ownit-folder-question") ?? "";
+      $("#scanGoal").addEventListener("input", () => { try { sessionStorage.setItem("ownit-folder-question", $("#scanGoal").value); } catch {} });
+    } catch {}
+  }
   $("#pickFolder").onclick=()=>$("#folder").click();
   $("#pickFiles").onclick=()=>$("#files").click();
   for(const input of [$("#folder"),$("#files")])input.onchange=async()=>{
     if(!input.files.length)return;
     const request=++serial;
     $("#scanStatus").textContent=ui("Reading selected files locally…");
-    plan=[];scan=null;$("#proposals").replaceChildren();$("#inventory").replaceChildren();
+    proposedGoal=undefined;$("#proposals").hidden=false;plan=[];scan=null;$("#proposals").replaceChildren();$("#inventory").replaceChildren();
     if(!id)$("#suggest").disabled=true;
     const result=await inventory([...input.files],input.id==="folder");
     if(request!==serial)return;
@@ -107,10 +119,13 @@ export async function scanView({main,api,html,submit,params}) {
     $("#role").onchange=()=>choose().catch(e=>{$("#release").textContent=ui(e.message);});
     await choose();return;
   }
-  $("#scanGoal").oninput=()=>{plan=[];$("#proposals").replaceChildren();};
+
   $("#suggest").onclick=()=>{
     if(!$("#scanGoal").value.trim()){$("#scanGoal").focus();return;}
     const files=available(),goal=$("#scanGoal").value.trim();
+    proposedGoal=goal;
+    $("#proposals").hidden=false;
+    $("#scanStatus").textContent=scan.records.length+" "+ui("eligible text files");
     plan=suggest(files,goal,{chinese:learningLanguage()==="zh-CN"});
     nextUnit=plan.length;
     render();
@@ -132,6 +147,7 @@ export async function scanView({main,api,html,submit,params}) {
         </div>
         ${u.choices?.length>1 && (!u.weak || u.manual)?`<label>${ui("Which decision do you own?")}<select class="text-input" data-choice>${u.choices.slice(0,u.more?undefined:5).map((c,n)=>`<option value="${n}" ${n===(u.selected??0)?"selected":""}>${html(c.symbol)} · ${html(c.primary)} L${c.parts[0].start}</option>`).join("")}</select></label>`:""}
         ${u.choices?.length>1 && (!u.weak || u.manual)?`<details class="block" data-compare><summary>${ui("Compare the source passages")}</summary>
+          <p>${ui("Look for a condition that changes the outcome. If a passage only describes what happened, compare another or include the missing rule.")}</p>
           ${u.choices.slice(0,u.more?undefined:5).map((c,n)=>`<div class="block"><strong>${html(c.symbol)}</strong>
             ${c.parts.map(p=>`<p>${html(p.path)} · L${p.start}–${p.end}</p><pre class="anchor">${html(comparisonLines(p))}</pre>`).join("")}
             <button class="minor" data-use="${n}" ${n===(u.selected??0)?"disabled":""}>${ui("Use these passages")}</button></div>`).join("")}</details>`:""}
@@ -150,11 +166,12 @@ export async function scanView({main,api,html,submit,params}) {
         <div ${u.weak && !u.manual?"hidden":""}>
         ${u.partial?`<p>${ui("Only part of this definition fits. Check the surrounding conditions before saving.")}</p>`:""}
         ${u.depth?`<p>${ui(u.depth==="adapt"?"Suggested evidence: independently predict and explain a changed outcome.":"Suggested evidence: independently explain this decision and its conditions.")}</p>`:""}
+        <details class="block" data-settings ${editing || u.settingsOpen ? "open" : ""}><summary>${ui("Edit title, goal and prerequisites")}</summary>
         <label>${ui("Unit title")}<input data-title class="text-input" maxlength="100" value="${html(u.title)}"></label>
         <label>${ui("Learning goal")}<input data-goal ${editing?.session?"readonly":""} class="text-input" maxlength="240" value="${html(u.goal)}"></label>
         <label>${ui("Knowledge to bring")}<input class="text-input" maxlength="240" data-foundation value="${html(u.foundation??"")}"></label>
         <p class="hint">${ui("Names used here with a matching imported definition")} · ${html(u.uses?.join(", ")||"—")}</p>
-        <fieldset><legend>${ui("Earlier units you need to understand first")}</legend>${plan.slice(0,i).map(p=>`<label><input type="checkbox" data-req="${html(p.key)}" ${u.requires.includes(p.key)?"checked":""}> ${html(p.title)}</label>`).join("")||ui("No prerequisite")}</fieldset>
+        <fieldset><legend>${ui("Earlier units you need to understand first")}</legend>${plan.slice(0,i).map(p=>`<label><input type="checkbox" data-req="${html(p.key)}" ${u.requires.includes(p.key)?"checked":""}> ${html(p.title)}</label>`).join("")||ui("No prerequisite")}</fieldset></details>
         ${u.parts.map((p,j)=>`<details class="block" data-part="${j}"><summary>${html(p.path)} · L${p.start}–${p.end}</summary>
           <label>${ui("Source file")}<select class="text-input" data-path>${opts(p.path)}</select></label>
           <label>${ui("First line")}<input data-start type="number" min="1" value="${p.start}"></label><label>${ui("Last line")}<input data-end type="number" min="1" value="${p.end}"></label>
@@ -167,6 +184,7 @@ export async function scanView({main,api,html,submit,params}) {
     for(const section of main.querySelectorAll("[data-proposal]")){
       const i=Number(section.dataset.proposal),u=plan[i];
       const choice=section.querySelector("[data-choice]");
+      section.querySelector("[data-settings]").ontoggle=e=>{u.settingsOpen=e.currentTarget.open;};
       function selectChoice(n){
         const c=u.choices[n];
         Object.assign(u,{guide:false,match:null,gaps:[],depth:null},c,{selected:n,parts:[...c.parts]});render();
@@ -244,7 +262,9 @@ export async function scanView({main,api,html,submit,params}) {
       const proposals=plan.map(({key,title,goal,responsibility,foundation,requires,parts})=>({key,title,goal,responsibility,foundation,requires,parts,missing:missing({parts},index)}));
       const payload=editing?{action:"editMaterial",unit:editing.key,stamp:project.stamp,proposal:proposals[0]}:{name:$("#scanName").value,plan:proposals};
       if(new TextEncoder().encode(JSON.stringify(payload)).length>89000)throw Error("Shorten the selected excerpts before saving the path.");
-      const p=await api(route,payload);location.assign("/?project="+encodeURIComponent(p.id));
+      const p=await api(route,payload);
+      if(params.get("question")==="1")try{sessionStorage.removeItem("ownit-folder-question");}catch{}
+      location.assign("/?project="+encodeURIComponent(p.id));
     });
   }
   function missing(u,index) {

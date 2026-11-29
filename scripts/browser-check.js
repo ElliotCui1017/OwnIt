@@ -42,9 +42,9 @@ try {
     await page.locator("#filename").inputValue(),
     "shipping-test.js",
   );
-  await page.getByRole("radio", { name: "Set my own goal" }).check();
+
   await page
-    .getByRole("textbox", { name: "Your learning goal" })
+    .getByLabel("Your learning goal")
     .fill("Explain the cache expiry boundary");
   await page.getByRole("button", { name: "Find my learning priorities" }).click();
   await page
@@ -161,6 +161,7 @@ try {
     .filter({ hasText: "Prepare to explain" })
     .waitFor();
   await page.getByText("Evidence history (2)").waitFor();
+  await page.locator(".session-options > summary").click();
   await page.locator("#trialNotes").click();
   await page
     .locator("#reflection")
@@ -168,6 +169,7 @@ try {
   await page.locator("#saveNotes").click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
   await page.reload();
+  await page.locator(".session-options > summary").click();
   await page.locator("#trialNotes").click();
   assert.match(
     await page.locator("#reflection").inputValue(),
@@ -180,7 +182,8 @@ try {
   await page
     .getByRole("button", { name: "Delete session", exact: true })
     .click();
-  await page.getByRole("heading", { name: "Bring your work" }).waitFor();
+  await page.getByRole("heading", { name: "What do you need to decide?" }).waitFor();
+  await page.locator("#startExcerpt").click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
     path: fileURLToPath(new URL("import-mobile.png", dir)),
@@ -244,7 +247,8 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(errors, []);
   await page.goto("http://127.0.0.1:" + server.address().port);
-  await page.getByRole("link",{name:"Import different work"}).click();
+  await page.getByRole("link",{name:"Start another question"}).click();
+  await page.locator("#startExcerpt").click();
   await page.locator("#quickStart").click();
   await page.getByLabel("Your reasoning").waitFor();
   await page

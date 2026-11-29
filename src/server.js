@@ -241,7 +241,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
         const current=sessions.filter(s=>!previous.has(s.id)).sort((a,b)=>(b.updated??b.created).localeCompare(a.updated??a.created));
         const diffs=new Map(), byId=new Map(sessions.map(s=>[s.id,s]));
         const {actions}=profile(sessions,reports,false,diffs);
-        return json(200,{configured:configured(),current:current.map(s=>({id:s.id,name:s.name,goal:s.goal,updated:s.updated??s.created,
+        return json(200,{configured:configured(),projects:projects.list().filter(project=>project.id!=="ownit"),current:current.map(s=>({id:s.id,name:s.name,goal:s.goal,updated:s.updated??s.created,
           tracking:!!s.tracking, decisions:revisitInfo(s,diffs.get(s.id),id=>byId.get(id)).map((r,i)=>({index:i,title:s.concepts[i].title,
             baselineAt:r.reference?.at,lastExposureAt:r.lastExposureAt,result:r.results.at(-1)}))})),next:actions[0],shortNext:actions.toSorted((a,b)=>orderActions(a,b,true))[0]});
       }

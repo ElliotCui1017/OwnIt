@@ -1,6 +1,6 @@
 # Try OwnIt on one decision
 
-Ask the person who invited you for the V1.8.1 source ZIP with the reviewer materials. You can open `docs/try/index.html` in a browser to try the preset workshop and see how an answer survives a revision. The static demo requires no account, installation, server or key. For a trial on your own work, use the local app.
+Download the current source ZIP linked in the README. The original internship screening snapshot has its own permanent link there. You can open `docs/try/index.html` in a browser to try the preset workshop and see how an answer survives a revision. The static demo requires no account, installation, server or key. For a trial on your own work, use the local app.
 
 ## Start the local app
 
@@ -10,9 +10,9 @@ Ask the person who invited you for the V1.8.1 source ZIP with the reviewer mater
 
 ## First visit
 
-1. Pick one function, analysis or decision memo with a decision you genuinely need to explain or change. Use a short excerpt you have permission to share with Agentaus. Start from [Import work](http://127.0.0.1:4328/?import=1) and state what you need to do. For an installation check, use the [fictional reading-room memo](../experiments/final-import/reading-room.txt).
+1. Pick one function, analysis or decision memo with a decision you genuinely need to explain or change. Use a short excerpt you have permission to share with Agentaus. Start at the [workspace](http://127.0.0.1:4328/). Write your question once. Choose **Use an excerpt** to paste it or **Find material in a folder** to find a passage. For a folder, compare the conditions in the candidate passages, save your chosen path locally, then open the unit you want to study. For an installation check, use the [fictional reading-room memo](../experiments/final-import/reading-room.txt).
 2. Choose **Find my learning priorities**. Inspect the exact outgoing fields before approving. Uncheck related sources you want to leave out. During import you can allow the source check alone or also allow a map of the same material. Later tutoring and assessment have their own previews. If you cancel or restart, reopen the same tab for the draft.
-3. Open the suggested decision. Note what you expect before asking for help. Use **Help me understand** if a step is unclear. Once ready, take a fresh check on changed conditions without help on that task. If you ask for help, record that choice. Keep the original answers and inspect the judgment’s source. Finish when the evidence covers your goal or when you have spent enough time for this visit.
+3. Open the suggested decision. Note what you expect before asking for help. Open **Help me understand** and write where you got stuck. **Find the rule behind the result** adds a request to identify the rule, observations and missing information. Inspect the preview before sending. **Pause this visit** takes you back to the workspace, even before your first answer. Once ready, take a fresh check on changed conditions without help on that task. If you ask for help, record that choice. Keep the original answers and inspect the judgment’s source. Finish when the evidence covers your goal or when you have spent enough time for this visit.
 
 ## Return once when the work changes
 

@@ -1140,3 +1140,22 @@ details pre {
 .study-content .anchor { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width:700px) { .study-grid .study-content { grid-row: 1; } .study-grid { min-width:0; } .study-content { min-width:0; } }
 #prediction { display: block; width: 100%; margin: .4rem 0 .9rem; }
+
+.start-hero h1 { max-width: 15ch; }
+.starting-point, .saved-project { padding: clamp(18px, 3vw, 32px); margin-top: 18px; }
+.starting-point .text-input { max-width: 46rem; display: block; margin: 8px 0 16px; }
+.starting-point .hint, .start-example { margin-top: 14px; }
+.start-example { color: var(--muted); }
+.saved-project { margin-bottom: 18px; }
+.saved-project h2 { margin-bottom: 10px; }
+.session-links, .session-options .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.session-options { padding: 12px 16px; }
+.session-options summary { cursor: pointer; }
+@media (max-width: 700px) {
+  .start-hero .terrain { opacity: .25; }
+  .starting-point .actions { align-items: stretch; }
+  .starting-point a { text-align: center; }
+}
+
+a.primary, a.secondary, a.minor { border-radius: 6px; text-decoration: none; }
+a.primary:hover, a.secondary:hover, a.minor:hover { text-decoration: underline; }

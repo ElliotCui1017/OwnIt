@@ -66,6 +66,11 @@ try {
   await page.locator("#profileNav").click();await page.getByRole("heading",{name:"Next learning action"}).waitFor();
   const profile=await (await page.request.get(root+"/api/profile")).json();
   assert.deepEqual(profile.actions.map(a=>a.index),[1]);assert.equal(profile.journal.length,2);
+  const evidenceLink=page.locator("#dialogBody a[href*='#attempt-']").first();
+  await evidenceLink.locator("xpath=ancestor::details[1]").locator("summary").click();
+  await evidenceLink.click();
+  await page.locator(".evidence:focus").waitFor();
+  assert.equal(await page.locator(".evidence:focus blockquote").first().innerText(),profile.journal[0].answer);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   if(paid){Object.assign(trace,{learned,revised,diff,profile,status:"saved"});save();}

@@ -8,6 +8,10 @@ A local learning workspace for AI-assisted work. Decide what to own or delegate,
 
 I was using AI to build software faster than I could explain the consequences of some changes. I chose this problem and defined what the product should count as evidence. I used Codex to help implement and test OwnIt. The system preserves the learner's answer, records help and uncertainty, and lets the learner question an assessment. The experiments use scripted answers. I would evaluate personal learning outcomes through repeated use on actual work.
 
+## Start in the running app
+
+Bring one question to the workspace. Follow it into an excerpt or folder, ask for the distinction between a rule and a reported outcome, then pause. Reopen an original attempt from **My evidence**. These routes use the same saved work as the project and revision views. [Workspace review](WORKSPACE-QUALITY.md)
+
 ## What to show
 
 On GitHub use **Download raw file** on the demo file page, then open the downloaded HTML in your browser. It takes about three minutes to switch goals, use a worked example, stop after an unassisted preset check and set aside a reused answer. Historical Agentaus replies are labelled on screen. [Standalone demo file](try/index.html) · [Speaking notes](DEMO.md)
@@ -19,4 +23,4 @@ The early experiments exposed answer leakage, missing dependencies and assessmen
 
 ## Review a pinned version
 
-The screening snapshot is V1.8.1 at `a0e41ba`. For the current bilingual interface and demo, download the V1.9.1 source. Start it from an extracted folder. The local replay opens without a key. Live tutoring requires your own Agentaus key and a sharing decision. [Screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [External trial guide](EXTERNAL-TRIAL.md) · [V1.9.1 release record](V191-RELEASE.md)
+The screening snapshot is V1.8.1 at `a0e41ba`. For the current bilingual interface and demo, use the current release linked in the README. Start it from an extracted folder. The local replay opens without a key. Live tutoring requires your own Agentaus key and a sharing decision. [Screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [External trial guide](EXTERNAL-TRIAL.md) · [V1.9.1 release record](V191-RELEASE.md)

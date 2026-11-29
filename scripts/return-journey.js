@@ -73,7 +73,7 @@ try {
   await page.locator("#independence").selectOption("own");
   phase="failure";await click("#judge","/answers",502);
   await page.reload();assert.equal(await page.locator("#answer").inputValue(),answer);
-  await page.locator("#independence").selectOption("own");
+  assert.equal(await page.locator("#independence").inputValue(),"own");
   phase="return";
   const checked=await click("#judge","/answers");
   const result=checked.revisits[0].results.at(-1);

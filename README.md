@@ -8,7 +8,11 @@
 
 OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assisted work can do and what you can explain, predict or safely change. Bring a function, analysis or decision memo and say what you are responsible for. Learn the decision that matters, leave a check for work you delegate, and stop when your evidence covers your goal. When the work changes, reopen the original answer and see which decisions need a fresh check.
 
-## Start with a project folder
+## Start with one question
+
+Open the workspace and write the decision in your own words. Choose **Use an excerpt** if you have the material, or **Find material in a folder** if you still need to locate the rule. Both carry your question forward. To see an example first, choose **See a worked example**. When you pause, the workspace reopens the decision you last visited. **My evidence** links each saved answer to the original attempt. [Workspace](http://127.0.0.1:4328/) · [Browser observations and tradeoffs](docs/WORKSPACE-QUALITY.md)
+
+## Find the rule in a folder
 
 Describe a change, a surprising result or a responsibility. Compare source passages and choose the conditions that govern your outcome. The initial search stays local. You can add a clue or preview an optional goal-only request for Agentaus search terms. Save the passages you choose and open a separate sharing preview to study them. [Import a folder](http://127.0.0.1:4328/?scan=1) · [Study the running OwnIt source](http://127.0.0.1:4328/?scan=ownit)
 
@@ -22,7 +26,7 @@ Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use 
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.13.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.13.0.zip)
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.14.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.14.0.zip)
 
 ```sh
 npm start

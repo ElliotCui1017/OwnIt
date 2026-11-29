@@ -121,7 +121,7 @@ footer { padding-block: .75rem 1.2rem; border-top: 1px solid var(--line); font-s
       <div>
         <p class="eyebrow" data-i18n="Actual study">Actual study</p>
         <h2 data-i18n="Bring one decision you need to own.">Bring one decision you need to own.</h2>
-        <p><span data-i18n="Open the OwnIt source folder with Node.js 24 or later and run">Open the OwnIt source folder with Node.js 24 or later and run</span> <code>npm start</code><span data-i18n=". For live learning, copy">. For live learning, copy</span> <code>.env.example</code> <span data-i18n="to">to</span> <code>.env</code><span data-i18n=", set">, set</span> <code>AGENTAUS_API_KEY</code> <span data-i18n="there and restart. Open">there and restart. Open</span> <code>http://127.0.0.1:4328/?import=1</code><span data-i18n=". Review the exact material before approving each send.">. Review the exact material before approving each send.</span></p>
+        <p><span data-i18n="Open the OwnIt source folder with Node.js 24 or later and run">Open the OwnIt source folder with Node.js 24 or later and run</span> <code>npm start</code><span data-i18n=". For live learning, copy">. For live learning, copy</span> <code>.env.example</code> <span data-i18n="to">to</span> <code>.env</code><span data-i18n=", set">, set</span> <code>AGENTAUS_API_KEY</code> <span data-i18n="there and restart. Open">there and restart. Open</span> <code>http://127.0.0.1:4328/</code><span data-i18n=". Review the exact material before approving each send.">. Review the exact material before approving each send.</span></p>
         <p data-i18n="In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.">In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.</p>
         <a id="repository" data-i18n="Open the source repository" hidden>Open the source repository</a>
       </div>
@@ -143,6 +143,34 @@ const chineseLearningUnavailable = "Agentaus did not return usable Chinese learn
 
 // English interface messages are keys. Model output, source and learner answers do not use this catalog.
 const chineseMessages = {
+  "Start another question": "从另一个问题开始",
+  "Another decision in your workspace": "工作台里另一个待处理的决定",
+  "Edit title, goal and prerequisites": "调整标题、目标和前置知识",
+  "Your question changed. Suggest a path again to use the new goal.": "你的问题已更改。请再次生成路径，按新目标选材。",
+  "Your saved project": "继续已保存的项目",
+  "What do you need to decide?": "你想弄清哪个决定？",
+  "Bring a question from your work. Find the rule behind it, try your reasoning, and stop when you have enough evidence.": "从工作里拿一个具体问题，找出决定结果的规则。试着用自己的话解释，有足够依据时就可以停下。",
+  "Your question or goal (optional)": "你想弄清什么？（可选）",
+  "What would change my decision if the inputs changed?": "例如：如果临时少一名志愿者，我们还能开门吗？",
+  "Continue your excerpt": "继续编辑上次的摘录",
+  "Use an excerpt": "使用一段材料",
+  "Find material in a folder": "从文件夹找材料",
+  "Three minutes, no key needed.": "约三分钟，无需密钥。",
+  "You choose the material and review each request before it goes to Agentaus.": "由你选择材料。每次发给 Agentaus 前，都可以先看清会发送什么。",
+  "Pause this visit": "先学到这里",
+  "Session options": "会话管理",
+  "Preview your goal and selected material before sharing. Your draft stays in this tab.": "发送前可以预览目标和选中的材料。草稿会保留在当前标签页。",
+  "Find the rule behind the result": "分清规则、现象和缺少的依据",
+  "Which passage gives the rule, which facts describe this case, and what information would we still need?": "哪一段给出了规则？哪些事实描述了这个案例？还缺哪些判断所需的信息？",
+  "Shorten your question to add this prompt.": "请先缩短问题，再加入这句提示。",
+  "Look for a condition that changes the outcome. If a passage only describes what happened, compare another or include the missing rule.": "找一个改变后会让结果不同的条件。如果这一段只描述了现象，就对照下一段，或补选包含规则的材料。",
+  "Open original decision": "查看原来的决定",
+  "Original evidence": "原始证据",
+  "Import a new version of this work": "导入这项成果的新版本",
+  "Use this learning on different work": "把这次理解用到其他成果",
+  "Explain the basic idea in everyday words.": "请用日常语言解释基本概念。",
+  "Show me a smaller, different example, one step at a time.": "请换一个更小的例子，一步一步讲。",
+  "Which remaining condition could change the result? Show a counterexample and cite the source.": "还有哪个条件可能改变结果？请给出反例，并指出原文依据。",
   "Describe a change, a surprising result, or a decision you need to make.": "写下想改什么、遇到了什么现象，或需要自己判断什么。",
   "Compare the source passages": "对照候选原文",
   "Use these passages": "采用这些选段",

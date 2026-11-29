@@ -70,7 +70,6 @@ try {
   await page.goto(sessionUrl);
   if (stage === "map") {
     await page.locator("#file").setInputFiles(resolve("experiments", "final-import", example.file));
-    await page.getByRole("radio", { name: "Set my own goal" }).check();
     await page.locator("#custom").fill(example.goal);
     await page.locator("#analyze").click();
     await page.waitForURL(u => u.searchParams.has("session"));

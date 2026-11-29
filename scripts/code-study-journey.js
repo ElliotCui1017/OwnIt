@@ -25,7 +25,7 @@ try{
   const errors=[],gets=[];p.on("pageerror",e=>errors.push(e.message));
   p.on("request",r=>{if(r.method()==="GET" && r.url().includes("/api/"))gets.push(new URL(r.url()).pathname);});
   const json=async path=>(await p.request.get(root+path)).json();
-  await p.goto(root);await p.locator(".hero").waitFor();assert.equal(await p.locator(".hero .actions a").count(),2);
+  await p.goto(root);await p.locator(".hero").waitFor();assert.equal(await p.locator(".starting-point .actions a").count(),2);
   await p.getByRole("button",{name:"Field guide"}).click();await p.getByRole("link",{name:"Learn OwnIt with OwnIt"}).click();
   await p.locator('[data-chapter="queue-v11"]').click();await p.locator("#answer").waitFor();
   const id=new URL(p.url()).searchParams.get("session"),before=await json("/api/sessions/"+id);

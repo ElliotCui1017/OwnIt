@@ -12,16 +12,19 @@ export function returnView(data,esc,trial=false,last={}) {
     <p class="hint">${ui("This trial keeps a private local visit record: learning actions, provider wait and optional timed work. You choose when to check again or leave feedback.")}</p>
     <a class="primary" href="/?import=1&amp;track=1">${ui("Bring my own work →")}</a></section>`;
   const selected=last.id===work.id && work.decisions[last.index] ? last.index : 0;
+  const resume = link(work.id,selected) + (last.id===work.id && last.path ? "&amp;" + new URLSearchParams({path:last.path, focus:last.focus || ""}).toString().replaceAll("&","&amp;") : "");
   const next=briefVisit()?data.shortNext:data.next;
+  const sameDecision = next?.id===work.id && next.index===selected;
   const revisits=data.current.flatMap(s=>s.decisions.filter(d=>d.baselineAt).map(d=>({...d,id:s.id,name:s.name})))
     .sort((a,b)=>a.baselineAt.localeCompare(b.baselineAt));
   const optional=revisits.find(d=>Date.now()-Date.parse(d.lastExposureAt??d.baselineAt)>=day);
-  return `<section class="panel study-content"><h1>${ui("Pick up your work")}</h1><p>${esc(work.goal)}</p>
-    <div class="actions"><a class="primary" href="${link(work.id,selected)}">${ui("Continue")} ${esc(work.name)} →</a>
-    <a class="secondary" href="/?import=1&amp;previous=${work.id}">${ui("Add a revision")}</a><a class="minor" href="/?import=1&amp;kind=artifact&amp;previous=${work.id}">${ui("Apply this to other work")}</a>${trial?"":("<a class=\"minor\" href=\"/?import=1\">" + ui("Import different work") + "</a>")}</div>
+  return `<section class="panel study-content"><h1>${ui("Pick up your work")}</h1><p><strong>${esc(work.name)}</strong> · ${esc(work.goal)}</p>
+    <div class="actions"><a class="primary" href="${resume}">${ui("Continue")} ${esc(work.decisions[selected]?.title ?? work.name)} →</a>
+    <a class="secondary" href="/?import=1&amp;previous=${work.id}">${ui("Add a revision")}</a><a class="minor" href="/?import=1&amp;kind=artifact&amp;previous=${work.id}">${ui("Apply this to other work")}</a>${trial?"":("<a class=\"minor\" href=\"/?start=1\">" + ui("Start another question") + "</a>")}</div>
     ${next ? visitChoice() : ""}
-    ${next ? `<h3>${ui("Next for your goal")}</h3><p><a href="${link(next.id,next.index)}">${esc(next.name)} · ${esc(next.title)}</a></p><p>${esc(next.reason)}</p>${next.change ? "<small>"+esc(({recheck:ui("Rule changed · check the new decision"),separate:ui("Different rule"),partial:ui("Earlier reasoning covers part"),verify:ui("Earlier reasoning may apply"),study:ui("Open decision"),review:ui("Review the changed goal")})[next.change]??next.change)+"</small>" : ""}` : ("<p>" + ui("You can stop here. Your current work has no open learning priority.") + "</p>")}
+    ${next ? `<h3>${ui(next.id===work.id ? "Next for your goal" : "Another decision in your workspace")}</h3>${sameDecision ? "" : `<p><a href="${link(next.id,next.index)}">${esc(next.name)} · ${esc(next.title)}</a></p>`}<p>${esc(next.reason)}</p>${next.change ? "<small>"+esc(({recheck:ui("Rule changed · check the new decision"),separate:ui("Different rule"),partial:ui("Earlier reasoning covers part"),verify:ui("Earlier reasoning may apply"),study:ui("Open decision"),review:ui("Review the changed goal")})[next.change]??next.change)+"</small>" : ""}` : ("<p>" + ui("You can stop here. Your current work has no open learning priority.") + "</p>")}
     ${optional ? `<p>${ui("Optional return check ·")} ${esc(optional.title)}${ui(". Last independent evidence")} ${esc(when(optional.baselineAt))}. <a href="${link(optional.id,optional.index)}&amp;revisit=1">${ui("Try a fresh example")}</a></p>` : ""}
+    ${data.projects?.length ? `<details><summary>${ui("Projects")}</summary>${data.projects.map(p=>`<p><a href="/?project=${encodeURIComponent(p.id)}">${esc(p.name)}</a></p>`).join("")}</details>` : ""}
     ${data.current.length>1 ? `<details><summary>${ui("Other current work")}</summary>${data.current.filter(s=>s.id!==work.id).map(s=>`<p><a href="${link(s.id)}">${esc(s.name)}</a> · ${esc(s.goal)}</p>`).join("")}</details>` : ""}
     ${trial ? ("<p>" + ui("Open Visit record in a session to time a visit or leave feedback. Only try a return check when the decision matters to you.") + "</p><a class=\"minor\" href=\"/?import=1&amp;track=1\">" + ui("Follow another artifact") + "</a>") : ""}</section>`;
 }

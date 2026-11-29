@@ -41,7 +41,7 @@ export function learningSummary(session, e, interactive = true) {
       const treatment = treatmentOf(n);
       const first = n.history[0];
       const recent = n.history.at(-1);
-      const mode = last?.coached ? "Practice with help" : last?.task.kind === "Transfer" ? ui("Changed situation") :
+      const mode = last?.coached ? ui("Practice with help") : last?.task.kind === "Transfer" ? ui("Changed situation") :
         last ? ui("Answered without in-app help on this question") : "";
       const scope = treatment === "delegate" ? ui("Can delegate with a check") : treatment === "defer" ? ui("Deferred") :
         session.continuity?.[i] === "carry" && !n.history.length && !n.override ? ui("Earlier answer applies to this decision") : met ? ui("Enough for this target") : ui("Target still open");

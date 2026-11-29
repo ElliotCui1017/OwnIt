@@ -11,6 +11,7 @@ const documents = [
   "docs/PROJECT-IMPORT.md",
   "docs/RESPONSIBILITY-PATHS.md",
   "docs/DECISION-LOCATION.md",
+  "docs/WORKSPACE-QUALITY.md",
   "docs/LANGUAGES.md",
   "docs/V19-RELEASE.md",
   "docs/V191-RELEASE.md",

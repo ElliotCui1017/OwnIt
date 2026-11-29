@@ -44,12 +44,17 @@ try {
     await (await chooser).setFiles(project);
   }
   const get=async p=>(await fetch(root+p)).json();
-  await page.goto(root+"/?projects=1");
-  await page.getByRole("link",{name:/Build a path from local files/}).click();
+  const unknown="我想知道这个柜台什么时候能开门";
+  await page.goto(root);
+  await page.locator("#startQuestion").fill(unknown);
+  await page.locator("#startFolder").click();
+  assert.equal(await page.locator("#scanGoal").inputValue(),unknown);
+  assert.ok(!decodeURIComponent(page.url()).includes(unknown));
+  await page.reload();
+  assert.equal(await page.locator("#scanGoal").inputValue(),unknown);
   await chooseFolder();
   await page.waitForFunction(()=>!document.querySelector("#suggest").disabled);
-  const unknown="我想知道这个柜台什么时候能开门";
-  await page.locator("#scanGoal").fill(unknown);
+
   await page.locator("#suggest").click();
   assert.ok(await page.locator("#confirmPlan").isDisabled());
   const hintPreview=page.locator("dialog:has([data-allow])");
@@ -69,6 +74,10 @@ try {
   assert.ok(await page.locator("#confirmPlan").isDisabled());
   await page.locator("#scanGoal").fill("Explain access policy");
   await page.locator("#suggest").click();
+  await page.locator("#scanGoal").fill("A different responsibility");
+  assert.equal(await page.locator("#confirmPlan").isVisible(),false);
+  await page.locator("#scanGoal").fill("Explain access policy");
+  assert.equal(await page.locator("#confirmPlan").isVisible(),true);
   const units=page.locator("[data-proposal]");
   assert.equal(await units.count(),1);
   assert.equal(await units.last().locator("[data-req]:checked").count(),0);
@@ -80,16 +89,21 @@ try {
   await units.locator("[data-choice]").selectOption("0");
   await units.last().locator("[data-add-decision]").click();
   assert.equal(await units.count(),2);
+  await units.last().locator("[data-settings] summary").click();
   await units.last().locator("[data-req]").check();
   await units.last().locator("[data-remove-unit]").click();
   assert.equal(await units.count(),1);
   assert.match(await units.last().textContent(),/missing\.js/);
+  await units.last().locator("[data-settings] summary").click();
   await units.last().locator("[data-title]").fill("My access decision");
   await page.locator("#confirmPlan").click();
   await page.locator("[data-unit]").first().waitFor();
   const pathUrl=page.url(),id=new URL(pathUrl).searchParams.get("project"),route="/api/projects/"+id;
   assert.equal((await get("/api/workspace")).sessions.length,0);
   assert.equal(dispatched.length,0);
+  await page.goto(root);
+  await page.locator(".saved-project a.primary").click();
+  assert.equal(new URL(page.url()).searchParams.get("project"),id);
   const selected=page.locator("[data-unit]").last();
   const dialog=page.locator("dialog:has([data-allow])");
   await selected.locator("[data-map]").click();
@@ -106,6 +120,8 @@ try {
   assert.equal(dispatched.length,2);assert.deepEqual(dispatched[0],preview);
   const session=(await get(route)).units.at(-1).session;
   assert.ok(session);assert.equal((await get("/api/workspace")).sessions.length,1);
+  await page.getByRole("link",{name:"Pause this visit"}).click();
+  await page.locator("main a.primary").click();
   await page.getByRole("link",{name:"Back to project path"}).click();
   await page.getByRole("link",{name:"Check project files again"}).click();
   writeFileSync(join(project,"policy/access.js"),files["policy/access.js"].replace(">=",">"));

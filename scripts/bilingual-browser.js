@@ -81,11 +81,14 @@ try {
     assert.ok(width <= 320, stage + " overflowed: " + width);
   };
 
-  await page.goto(root + "/?import=1");
+  await page.goto(root);
+  const firstGoal = "解释这项试验能否展出。";
+  await page.locator("#startQuestion").fill(firstGoal);
+  await page.locator("#startExcerpt").click();
   await page.getByRole("heading", { name: "Bring your work" }).waitFor();
   await page.locator("#filename").fill(fixture.name);
   await page.locator("#source").fill(fixture.source);
-  await page.locator("#custom").fill("解释这项试验能否展出。");
+  assert.equal(await page.locator("#custom").inputValue(), firstGoal);
   await setInterface("zh-CN");
   await page.getByRole("heading", { name: "导入您的成果" }).waitFor();
   await reflow("Chinese import");
@@ -122,6 +125,17 @@ try {
   const draft = "先把这段草稿留在当前决定。";
   await page.locator("#answer").fill(draft);
   await setInterface("zh-CN");
+  await page.getByRole("link", {name:"先学到这里"}).click();
+  await page.locator("main a.primary").click();
+  assert.equal(await page.locator("#answer").inputValue(), draft);
+  await page.locator("#askTutor").click();
+  await page.locator("#tutorQuestion").fill("我只看到了现象。");
+  await page.getByRole("button",{name:"分清规则、现象和缺少的依据"}).click();
+  const composed = await page.locator("#tutorQuestion").inputValue();
+  assert.ok(composed.startsWith("我只看到了现象。"));
+  assert.match(composed,/规则/);
+  await page.keyboard.press("Escape");
+  assert.equal(dispatched.length,2);
   await page.getByRole("button", { name: "帮我理解", exact: true }).waitFor();
   await page.getByText("成果摘要", { exact: true }).click();
   await page.getByText("为您的目标梳理关键决定时使用的材料", { exact: true }).waitFor();
