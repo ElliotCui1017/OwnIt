@@ -57,6 +57,7 @@ jobs:
       - run: google-chrome --version
       - name: Bilingual workspace, saved history and offline demo
         run: npm run test:browser:bilingual
+      - run: npm run test:browser:intent
       - run: npm run test:browser:v12
       - run: npm run test:browser:v14
       - run: npm run test:browser:v18

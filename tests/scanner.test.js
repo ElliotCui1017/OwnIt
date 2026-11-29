@@ -5,6 +5,28 @@ import {inventory,suggest,allowedPath} from "../public/project-scan.js";
 import {projectChapters} from "../src/projects.js";
 import {coach} from "../src/coaching.js";
 import {analyze} from "../src/learning.js";
+import {searchHints} from "../src/search-hints.js";
+
+test("a selected bilingual glossary supplies local search terms and excluded glossaries supply none",async()=>{
+  const files=Object.entries({"desk.md":"# 手册\n更次（roster）", "work.py":"def roster(day):\n    return day % 2\n"}).map(([name,s])=>({name,size:s.length,arrayBuffer:()=>Buffer.from(s)}));
+  const {records}=await inventory(files);
+  const [unit]=suggest(records,"我负责更次");
+  assert.deepEqual(unit.glossary,["roster"]);
+  assert.ok(unit.choices.some(c=>c.symbol==="roster"));
+  const [without]=suggest(records.filter(f=>f.path==="work.py"),"我负责更次");
+  assert.deepEqual(without.glossary,[]);assert.ok(without.weak);
+});
+
+test("semantic lookup sends only the original goal and rejects oversized or malformed output",async()=>{
+  let calls=0;
+  const ask=async(_instruction,data)=>{calls++;assert.deepEqual(data,{goal:"How does this change?"});return {phrases:["condition","boundary"]};};
+  await assert.rejects(searchHints({goal:"How does this change?",source:"unselected"},ask));
+  assert.equal(calls,0);
+  assert.deepEqual(await searchHints({goal:"How does this change?"},ask),{phrases:["condition","boundary"]});
+  await assert.rejects(searchHints({goal:"Try again"},async()=>({phrases:["a".repeat(81)]})));
+  await assert.rejects(searchHints({goal:"Try again"},async()=>({phrases:["good"],decision:"invented"})));
+  assert.equal(calls,1);
+});
 
 test("excluded paths are skipped before reading and ambiguous multi-file identities are held",async()=>{
   const files=Object.entries({"main.js":"import './a/rules.js';\nimport './gone.js';","a/rules.js":"export const limit=2;","b/rules.js":"export const limit=3;",

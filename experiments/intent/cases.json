@@ -1,0 +1,32 @@
+{
+  "folders": {
+    "workshop": {
+      "intake.py": "from .ledger import reserve\n\ndef accept_form(form):\n    if not form.get('member'):\n        return 'incomplete'\n    return reserve(form['member'], form['seats'])\n",
+      "ledger.py": "def reserve(member, seats):\n    if seats > remaining():\n        return 'waitlist'\n    journal.append((member, seats))\n    return 'booked'\n",
+      "display.py": "def show_booking(member, seats):\n    return f'Booking form: {member} wants {seats} seats'\n",
+      "report.py": "def seat_count(journal):\n    return sum(seats for member, seats in journal)\n"
+    },
+    "handbook": {
+      "operations.md": "# Relief shifts\n## Payment decision\nReimburse a taxi fare only when the shift ends after 22:00 and a receipt is attached.\nWithout a receipt, hold the request for supervisor review.\n## Printing a receipt\nThe kiosk prints a taxi receipt on demand.\n",
+      "notices.md": "# Rider questions\nCan I get my ride home paid for after a late shift? Contact the duty desk.\n",
+      "fares.md": "# Taxi fare estimate\nThe rate card estimates a journey price. It does not approve requests.\n"
+    },
+    "incomplete": {
+      "counter.js": "import { award } from './entitlement.js';\nexport function points(order) {\n  return award(order.total);\n}\n",
+      "display.js": "export function pointsLabel(points) {\n  return points + ' points';\n}\n"
+    }
+  },
+  "groups": {
+    "intake": ["intake.py", "if not form.get('member')", "return 'incomplete'", "return reserve("],
+    "booking": ["ledger.py", "if seats > remaining()", "return 'waitlist'", "journal.append", "return 'booked'"],
+    "fare": ["operations.md", "after 22:00", "a receipt is attached", "hold the request for supervisor review"]
+  },
+  "cases": [
+    {"id":"intake-en","folder":"workshop","goal":"Trace a booking from submitting the form to recording the seats.","required":["intake","booking"]},
+    {"id":"intake-zh","folder":"workshop","goal":"从会员填表到座位订好，中间什么情况下会卡住？","required":["intake","booking"]},
+    {"id":"fare-en","folder":"handbook","goal":"Can I get my ride home paid for after a late shift?","required":["fare"]},
+    {"id":"fare-alt","folder":"handbook","goal":"What decides whether the desk will reimburse my taxi fare?","required":["fare"]},
+    {"id":"fare-zh","folder":"handbook","goal":"我值完晚班打车回家，怎样才能报销？","required":["fare"]},
+    {"id":"missing","folder":"incomplete","goal":"What decides how many points my order earns?","required":[],"absent":"entitlement.js"}
+  ]
+}

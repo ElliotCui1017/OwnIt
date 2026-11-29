@@ -24,12 +24,15 @@ function dirJoin(path, request) {
   return stack.join("/");
 }
 function references(f, paths, folder) {
-  const found=new Set(), missing=new Set(), bindings=[];
+  const found=new Set(), missing=new Set(), bindings=[], unresolved=[];
   function add(target, label=target,names=[]) {
     if(!target)return;
     const match=[target,...[".js",".ts",".tsx",".jsx",".mjs",".py","/index.js","/index.ts","/__init__.py"].map(ext=>target+ext)].find(p=>paths.has(p));
     if(match && match!==f.path){found.add(match);if(names.length)bindings.push({path:match,names});}
-    else if(!match && allowedPath(/\.\w+$/.test(target)?target:target+".js"))missing.add(label);
+    else if(!match && allowedPath(/\.\w+$/.test(target)?target:target+".js")){
+      missing.add(label);
+      if(names.length)unresolved.push({path:label,names});
+    }
   }
   if (/\.[cm]?[jt]sx?$/i.test(f.path)) {
     for(const m of f.text.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)["'](\.\.?\/[^"'?#\n]+)["']/g)) add(dirJoin(f.path,m[1]),m[1]);
@@ -58,7 +61,7 @@ function references(f, paths, folder) {
       if(!m[1].startsWith("/"))add(dirJoin(f.path,m[1]),m[1]);
     }
   }
-  return {refs:[...found],bindings,missing:[...missing].slice(0,20)};
+  return {refs:[...found],bindings,unresolved,missing:[...missing].slice(0,20)};
 }
 
 export async function inventory(files, directory=false) {

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "intake-en",
+    "before": [
+      "display.py · L1–2",
+      "intake.py · L3–6",
+      "report.py · L1–2"
+    ],
+    "after": [
+      "display.py · L1–2"
+    ],
+    "preview": true
+  },
+  {
+    "id": "intake-zh",
+    "before": [],
+    "after": [
+      "display.py · L1–2"
+    ],
+    "preview": true
+  },
+  {
+    "id": "fare-en",
+    "before": [
+      "notices.md · L1–2"
+    ],
+    "after": [
+      "notices.md · L1–2"
+    ],
+    "preview": true
+  },
+  {
+    "id": "fare-alt",
+    "before": [
+      "operations.md · L2–4"
+    ],
+    "after": [
+      "operations.md · L2–4"
+    ],
+    "preview": true
+  },
+  {
+    "id": "fare-zh",
+    "before": [],
+    "after": [
+      "notices.md · L1–2"
+    ],
+    "preview": true
+  },
+  {
+    "id": "missing",
+    "before": [
+      "counter.js · L2–4"
+    ],
+    "after": [
+      "counter.js · L2–4"
+    ],
+    "preview": true
+  }
+]

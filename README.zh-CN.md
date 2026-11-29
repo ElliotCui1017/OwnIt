@@ -2,13 +2,13 @@
 
 [English README](README.md)
 
-[责任学习路径与普通项目实测](docs/RESPONSIBILITY-PATHS.md) · [V1.8.1 筛选快照](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
+[用自己的话找到决策依据与实测结果](docs/DECISION-LOCATION.md) · [V1.8.1 筛选快照](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
 
 OwnIt 帮您管理 AI 辅助创作中的**理解债务**。从一项真正需要负责的决定开始，找出该亲自理解什么、什么可以委托，以及什么时候已有足够证据。成果改动时，可沿版本找回仍适用的原答，把学习时间留给受影响的决定。
 
 ## 从自己的项目开始
 
-选一个文件夹，每行写一项你要负责的事。展开建议看具体定义、前置知识与源码范围，可以改选其他决定、补材料或删去无关单元，保存时留在本机。学习 OwnIt 本身时，也可以直接选维护责任，读当前运行版本的源码。打开单元后先看本次外发预览。[从本地文件建立路径](http://127.0.0.1:4328/?scan=1) · [学习当前运行的 OwnIt](http://127.0.0.1:4328/?scan=ownit)
+选一个文件夹，用自己的话写下现象、想做的改动或责任。展开候选原文，比较哪些条件真的会改变结果。可以直接补充线索在本机重找，也可预览仅含目标的请求，请 Agentaus 建议英文检索词。采用新选材后可一键还原。保存自己的选择，打开学习时再核对具体材料的外发预览。[从本地文件建立路径](http://127.0.0.1:4328/?scan=1) · [学习当前运行的 OwnIt](http://127.0.0.1:4328/?scan=ownit)
 
 ## 用 OwnIt 学完整项目
 
@@ -20,7 +20,7 @@ OwnIt 帮您管理 AI 辅助创作中的**理解债务**。从一项真正需要
 
 ## 本地使用
 
-安装 Node.js 24 或更新版本，下载并解压源码。在包含 `package.json` 的目录执行 `npm start`，然后打开终端显示的本机地址。默认地址是 `http://127.0.0.1:4328/`。[下载 V1.12.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.12.0.zip)
+安装 Node.js 24 或更新版本，下载并解压源码。在包含 `package.json` 的目录执行 `npm start`，然后打开终端显示的本机地址。默认地址是 `http://127.0.0.1:4328/`。[下载 V1.13.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.13.0.zip)
 
 1. 点击页眉的 **English / 简体中文**，选择界面语言。学习语言单独设置，默认英文。切换界面不会改变学习语言。
 2. 要在自己的材料上学习，按 [配置指引](README.md#connect-agentaus-to-study-your-own-work) 将自己的 Agentaus 密钥放进本机 `.env` 文件。重启后回到同一标签页。仅导入您有权分享的摘录。

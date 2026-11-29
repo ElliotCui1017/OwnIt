@@ -57,6 +57,8 @@ try {
   await page.locator("#folder").setInputFiles(rootDir);
   await page.waitForFunction(()=>!document.querySelector("#suggest").disabled);
   await page.locator("#scanGoal").fill(goal);await page.locator("#suggest").click();
+  // A historical response may be replayed only for its original request.
+  if(!live)await page.locator("[data-goal]").fill(trace.unit.goal);
   await page.locator("#confirmPlan").click();await page.locator("[data-unit]").waitFor();
   const route="/api/projects/"+new URL(page.url()).searchParams.get("project");
   const [unit]=(await get(route)).units;

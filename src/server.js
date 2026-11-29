@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { defaultLanguage, isLanguage, learningLanguageHeader } from "../public/languages.js";
 import { AppError, complete, configured } from "./agentaus.js";
+import { searchHints } from "./search-hints.js";
 import { analyze, assess, field } from "./learning.js";
 import { openSourceExample,prepareCheck } from "./verification.js";
 import { coach } from "./coaching.js";
@@ -34,6 +35,7 @@ const assets = new Map(
     "/sharing.js": ["sharing.js","text/javascript"],
     "/app.js": ["app.js", "text/javascript"],
     "/responsibility.js": ["responsibility.js","text/javascript"],
+    "/source-guides.js": ["source-guides.js","text/javascript"],
     "/project-scan.js": ["project-scan.js","text/javascript"],
     "/scan-view.js": ["scan-view.js","text/javascript"],
     "/project-view.js": ["project-view.js", "text/javascript"],
@@ -286,9 +288,10 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
         saveFocus(db,readSession(logRoute[1]),input);
         return json(200,{saved:true});
       }
-      if (!match && path !== "/api/sessions")
+      const locate=path==="/api/search-hints";
+      if (!match && path !== "/api/sessions" && !locate)
         throw new AppError(404, "Page unavailable.");
-      const lock = match?.[1] || "import";
+      const lock = locate?"search-hints":match?.[1] || "import";
       if (busy.has(lock))
         throw new AppError(
           409,
@@ -312,6 +315,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
         finally {measurement.ms+=performance.now()-start;}
       };
       try {
+        if(locate)return json(200,await searchHints(input,ask));
         if (!match) {
           if(input.codeStudy!==undefined){
             const chapter=codeStudy.get(input.codeStudy) ?? projectChapters.get(input.codeStudy);

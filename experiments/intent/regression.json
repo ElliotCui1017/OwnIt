@@ -1,0 +1,178 @@
+[
+  {
+    "id": "email-1",
+    "goal": "Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+    "ms": 55,
+    "first": "encode_7or8bit",
+    "choices": 24,
+    "parts": [
+      [
+        "encoders.py",
+        47,
+        61
+      ]
+    ],
+    "guide": false,
+    "covered": [
+      "encoding"
+    ],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": 1
+    },
+    "extra": [],
+    "gap": false,
+    "needsCorrection": false
+  },
+  {
+    "id": "email-2",
+    "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+    "ms": 11,
+    "first": "set_bytes_content",
+    "choices": 24,
+    "parts": [
+      [
+        "contentmanager.py",
+        232,
+        250
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": 3
+    },
+    "extra": [
+      [
+        "contentmanager.py",
+        232
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "email-3",
+    "goal": "邮件正文里有非 ASCII 字节时，为什么传输标记会变？",
+    "ms": 6,
+    "first": "_ascii_split",
+    "choices": 24,
+    "parts": [
+      [
+        "header.py",
+        490,
+        510
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": 6
+    },
+    "extra": [
+      [
+        "header.py",
+        490
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "architecture",
+    "goal": "Trace a project import from browser to local storage",
+    "ms": 87,
+    "first": "Trace an import",
+    "choices": 25,
+    "parts": [
+      [
+        "public/app.js",
+        438,
+        453
+      ],
+      [
+        "src/server.js",
+        392,
+        408
+      ]
+    ],
+    "guide": true,
+    "covered": [
+      "form",
+      "store"
+    ],
+    "required": [
+      "form",
+      "store"
+    ],
+    "ranks": {
+      "form": 1,
+      "store": 1
+    },
+    "extra": [],
+    "gap": false,
+    "needsCorrection": false
+  },
+  {
+    "id": "languages",
+    "goal": "Choose the interface and learning languages",
+    "ms": 6,
+    "first": "Choose a supported learning language",
+    "choices": 25,
+    "parts": [
+      [
+        "public/i18n.js",
+        22,
+        34
+      ],
+      [
+        "public/app.js",
+        142,
+        149
+      ],
+      [
+        "src/agentaus.js",
+        120,
+        124
+      ],
+      [
+        "docs/BILINGUAL-VALIDATION.md",
+        43,
+        46
+      ]
+    ],
+    "guide": true,
+    "covered": [
+      "preferences",
+      "header"
+    ],
+    "required": [
+      "preferences",
+      "header"
+    ],
+    "ranks": {
+      "preferences": 1,
+      "header": 1
+    },
+    "extra": [
+      [
+        "src/agentaus.js",
+        120
+      ],
+      [
+        "docs/BILINGUAL-VALIDATION.md",
+        43
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  }
+]

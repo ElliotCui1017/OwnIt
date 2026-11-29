@@ -1,0 +1,116 @@
+[
+  {
+    "id": "intake-en",
+    "goal": "Trace a booking from submitting the form to recording the seats.",
+    "status": "returned",
+    "tokens": 4561,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "booking form submission",
+        "seat recording",
+        "booking confirmation",
+        "seat allocation",
+        "booking workflow",
+        "submit booking form"
+      ]
+    },
+    "ms": 3018
+  },
+  {
+    "id": "intake-zh",
+    "goal": "从会员填表到座位订好，中间什么情况下会卡住？",
+    "status": "returned",
+    "tokens": 4624,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "seat booking membership form",
+        "booking stuck pending",
+        "seat reservation validation",
+        "form validation booking",
+        "membership seat booking error",
+        "booking process stuck condition"
+      ]
+    },
+    "ms": 7480
+  },
+  {
+    "id": "fare-en",
+    "goal": "Can I get my ride home paid for after a late shift?",
+    "status": "returned",
+    "tokens": 4423,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "late shift",
+        "ride home",
+        "transport reimbursement",
+        "taxi fare",
+        "travel expenses",
+        "shift allowance"
+      ]
+    },
+    "ms": 5356
+  },
+  {
+    "id": "fare-alt",
+    "goal": "What decides whether the desk will reimburse my taxi fare?",
+    "status": "returned",
+    "tokens": 4615,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "taxi fare reimbursement",
+        "reimbursement eligibility",
+        "travel expense claim",
+        "taxi expense approval",
+        "reimbursement policy",
+        "fare claim criteria"
+      ]
+    },
+    "ms": 8090
+  },
+  {
+    "id": "fare-zh",
+    "goal": "我值完晚班打车回家，怎样才能报销？",
+    "status": "returned",
+    "tokens": 4557,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "night shift taxi reimbursement",
+        "late shift transport claim",
+        "taxi expense reimbursement",
+        "commute home after shift",
+        "shift allowance travel claim",
+        "reimbursement for taxi home"
+      ]
+    },
+    "ms": 5058
+  },
+  {
+    "id": "missing",
+    "goal": "What decides how many points my order earns?",
+    "status": "returned",
+    "tokens": 4561,
+    "model": "agentaus",
+    "finish": "stop",
+    "response": {
+      "phrases": [
+        "points earned",
+        "loyalty points",
+        "reward points",
+        "points per dollar",
+        "order total",
+        "points calculation"
+      ]
+    },
+    "ms": 5147
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "email-1",
+    "goal": "Explain how the message encoder chooses a 7bit or 8bit transfer label.",
+    "ms": 27,
+    "first": "encode_7or8bit",
+    "choices": 5,
+    "parts": [
+      [
+        "encoders.py",
+        47,
+        61
+      ]
+    ],
+    "guide": false,
+    "covered": [
+      "encoding"
+    ],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": 1
+    },
+    "extra": [],
+    "gap": false,
+    "needsCorrection": false
+  },
+  {
+    "id": "email-2",
+    "goal": "Explain the transfer encoding label when the payload has non-ASCII bytes.",
+    "ms": 3,
+    "first": "get_payload",
+    "choices": 5,
+    "parts": [
+      [
+        "message.py",
+        249,
+        288
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": null
+    },
+    "extra": [
+      [
+        "message.py",
+        249
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "email-3",
+    "goal": "邮件正文里有非 ASCII 字节时，为什么传输标记会变？",
+    "ms": 3,
+    "first": "_ascii_split",
+    "choices": 5,
+    "parts": [
+      [
+        "header.py",
+        490,
+        510
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "encoding"
+    ],
+    "ranks": {
+      "encoding": null
+    },
+    "extra": [
+      [
+        "header.py",
+        490
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "architecture",
+    "goal": "Trace a project import from browser to local storage",
+    "ms": 47,
+    "first": "loadImportDraft",
+    "choices": 5,
+    "parts": [
+      [
+        "public/app.js",
+        70,
+        73
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "form",
+      "store"
+    ],
+    "ranks": {
+      "form": null,
+      "store": null
+    },
+    "extra": [
+      [
+        "public/app.js",
+        70
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "languages",
+    "goal": "Choose the interface and learning languages",
+    "ms": 2,
+    "first": "isLanguage",
+    "choices": 5,
+    "parts": [
+      [
+        "public/languages.js",
+        3,
+        3
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "preferences",
+      "header"
+    ],
+    "ranks": {
+      "preferences": null,
+      "header": null
+    },
+    "extra": [
+      [
+        "public/languages.js",
+        3
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  }
+]

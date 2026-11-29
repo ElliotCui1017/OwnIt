@@ -3,6 +3,7 @@ import { AppError } from "./agentaus.js";
 
 function purpose(schema) {
   const p=schema.properties;
+  if(p.phrases)return "Suggest search terms from the learning goal alone";
   if(p.status)return "Check whether the chosen sources resolve the goal or leave a material gap";
   if(p.concepts)return "Map decisions and their source basis";
   if(p.decisions)return "Compare these versions or artifacts and relevant earlier evidence";

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "intake-en",
+    "goal": "Trace a booking from submitting the form to recording the seats.",
+    "ms": 3,
+    "first": "show_booking",
+    "choices": 4,
+    "parts": [
+      [
+        "display.py",
+        1,
+        2
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "intake",
+      "booking"
+    ],
+    "ranks": {
+      "intake": 2,
+      "booking": 2
+    },
+    "extra": [
+      [
+        "display.py",
+        1
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "intake-zh",
+    "goal": "从会员填表到座位订好，中间什么情况下会卡住？",
+    "ms": 1,
+    "first": "show_booking",
+    "choices": 4,
+    "parts": [
+      [
+        "display.py",
+        1,
+        2
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "intake",
+      "booking"
+    ],
+    "ranks": {
+      "intake": 2,
+      "booking": 2
+    },
+    "extra": [
+      [
+        "display.py",
+        1
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "fare-en",
+    "goal": "Can I get my ride home paid for after a late shift?",
+    "ms": 1,
+    "first": "Rider questions",
+    "choices": 5,
+    "parts": [
+      [
+        "notices.md",
+        1,
+        2
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "fare"
+    ],
+    "ranks": {
+      "fare": 3
+    },
+    "extra": [
+      [
+        "notices.md",
+        1
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "fare-alt",
+    "goal": "What decides whether the desk will reimburse my taxi fare?",
+    "ms": 0,
+    "first": "Payment decision",
+    "choices": 4,
+    "parts": [
+      [
+        "operations.md",
+        2,
+        4
+      ]
+    ],
+    "guide": false,
+    "covered": [
+      "fare"
+    ],
+    "required": [
+      "fare"
+    ],
+    "ranks": {
+      "fare": 1
+    },
+    "extra": [],
+    "gap": false,
+    "needsCorrection": false
+  },
+  {
+    "id": "fare-zh",
+    "goal": "我值完晚班打车回家，怎样才能报销？",
+    "ms": 1,
+    "first": "Rider questions",
+    "choices": 5,
+    "parts": [
+      [
+        "notices.md",
+        1,
+        2
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [
+      "fare"
+    ],
+    "ranks": {
+      "fare": 2
+    },
+    "extra": [
+      [
+        "notices.md",
+        1
+      ]
+    ],
+    "gap": false,
+    "needsCorrection": true
+  },
+  {
+    "id": "missing",
+    "goal": "What decides how many points my order earns?",
+    "ms": 0,
+    "first": "points",
+    "choices": 2,
+    "parts": [
+      [
+        "counter.js",
+        2,
+        4
+      ]
+    ],
+    "guide": false,
+    "covered": [],
+    "required": [],
+    "ranks": {},
+    "extra": [
+      [
+        "counter.js",
+        2
+      ]
+    ],
+    "gap": true,
+    "needsCorrection": false
+  }
+]

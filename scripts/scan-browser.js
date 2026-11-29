@@ -18,8 +18,9 @@ const files={
 for(const [p,text] of Object.entries(files)){
   const file=join(project,p);mkdirSync(join(file,".."),{recursive:true});writeFileSync(file,text);
 }
-const dispatched=[];
+const dispatched=[],lookups=[];
 const server=buildServer({ask:async (_prompt,data,schema)=>{
+  if(schema.properties.phrases){lookups.push(data);return {phrases:["access policy","limit"]};}
   dispatched.push(data);
   if(schema.properties.status)return {status:"sufficient",finding:"The selected limit and comparison determine this local decision.",needed:""};
   if(schema.properties.concepts){
@@ -47,12 +48,36 @@ try {
   await page.getByRole("link",{name:/Build a path from local files/}).click();
   await chooseFolder();
   await page.waitForFunction(()=>!document.querySelector("#suggest").disabled);
+  const unknown="我想知道这个柜台什么时候能开门";
+  await page.locator("#scanGoal").fill(unknown);
+  await page.locator("#suggest").click();
+  assert.ok(await page.locator("#confirmPlan").isDisabled());
+  const hintPreview=page.locator("dialog:has([data-allow])");
+  await page.locator("[data-hints]").click();await hintPreview.waitFor();
+  assert.deepEqual(JSON.parse(await hintPreview.locator("pre").textContent()),{goal:unknown});
+  await hintPreview.locator("[data-cancel]").click();await page.locator("#error").waitFor();
+  assert.equal(lookups.length,0);
+  await page.locator("[data-hints]").click();await hintPreview.locator("[data-allow]").click();
+  await page.waitForFunction(()=>document.querySelector("[data-clue]")?.value.includes("access"));
+  assert.ok(await page.locator("#confirmPlan").isDisabled());
+  await page.locator("[data-search]").click();
+  assert.ok(await page.locator("#confirmPlan").isEnabled());
+  assert.match(await page.locator("[data-part]").first().textContent(),/policy\/access\.js/);
+  assert.equal(await page.locator("[data-goal]").inputValue(),unknown);
+  assert.deepEqual(lookups,[{goal:unknown}]);
+  await page.locator("[data-restore-proposal]").click();
+  assert.ok(await page.locator("#confirmPlan").isDisabled());
   await page.locator("#scanGoal").fill("Explain access policy");
   await page.locator("#suggest").click();
   const units=page.locator("[data-proposal]");
   assert.equal(await units.count(),1);
   assert.equal(await units.last().locator("[data-req]:checked").count(),0);
   assert.equal(await units.last().locator("[data-part]").count(),2);
+  await units.locator("[data-compare] summary").first().click();
+  assert.match(await units.locator("[data-compare]").innerText(),/return n >= limit/);
+  await units.locator("[data-use='1']").click();
+  assert.equal(await units.locator("[data-choice]").inputValue(),"1");
+  await units.locator("[data-choice]").selectOption("0");
   await units.last().locator("[data-add-decision]").click();
   assert.equal(await units.count(),2);
   await units.last().locator("[data-req]").check();
