@@ -44,12 +44,12 @@ try{
   await page.locator("[data-unit]").waitFor();
   const route=root+"/api/projects/"+new URL(page.url()).searchParams.get("project");
   await page.locator("[data-unit] [data-map]").click();
-  const dialog=page.locator("dialog:has([data-allow])");
-  for(let i=0;i<2;i++){
+  for(const purpose of ["Check whether the chosen sources","Map decisions and their source basis"]){
+    const dialog=page.locator("dialog:has([data-allow])").filter({has:page.locator(".purpose",{hasText:purpose})});
     await dialog.waitFor();
     assert.deepEqual(JSON.parse(await dialog.locator("pre").textContent()),envelope);
-    approved=true;const old=await dialog.elementHandle();
-    await dialog.locator("[data-allow]").click();await page.waitForFunction(el=>!el.isConnected,old);
+    approved=true;
+    await dialog.locator("[data-allow]").click();
   }
   await page.locator("#answer").waitFor();
   const {units}=await (await fetch(route)).json();
