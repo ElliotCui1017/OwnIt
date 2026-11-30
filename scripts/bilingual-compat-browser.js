@@ -32,7 +32,7 @@ async function switchInterface(page, language) {
   const menu = page.locator("#languagesMenu");
   await menu.locator("summary").click();
   await menu.locator("[data-ownit-interface]").selectOption(language);
-  assert.equal(await menu.locator("[data-ownit-learning]").inputValue(), "en");
+  assert.equal(await menu.locator('[lang="en"]').last().textContent(), "English");
   await menu.locator("summary").click();
   await page.waitForFunction(locale => document.documentElement.lang === locale, language);
 }

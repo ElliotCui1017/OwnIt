@@ -6,7 +6,7 @@ Keep the source evidence, learner input, hypothetical changes and model interpre
 
 ## Development and release
 
-`main` is the long-term product branch. Verify changes against a disposable database and an extracted source distribution before promoting a revision to the managed host. The current release is `v2.0.0`. The V1.14.0 image remains available for rollback. ZIP analysis requires Python 3.9+ on PATH. [V2 project tutor](docs/ZIP-TUTOR.md). [Workspace review and verification](docs/WORKSPACE-QUALITY.md). Local versions `v1.13.0`, `v1.12.0`, `v1.11.0`, `v1.10.0`, `v1.9.1`, `v1.9.0`, `v1.8.1` and `v1.8.0` are managed rollback points. [Project import and release evidence](docs/DECISION-LOCATION.md)
+`main` is the long-term product branch. Verify a disposable database and extracted source distribution before promoting a revision to the managed host. `v2.1.0` is the screening release. `v2.0.0` and `v1.14.0` remain available as tagged releases and local rollback points. ZIP analysis requires Python 3.9+ on PATH. [Project tutor](docs/ZIP-TUTOR.md) · [Screening verification](docs/SCREENING.md) · [Earlier project import evidence](docs/DECISION-LOCATION.md)
 
 For a source distribution, use PowerShell 7.4+ in a Git checkout. The packager selects committed source, examples, tests, experiments and the public reviewer documents. It excludes Git history, local environment files, personal SQLite databases, installed dependencies and internal delivery notes. Use a fresh destination.
 
@@ -14,7 +14,7 @@ For a source distribution, use PowerShell 7.4+ in a Git checkout. The packager s
 ./scripts/package.ps1 -Revision HEAD -Destination ./OwnIt-source.zip
 ```
 
-Extract to a new folder, run `npm test`, and start the service. The recorded workshop should open without a credential. Check the exact package and the intended audience before publishing. The project owner selects repository visibility, distribution terms and submission destination. The project source currently has no selected licence. Playwright Core is a development dependency. The V2 runtime includes the MIT-licensed Babel parser and uses the Python standard library. The optional model and inference binary are installed separately in the private local directory.
+Extract to a new folder, run `npm test`, and start the service. The recorded ZIP walkthrough and local reading should open without a credential. Check the exact package and audience before publishing. The project source currently has no selected licence. Playwright Core is a development dependency. Deterministic ZIP analysis uses the MIT-licensed Babel parser and Python standard library. The only live AI integration is Agentaus.
 
 ## One stable local service
 

@@ -386,7 +386,7 @@ export const chineseMessages = {
   "Unpack a term or sentence": "读懂术语或句子",
   "You can ask in Chinese or English. Keep the technical term or sentence as written so you can find it again in the source.": "可以用中文或英文提问。术语或句子请按原文填写，方便回到材料中核对。",
   "Explain this term or sentence in plain language, and point out where it matters in the original source:": "请用容易懂的话解释下面的术语或句子，并指出它在原文哪里影响判断：",
-  "In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.": "在本地工作区，您可以使用中文界面、用自己的话提问，并选择接收英文 AI 讲解。中文 AI 输出仍在实验阶段。",
+  "The workspace has English and Chinese interfaces. Agentaus gives new explanations in English.": "工作台提供中英文界面。Agentaus 的新讲解使用英文。",
   "Agentaus receives your question and the work you are studying. Asking for help turns the current question into practice.": "经您确认后，Agentaus 会收到问题和当前学习材料。求助后，当前这道题会记为练习。",
   "Explain it": "请讲解",
   "Remove this artifact and all its evidence from your local workspace. This cannot be undone.": "将从本地工作台删除这项成果及其全部证据。删除后无法撤销。",

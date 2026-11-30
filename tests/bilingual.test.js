@@ -52,7 +52,7 @@ test("unusable Chinese model responses offer language recovery without another d
     else process.env.AGENTAUS_API_KEY = old;
   });
   const schema = obj({ explanation: str });
-  const reply = (content, finish_reason = "stop") => Response.json({ choices: [{ finish_reason, message: { content } }] });
+  const reply = (content, finish_reason = "stop") => Response.json({ model: "agentaus", choices: [{ finish_reason, message: { content } }] });
   const fetch = t.mock.method(globalThis, "fetch");
   const request = language => complete("Explain the rule.", { source: "原始材料。" }, schema, undefined, language);
   const unusable = [

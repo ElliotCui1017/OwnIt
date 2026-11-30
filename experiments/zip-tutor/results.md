@@ -1,5 +1,7 @@
 # ZIP project tutor verification
 
+This is the historical V2.0.0 record. The screening release uses Agentaus for live inference. See the [current ZIP trial](../../docs/SCREENING.md).
+
 ## Engineering
 
 The complete tracked OwnIt V1.14.0 project ZIP was 1,491,158 bytes. Chrome uploaded it from the home page. The importer examined 266 files, retained 250, syntax-parsed 103 and resolved 498 static references. The other 147 included files were text. There were 285 external or unresolved references. No project code was run.

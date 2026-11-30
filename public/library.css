@@ -129,6 +129,11 @@
 .zip-work blockquote small {
   display: block;
 }
+.zip-work blockquote pre {
+  max-height: 11rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
 .zip-source {
   margin: 0.5rem 0;
 }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OwnIt · Recorded project walkthrough</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #e5eee9; background: #152321; font: 1rem/1.6 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 49rem); margin: 2.5rem auto 4rem; }
+h1, h2 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: .35rem 0 1rem; font-size: clamp(2rem, 6vw, 3.5rem); }
+h2 { margin-top: .3rem; font-size: 1.3rem; }
+a { color: #a9f4cb; text-underline-offset: .2em; }
+p { max-width: 68ch; }
+section { background: #20322e; border: 1px solid #526861; border-radius: .75rem; margin: 1rem 0; padding: 1.25rem; }
+.question { margin: 0; color: #a9f4cb; font-size: .9rem; font-weight: 650; }
+.source { font: .85rem ui-monospace, monospace; }
+footer { margin-top: 2rem; color: #c1d6cc; }
+</style>
+<main>
+  <header>
+    <p class="question">OwnIt · Recorded Agentaus session</p>
+    <h1>One archive, two questions</h1>
+    <p>OwnIt imported the complete p-limit source ZIP, retained 7 of its 13 files and selected original material automatically. The explanations below are saved replies from the real browser trial. This page makes no model requests.</p>
+    <p><a href="https://github.com/sindresorhus/p-limit/archive/7d14b3f04aa990f621a853e24a4b796baf1ec9.zip">Get the public project ZIP</a> · <a href="https://github.com/ElliotCui1017/OwnIt/blob/v2.1.0/docs/SCREENING.md">Live setup, costs and known limits</a></p>
+  </header>
+    <section>
+      <p class="question">First question</p>
+      <h2>I hand it three jobs at once and only allow two to run. What starts the waiting job when a running job finishes?</h2>
+      <p>When a running job finishes, the `next` function is invoked, which decrements `activeCount` and then calls `resumeNext`.</p>
+      <a class="source" href="https://github.com/sindresorhus/p-limit/blob/7d14b3f04aa990f621a853e24a4b796baf1ec9/index.js#L5-L27">index.js · lines 5–27</a>
+      <p>`resumeNext` checks whether `activeCount` is below the concurrency limit and the queue is non-empty; if so, it dequeues the waiting job and calls it, incrementing `activeCount`.</p>
+      <a class="source" href="https://github.com/sindresorhus/p-limit/blob/7d14b3f04aa990f621a853e24a4b796baf1ec9/index.js#L5-L27">index.js · lines 5–27</a>
+    </section>
+    <section>
+      <p class="question">Follow-up</p>
+      <h2>What if one of those running jobs throws an error instead of succeeding? Is the waiting one still started?</h2>
+      <p>When a running job&#39;s promise rejects, the `catch {}` block in `run` swallows the error, so execution continues to `next()` instead of stopping.</p>
+      <a class="source" href="https://github.com/sindresorhus/p-limit/blob/7d14b3f04aa990f621a853e24a4b796baf1ec9/index.js#L19-L40">index.js · lines 19–40</a>
+      <p>`next()` decrements `activeCount` and calls `resumeNext()`, which starts the waiting job if `activeCount` is below the concurrency limit and the queue is non-empty.</p>
+      <a class="source" href="https://github.com/sindresorhus/p-limit/blob/7d14b3f04aa990f621a853e24a4b796baf1ec9/index.js#L1-L23">index.js · lines 1–23</a>
+    </section>
+  <footer>Three Agentaus requests produced this dialogue. Technical setup and each share preview remain visible in the running app.</footer>
+</main>
+</html>

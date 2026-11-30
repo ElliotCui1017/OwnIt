@@ -7,7 +7,7 @@ $destinationPath = [IO.Path]::GetFullPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) { throw "Choose a new ZIP filename." }
 $paths = @('.gitignore','.env.example','README.md','CONTRIBUTING.md','package.json','package-lock.json',
   'src','public','study','tests','scripts','experiments')
-$reviewerDocs = @('docs/ZIP-TUTOR.md','docs/DEMO.md','docs/SHOWCASE.md','docs/PRODUCT-ACCEPTANCE.md',
+$reviewerDocs = @('docs/ZIP-TUTOR.md','docs/SCREENING.md','docs/zip-review.html','docs/DEMO.md','docs/SHOWCASE.md','docs/PRODUCT-ACCEPTANCE.md',
   'docs/EXTERNAL-TRIAL.md','docs/FEEDBACK.txt','docs/FEEDBACK.zh-CN.txt','docs/PROJECT-UPDATE.md',
   'docs/BILINGUAL-VALIDATION.md','docs/LANGUAGES.md','docs/V19-RELEASE.md','docs/V191-RELEASE.md','docs/PROJECT-PATHS.md','docs/PROJECT-IMPORT.md','docs/RESPONSIBILITY-PATHS.md','docs/DECISION-LOCATION.md','docs/WORKSPACE-QUALITY.md','docs/try/index.html')
 $docs = @(git -C $repo ls-tree --name-only -r $commit -- 'docs' |

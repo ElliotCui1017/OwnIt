@@ -2,7 +2,7 @@
 
 [简体中文使用指南](README.zh-CN.md)
 
-[Screening snapshot · V1.8.1](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
+[Screening review · V2.1.0](docs/SCREENING.md) · [Recorded ZIP walkthrough](docs/zip-review.html)
 
 [Finding decisions from natural language · results and limits](docs/DECISION-LOCATION.md) · [Language support](docs/LANGUAGES.md)
 
@@ -10,7 +10,7 @@ OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assi
 
 ## Learn an entire project ZIP
 
-Open **Open project ZIP** on the home page. OwnIt builds a local project reading from the original documentation, definitions, imports and tests. Ask in ordinary language, continue the discussion and save your own explanation when you wish. Upload later revisions inside the same project to revisit earlier lessons and their sources. ZIP import uses Python 3.9+ and Node 24 with SQLite FTS5. Windows users can install an optional on-device Chinese/English tutor. Agentaus remains available with exact previews. [Getting started, checks and limits](docs/ZIP-TUTOR.md)
+Open **Open project ZIP** on the home page, then **Ask Agentaus in English**. OwnIt builds the project index locally from documentation, definitions, imports and tests. Ask in plain language and review the specific data selected for each request. The answer links to versioned source ranges. Follow up in the same room or upload a revision to revisit earlier lessons and your own notes. Every live AI request uses the Agentaus API. [Getting started, checks and limits](docs/ZIP-TUTOR.md)
 
 ## Study a selected excerpt
 
@@ -30,7 +30,7 @@ Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use 
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Install Python 3.9+ for ZIP import. [Download V2.0.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v2.0.0.zip)
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Install Python 3.9+ for ZIP import. [Download V2.1.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v2.1.0.zip)
 
 ```sh
 npm start
@@ -38,7 +38,7 @@ npm start
 
 Open the address printed in the terminal. The default [workspace](http://127.0.0.1:4328/) and the [longer workshop replay](http://127.0.0.1:4328/?demo=1) both open before you connect a key. If port 4328 is occupied, set `PORT` and open the new address printed in the terminal. For a first live session and a later return, use the [external trial guide](docs/EXTERNAL-TRIAL.md).
 
-Use the header language menu to choose English or Simplified Chinese for the interface. English is the default and supported language for new Agentaus responses. A scripted live trial used Chinese material and a Chinese answer with English AI output. When an English technical term is unfamiliar, choose **Help me understand → Unpack a term or sentence**, then add the term as written and ask in either language. The usual sharing preview shows your question and the learning language before you send. Simplified Chinese AI output is experimental. [Language support and validation](docs/LANGUAGES.md)
+Use the header to choose English or Simplified Chinese for the interface. New AI responses use English. Source text, quotations and saved learning records retain their original language. [Language support](docs/LANGUAGES.md)
 
 ### Connect Agentaus to study your own work
 
@@ -51,7 +51,7 @@ Get an Agentaus API key from your account or the person providing your access. I
 
 Use these commands for a fresh install. If `.env` already exists, edit it directly. Fill in the value after `AGENTAUS_API_KEY=`, leave the key in that private file, then stop OwnIt with Ctrl+C and start `npm start` again. If you launched the managed Windows service, use `./scripts/stable.ps1 -Action Stop`, then launch the same revision again. See the [release instructions](CONTRIBUTING.md).
 
-Refresh the [import page](http://127.0.0.1:4328/?import=1) in the same tab. An unsaved import stays in that tab through refresh and restart. **Clear draft** removes it. For a safe first live run, paste the bundled [fictional reading-room memo](experiments/final-import/reading-room.txt) and set a goal such as “Decide whether we can open after a volunteer drops out.”
+Refresh the workspace in the same tab. To repeat the live ZIP trial, download the linked public project archive, open it in OwnIt and use the two questions on the reviewer page. You can also use the existing excerpt workflow below. [Workspace](http://127.0.0.1:4328/) · [Live ZIP trial](docs/SCREENING.md)
 
 1. **Pick a decision.** State your goal. OwnIt maps the governing rules and observed facts back to your sources. It can ask for a missing definition or flag conflicting authorities. Decide what to own, delegate or revisit. Select a short visit if you want a smaller step among comparable priorities.
 2. **Work it through.** Ask for an explanation, prerequisite or worked example. You can start from the rule even when the material contains no sample inputs. Choose **Give me a case to reason through** for supplied inputs, or try your own example. Answer in ordinary language. Help on the current task is recorded as practice.

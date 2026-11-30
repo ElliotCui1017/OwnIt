@@ -110,7 +110,7 @@ test("archive import, cross-file study, revision-scoped notes and grounded tutor
       { ...q, mode: "explain", omit: ["rule.ts"], history: false },
       async (_i, d) => {
         assert.deepEqual(d.earlierDiscussion, []);
-        assert.ok(!d.sources.some((r) => r.path === "rule.ts"));
+        assert.ok(!d.excerpts.some((r) => r.path === "rule.ts"));
         return {
           status: "answer",
           steps: [

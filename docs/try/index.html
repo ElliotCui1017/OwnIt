@@ -122,7 +122,7 @@ footer { padding-block: .75rem 1.2rem; border-top: 1px solid var(--line); font-s
         <p class="eyebrow" data-i18n="Actual study">Actual study</p>
         <h2 data-i18n="Bring one decision you need to own.">Bring one decision you need to own.</h2>
         <p><span data-i18n="Open the OwnIt source folder with Node.js 24 or later and run">Open the OwnIt source folder with Node.js 24 or later and run</span> <code>npm start</code><span data-i18n=". For live learning, copy">. For live learning, copy</span> <code>.env.example</code> <span data-i18n="to">to</span> <code>.env</code><span data-i18n=", set">, set</span> <code>AGENTAUS_API_KEY</code> <span data-i18n="there and restart. Open">there and restart. Open</span> <code>http://127.0.0.1:4328/</code><span data-i18n=". Review the exact material before approving each send.">. Review the exact material before approving each send.</span></p>
-        <p data-i18n="In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.">In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.</p>
+        <p data-i18n="The workspace has English and Chinese interfaces. Agentaus gives new explanations in English.">The workspace has English and Chinese interfaces. Agentaus gives new explanations in English.</p>
         <a id="repository" data-i18n="Open the source repository" hidden>Open the source repository</a>
       </div>
       <div>
@@ -529,7 +529,7 @@ const chineseMessages = {
   "Unpack a term or sentence": "读懂术语或句子",
   "You can ask in Chinese or English. Keep the technical term or sentence as written so you can find it again in the source.": "可以用中文或英文提问。术语或句子请按原文填写，方便回到材料中核对。",
   "Explain this term or sentence in plain language, and point out where it matters in the original source:": "请用容易懂的话解释下面的术语或句子，并指出它在原文哪里影响判断：",
-  "In the workspace you can read the interface in Chinese, ask in your own words and choose English AI explanations. Chinese AI output is experimental.": "在本地工作区，您可以使用中文界面、用自己的话提问，并选择接收英文 AI 讲解。中文 AI 输出仍在实验阶段。",
+  "The workspace has English and Chinese interfaces. Agentaus gives new explanations in English.": "工作台提供中英文界面。Agentaus 的新讲解使用英文。",
   "Agentaus receives your question and the work you are studying. Asking for help turns the current question into practice.": "经您确认后，Agentaus 会收到问题和当前学习材料。求助后，当前这道题会记为练习。",
   "Explain it": "请讲解",
   "Remove this artifact and all its evidence from your local workspace. This cannot be undone.": "将从本地工作台删除这项成果及其全部证据。删除后无法撤销。",
@@ -1293,7 +1293,6 @@ const chineseMessages = {
 
 
 const interfaceKey = "ownit-interface-language";
-const learningKey = "ownit-learning-language";
 const languageNames = { en: "English", "zh-CN": "简体中文" };
 const messageKeys = Object.keys(chineseMessages);
 const messageIndexes = new Map(messageKeys.map((key, index) => [key, index]));
@@ -1312,13 +1311,7 @@ function persist(key, value) {
 
 let language = preference(interfaceKey, defaultLanguage);
 if (!isLanguage(language)) language = defaultLanguage;
-let learn = preference(learningKey, defaultLanguage);
-// Keep the existing effective choice from bilingual development builds.
-if (learn === "interface") {
-  learn = language;
-  persist(learningKey, learn);
-}
-if (!isLanguage(learn)) learn = defaultLanguage;
+const learn = defaultLanguage;
 let started = false;
 
 const interfaceLanguage = () => language;
@@ -1345,16 +1338,14 @@ function uiError(message) {
 }
 
 function learningLanguageControl() {
-  return `<label>${ui("Learning language")}
-    <select data-ownit-learning><option value="en" lang="en">English</option>
-    <option value="zh-CN">${ui("Simplified Chinese (experimental)")}</option></select></label>`;
+  return `<p>${ui("Learning language")} · <span lang="en">English</span></p>`;
 }
 
 function languageControls(includeLearning = true) {
   return `<label>${ui("Interface language")}
     <select data-ownit-interface><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select>
     </label>${includeLearning ? `${learningLanguageControl()}
-    <p class="hint">${ui("English is the supported language for new Agentaus responses. Chinese learning is experimental. Material and answers stay as written.")}</p>` : ""}`;
+    ` : ""}`;
 }
 
 function startLocalization() {
@@ -1401,7 +1392,6 @@ function startLocalization() {
       }
       for (const attr of attributes) if (node.hasAttribute(attr)) track(node, attr);
       if (node.matches("[data-ownit-interface]")) node.value = language;
-      if (node.matches("[data-ownit-learning]")) node.value = learn;
       for (const child of node.childNodes) visit(child);
     }
   }
@@ -1421,7 +1411,6 @@ function startLocalization() {
       }
     }
     for (const select of document.querySelectorAll("[data-ownit-interface]")) select.value = language;
-    for (const select of document.querySelectorAll("[data-ownit-learning]")) select.value = learn;
   }
 
   visit(document.documentElement);
@@ -1441,10 +1430,6 @@ function startLocalization() {
     if (select.matches("[data-ownit-interface]") && isLanguage(select.value)) {
       language = select.value;
       persist(interfaceKey, language);
-      update();
-    } else if (select.matches("[data-ownit-learning]") && isLanguage(select.value)) {
-      learn = select.value;
-      persist(learningKey, learn);
       update();
     }
   });

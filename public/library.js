@@ -65,7 +65,7 @@ export async function libraryShelf(main, api) {
   const section = document.createElement("section");
   section.className = "zip-home";
   main.prepend(section);
-  const { projects: list, device } = await api("/api/library?settings=1");
+  const { projects: list } = await api("/api/library?settings=1");
   const render = () => {
     section.innerHTML =
       "<div><h1>" +
@@ -77,13 +77,6 @@ export async function libraryShelf(main, api) {
       ) +
       "</p>" +
       uploadForm() +
-      (device
-        ? "<p>" +
-          say("On-device tutor ready", "本机导师已就绪") +
-          " · " +
-          esc(device.split(" · ")[0]) +
-          "</p>"
-        : "") +
       '<p class="hint">' +
       say(
         "Analysis stays on this device. You can review the exact excerpts before asking Agentaus.",
@@ -261,11 +254,12 @@ function showTurn(t) {
             "<p>" +
             esc(s.explanation) +
             "</p><blockquote>" +
-            esc(s.quote) +
+            (s.end > s.line ? "<pre>" + esc(s.quote) + "</pre>" : esc(s.quote)) +
             " <small>" +
             esc(s.path) +
             ":" +
             s.line +
+            (s.end > s.line ? "–" + s.end : "") +
             "</small></blockquote>",
         )
         .join("")
@@ -528,37 +522,28 @@ export async function libraryRoom({ main, api, id, revision }) {
           '</option><option value="maintainer">' +
           say("I maintain this project", "我要维护项目") +
           '</option></select><button class="primary" type="submit">' +
-          (p.device
-            ? say("Ask on this device", "问本机导师")
+          (p.configured
+            ? say("Ask Agentaus in English", "用英文询问 Agentaus")
             : say("Read with sources", "查看本机导读")) +
           "</button>" +
-          (p.device
+          (p.configured
             ? '<button type="button" class="secondary" id="zipQuick">' +
               say("Quick source reading", "快速查看原文导读") +
               "</button>"
             : "") +
           "</div></form>"
         : "") +
-      (latest
-        ? showTurn(latest)
-        : p.device
-          ? '<p class="hint">' +
-            say(
-              "Your on-device tutor finds the relevant files and answers in the selected learning language.",
-              "本机导师会自动找相关文件，并用所选学习语言讲解。",
-            ) +
-            "</p>"
-          : "") +
+      (latest ? showTurn(latest) : "") +
       (current
         ? '<section class="zip-model"><h3>' +
-          say("Ask Agentaus", "请 Agentaus 讲解") +
+          say("Source and sharing options", "选材和共享设置") +
           "</h3><p>" +
           say(
-            "Review the exact data before each send. Automatic lookup can use one request to locate the code and one to explain it.",
-            "每次发送前均可预览原文。自动找依据最多用一次调用定位，再用一次调用讲解。",
+            "Review exactly what Agentaus will receive. New topics may use two previews. Follow-ups can reuse the previous source selection with one call.",
+            "每次发送前均可预览材料。新话题可能需要两次预览。连续追问可沿用选材，只调用一次。",
           ) +
           '</p><div class="actions"><button data-model="discover" class="primary">' +
-          say("Find sources and explain", "自动找依据并讲解") +
+          say("Search across the project", "重新搜索整个项目") +
           '</button><button data-model="explain" class="secondary">' +
           say("Explain current reading", "讲解当前选材") +
           "</button></div><details><summary>" +
@@ -569,13 +554,13 @@ export async function libraryRoom({ main, api, id, revision }) {
             "允许带上本版本最近两轮讨论",
           ) +
           "</label>" +
-          (latest?.refs || [])
+          [...new Set((latest?.refs || []).map((r) => r.path))]
             .map(
-              (r) =>
+              (path) =>
                 '<label><input type="checkbox" checked data-share="' +
-                esc(r.path) +
+                esc(path) +
                 '"> ' +
-                esc(r.path) +
+                esc(path) +
                 "</label>",
             )
             .join("") +
@@ -840,7 +825,7 @@ export async function libraryRoom({ main, api, id, revision }) {
         waiting = false;
       }
     }
-    function ask(mode, engine = "agentaus") {
+    function ask(mode) {
       const question = q.value.trim() || (mode !== "local" && latest?.question);
       if (!question) {
         q.focus();
@@ -852,7 +837,7 @@ export async function libraryRoom({ main, api, id, revision }) {
           request: crypto.randomUUID(),
           question,
           mode,
-          engine,
+          follow: history.checked && p.turns.some((turn) => turn.steps?.length),
           level: level.value,
           history: history.checked,
           omit: [...skipped],
@@ -863,7 +848,7 @@ export async function libraryRoom({ main, api, id, revision }) {
     }
     main.querySelector("form").onsubmit = (e) => {
       e.preventDefault();
-      ask(p.device ? "discover" : "local", p.device ? "device" : "agentaus");
+      ask(p.configured ? "auto" : "local");
     };
     const quick = main.querySelector("#zipQuick");
     if (quick) quick.onclick = () => ask("local");

@@ -1,27 +1,20 @@
-# 从一个完整项目开始 · OwnIt V2.0
+# Learn from a complete project ZIP
 
-在工作台选择「打开项目 ZIP」。页面会打开这个项目的第一课。先看作者如何描述项目，再沿引用读实现和测试。直接写「我是第一次接触这个项目，打开它后先发生什么？」也可以描述一个现象或自己要维护的行为。选择「从零讲起」或「我要维护项目」。本机导师可用时，一次提交会自动定位原文、讲解并保存讨论。可在页首语言菜单独立选择界面和学习语言。[本机工作台](http://127.0.0.1:4328/)
+Install Node.js 24 and Python 3.9+, extract the source and run `npm start`. Open the printed loopback address and choose **Open project ZIP**. The project opens with a local first lesson, coverage counts and a list of skipped files and unresolved imports. Read it without a key. [Local workspace](http://127.0.0.1:4328/)
 
-在「分析覆盖范围」展开文件处理清单，可逐页检查某个文件是否进入分析。导读与模型回答都能展开原文，显示相对路径、行号、内容指纹与版本。点击「快速查看原文导读」可跳过模型等待。它会解释语法树中能直接读出的条件、返回值和循环。一般运行结果、配置是否生效和第三方服务的行为仍可能缺少依据。
+To ask a live question, use your own Agentaus API key in the server's private `.env` and restart. Ask in plain English and choose your learning depth. OwnIt uses up to two Agentaus requests for a new question. The first previews the learner's question and a bounded catalog, and the second previews the selected excerpts. A follow-up can reuse the source selection and send one request. Use **Search across the project** when changing subject or looking for further evidence. [Key setup](../README.md#connect-agentaus-to-study-your-own-work) · [Recorded walkthrough](zip-review.html)
 
-在「保存我自己的理解」留下这次的解释。自己的话、系统的讲解和旧版独立练习分开记录。若本次读到的测试含有可识别的字面预期值，也可以展开「用项目中的测试做一次预测」。系统先保留自己的预测，再显示原测试的预期与行号。这项练习在本机比对原文，无需运行测试或让同一个模型重复评分。上传新版本时，请使用项目侧栏的「上传新版本」。界面会显示增删改和复用数量，可以查看原版本讨论及新版本中仍一致的引用。即使所引文件内容一致，其他依赖、环境或调用者也可能改变结果。原有的摘录会话、责任、知识委托、理解验证、迁移和争议记录仍可从旧入口访问。
+Code, paths, recent exchanges and the question can be sensitive. Check the exact data in each preview. You can cancel, turn off recent discussion sharing or exclude a file from the next request. Requests already sent reach Agentaus. Importing a ZIP, viewing the first lesson and using **Quick source reading** are local operations.
 
-## 本地运行
+Tutor citations show the source path and line range for the selected project version. Open the source material to see its content fingerprint. The tutor can miss a relevant file or overgeneralize from an example. Check the cited range and use a fresh search if the deciding rule is absent. A model response requires a configured server key, an explicit preview approval and a finished Agentaus reply.
 
-需要 Node.js 24（内置 SQLite FTS5）与 Python 3.9 或更高版本。Windows 使用 `python`，macOS/Linux 使用 `python3`。从源码目录运行 `npm start`。ZIP 导入和快速导读无需模型密钥。适用于 Windows x64 的可选安装命令为 `./scripts/setup-local-tutor.ps1`，下载约 5.03 GB 的 Qwen3-8B 权重和约 39 MB 的 Vulkan 推理引擎，校验固定的 SHA-256 后存入本机 `.local/zip-engine`。重启 OwnIt 后，首页会显示实际可用的模型。已有 4B 本机试验安装也可识别。[官方模型](https://huggingface.co/Qwen/Qwen3-8B-GGUF) · [引擎固定版本](https://github.com/ggml-org/llama.cpp/releases/tag/b12858)
+Save a note in your own words or, where an actual test contains a legible literal expectation, record a prediction before opening the original expectation. Upload an updated ZIP from within the same project. OwnIt retains previous versions, discussions and notes, and shows which referenced material still matches the original. Branches that depend on changed files may need a fresh review.
 
-本机模型按问题启动，结束后释放内存。每次推理使用固定可执行文件、离线参数、只读模型和临时请求文本。完成或失败都会清理临时文本。运行期间强制断电可能留下临时文件。OwnIt 不给模型提供工具。选择 Agentaus 时会逐次展示目录或原文的确切载荷，可取消、排除原文和关闭近期对话共享。若定位后取消讲解，可以在保存的导读里调整范围再发。已经派发的请求无法收回。英文与中文输出均须通过格式和引用检查。[原有中文模型验证](BILINGUAL-VALIDATION.md)
+## Local analysis and limits
 
-## 项目知识怎样建立
+- The archive reader works on member bytes in a bounded subprocess. It skips linked or encrypted entries, hidden configurations, credential-like files and common build and dependency folders. Limits include a 96 MiB upload, 30,000 entries, 6,000 retained files, 640 KiB per file and 32 MiB of eligible source. Coverage includes the reasons for skipped files. The project is never executed.
+- Babel analyzes JS, TS and JSX. Python uses the standard library AST. Other supported files are read as text. SQLite stores source, version hashes, syntax ranges, import references and the full-text index. Dynamic imports, externally supplied data, deployment behavior and some language features can remain unresolved.
+- The tutor combines indexed text, documented terms, static imports and Agentaus query expansion. It sends bounded excerpts and binds the returned citations to the stored original ranges. The app can show an evidence gap. Correct source binding gives the learner a way to check an explanation, and semantic correctness still varies.
+- Data and backups are local plaintext SQLite files. Excerpt sessions, evidence and pre-existing ZIP discussions reopen without regenerating their text. The controlled launcher makes a verified backup before switching a stable revision. [Releases and backups](../CONTRIBUTING.md)
 
-- 导入器在独立的受限时长进程内读取 ZIP。它按成员读取字节，拒绝不安全路径、歧义重名、分卷及超预算归档。它跳过链接、加密条目、隐藏配置、常见凭据、缓存、依赖和构建产物。单个 ZIP 最大 96 MiB，最多 30,000 个条目、6,000 份可读文件。单文件 640 KiB，可分析原文合计 32 MiB。受支持的压缩格式为 stored 和 deflate。敏感识别有漏检和误排的可能。
-- Babel 解析 JS、TS 和 JSX，Python 标准库解析 Python。局部模块引用在归档内部解析。其他支持的源码、清单和文档按文本保留。系统记录语法回退、外部引用与缺失定义。动态加载、复杂别名、其他语言的调用图和部署时行为是已知缺口。
-- SQLite 分别保存版本清单、内容哈希、原文、定义、段落检索索引和引用边。提问时结合全文检索、模型提出的项目术语、语法边界和跨文件依赖选材。目录、切片和调用次数均有界。大项目的单次目录预览可能只含部分文件。源码 ZIP 中的程序、脚本、测试和依赖均不运行。
-- 推理层接受受控的运行时适配器。本机推理和 Agentaus 共用教学契约与原文定位。外部调用另受精确预览约束。同一轮普通辅导不启动同模型评分。自动定位一般需要两次推理，直接讲解当前选材只需一次。相同的成功定位可在同版本复用。OwnIt 会给入选的原文语句分配编号。模型选择支持讲解的语句后，服务端用该编号恢复原始路径、行号与引文。引用位置正确仍不能证明讲解逻辑正确。
-- 项目内容与学习记录保存在应用 SQLite 中。原文存在本机明文数据库、其备份及历史版本中。新版只新增项目表。受管切换前使用原有备份流程。回退到 V1.14.0 可继续使用旧会话，回到 V2 可再打开 ZIP 项目。[发布与回退](../CONTRIBUTING.md)
-
-## 审核判断和验证
-
-复核基线时，本地源码与受管服务均为 `3884104`，公开主线为 `1a989c0`，68 项原有测试通过。正式库的 sessions、comparisons、activity、project_paths 当时均为零。旧源码确实使用专属导航、候选选段和 explain 层级的跨版本沿用限制。V2 把完整项目导入和自然辅导放在前面。旧版 adapt 证据在完全相同的原文上也可有限沿用，仍要求独立迁移、相同依据及无争议。实习筛选快照固定在原提交。[筛选快照](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6)
-
-完整项目实测及失败见[试验记录](../experiments/zip-tutor/results.md)。真实用户学习增益、长期回访和节省的个人维护时间仍待本人参与后测量。
+[Screening evidence and limits](SCREENING.md) · [Historical V2.0.0 trials](../experiments/zip-tutor/results.md)

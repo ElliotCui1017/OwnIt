@@ -2,7 +2,6 @@ import { defaultLanguage, isLanguage, simplifiedChinese } from "./languages.js";
 import { chineseMessages } from "./messages-zh.js";
 
 const interfaceKey = "ownit-interface-language";
-const learningKey = "ownit-learning-language";
 const languageNames = { en: "English", "zh-CN": "简体中文" };
 const messageKeys = Object.keys(chineseMessages);
 const messageIndexes = new Map(messageKeys.map((key, index) => [key, index]));
@@ -21,13 +20,7 @@ function persist(key, value) {
 
 let language = preference(interfaceKey, defaultLanguage);
 if (!isLanguage(language)) language = defaultLanguage;
-let learn = preference(learningKey, defaultLanguage);
-// Keep the existing effective choice from bilingual development builds.
-if (learn === "interface") {
-  learn = language;
-  persist(learningKey, learn);
-}
-if (!isLanguage(learn)) learn = defaultLanguage;
+const learn = defaultLanguage;
 let started = false;
 
 export const interfaceLanguage = () => language;
@@ -54,16 +47,14 @@ export function uiError(message) {
 }
 
 export function learningLanguageControl() {
-  return `<label>${ui("Learning language")}
-    <select data-ownit-learning><option value="en" lang="en">English</option>
-    <option value="zh-CN">${ui("Simplified Chinese (experimental)")}</option></select></label>`;
+  return `<p>${ui("Learning language")} · <span lang="en">English</span></p>`;
 }
 
 export function languageControls(includeLearning = true) {
   return `<label>${ui("Interface language")}
     <select data-ownit-interface><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select>
     </label>${includeLearning ? `${learningLanguageControl()}
-    <p class="hint">${ui("English is the supported language for new Agentaus responses. Chinese learning is experimental. Material and answers stay as written.")}</p>` : ""}`;
+    ` : ""}`;
 }
 
 export function startLocalization() {
@@ -110,7 +101,6 @@ export function startLocalization() {
       }
       for (const attr of attributes) if (node.hasAttribute(attr)) track(node, attr);
       if (node.matches("[data-ownit-interface]")) node.value = language;
-      if (node.matches("[data-ownit-learning]")) node.value = learn;
       for (const child of node.childNodes) visit(child);
     }
   }
@@ -130,7 +120,6 @@ export function startLocalization() {
       }
     }
     for (const select of document.querySelectorAll("[data-ownit-interface]")) select.value = language;
-    for (const select of document.querySelectorAll("[data-ownit-learning]")) select.value = learn;
   }
 
   visit(document.documentElement);
@@ -150,10 +139,6 @@ export function startLocalization() {
     if (select.matches("[data-ownit-interface]") && isLanguage(select.value)) {
       language = select.value;
       persist(interfaceKey, language);
-      update();
-    } else if (select.matches("[data-ownit-learning]") && isLanguage(select.value)) {
-      learn = select.value;
-      persist(learningKey, learn);
       update();
     }
   });

@@ -21,7 +21,7 @@ const runtime = async (_instructions, data, schema, observe) => {
       paths: data.catalog.slice(0, 2).map((r) => r.path),
       terms: ["project", "source"],
     };
-  const src = data.sources[0];
+  const src = data.excerpts[0];
   observe({ tokens: 12, model: "browser-fixture" });
   return {
     status: "answer",
@@ -75,14 +75,33 @@ try {
   assert.ok(
     importState.coverage.parsed > 0 && importState.overview.cards.length >= 2,
   );
+  const rejected = await page.evaluate(async () => {
+    const id = new URLSearchParams(location.search).get("library");
+    const statuses = [];
+    for (const override of [{ engine: "device" }, { model: "unapproved" }, { endpoint: "https://example.invalid" }]) {
+      const response = await fetch("/api/library/" + id + "/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-OwnIt-Preview": "1" },
+        body: JSON.stringify({
+          rev: 1, request: crypto.randomUUID(), question: "How does it start?",
+          mode: "auto", ...override,
+        }),
+      });
+      statuses.push(response.status);
+    }
+    return statuses;
+  });
+  assert.deepEqual(rejected, [400, 400, 400]);
+  assert.equal(dispatched, 0);
   await page.locator("#zipQuestion").fill("How does the project start?");
-  await page.locator(".zip-question button").click();
+  await page.locator("#zipQuick").click();
   await page.locator(".zip-turn").waitFor();
   assert.equal(dispatched, 0);
   await page.locator("[data-model=explain]").click();
   const preview = page.locator("dialog:has([data-allow])");
   await preview.waitFor();
   assert.match(await preview.locator("pre").textContent(), /excerpt/);
+  assert.match(await preview.textContent(), /Learning language for this request · English/);
   await preview.locator("[data-cancel]").click();
   await page
     .locator("#zipFeedback")

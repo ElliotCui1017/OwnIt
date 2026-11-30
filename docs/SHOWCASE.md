@@ -1,5 +1,7 @@
 # Reviewer guide
 
+Start with the full ZIP workflow in the current screening release. It imports a public project, locates relevant code and answers two English questions with Agentaus. The recorded walkthrough opens without an API key. [V2.1.0 screening guide](SCREENING.md) · [Recorded walkthrough](zip-review.html)
+
 ## Suggested repository description
 
 A local learning workspace for AI-assisted work. Decide what to own or delegate, learn from source-backed examples, and revisit an answer when the work changes.
@@ -23,4 +25,4 @@ The early experiments exposed answer leakage, missing dependencies and assessmen
 
 ## Review a pinned version
 
-The screening snapshot is V1.8.1 at `a0e41ba`. For the current bilingual interface and demo, use the current release linked in the README. Start it from an extracted folder. The local replay opens without a key. Live tutoring requires your own Agentaus key and a sharing decision. [Screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [External trial guide](EXTERNAL-TRIAL.md) · [V1.9.1 release record](V191-RELEASE.md)
+The original screening snapshot remains available at `a0e41ba`. The current release starts from an extracted folder. A reviewer can read an imported project locally without a key, and use their own Agentaus key for live English tutoring. [Original screening snapshot](https://github.com/ElliotCui1017/OwnIt/tree/a0e41ba2e833013c51cd4814d22e0c1dceed46b6) · [Earlier excerpt trial](EXTERNAL-TRIAL.md)

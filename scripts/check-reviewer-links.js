@@ -17,6 +17,7 @@ const documents = [
   "docs/V191-RELEASE.md",
   "docs/SHOWCASE.md",
   "docs/ZIP-TUTOR.md",
+  "docs/SCREENING.md",
   "docs/DEMO.md",
   "docs/EXTERNAL-TRIAL.md",
   "docs/PROJECT-UPDATE.md",

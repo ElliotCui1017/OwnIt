@@ -52,7 +52,7 @@ try {
     $active.Kill();$active.WaitForExit()
   }
   if($Action -eq 'Stop'){return}
-  $settings=@{PORT="$port"; OWNIT_DB=(Join-Path $state 'ownit.sqlite'); OWNIT_RELEASE=$sha; OWNIT_CONTROL=$state; OWNIT_LOCAL_ENGINE=(Join-Path $repo '.local/zip-engine')}
+  $settings=@{PORT="$port"; OWNIT_DB=(Join-Path $state 'ownit.sqlite'); OWNIT_RELEASE=$sha; OWNIT_CONTROL=$state}
   $node=(Get-Command node -CommandType Application | Select-Object -First 1).Source
   $argsList=@(('--env-file-if-exists="{0}"' -f (Join-Path $repo '.env')), 'src/server.js')
   $instance=Start-Process -FilePath $node -ArgumentList $argsList -WorkingDirectory $dir -Environment $settings -WindowStyle Hidden -PassThru

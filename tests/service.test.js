@@ -267,6 +267,7 @@ test("adapter uses one fixed host, disables tools and sanitizes provider failure
   const mock = t.mock.method(globalThis, "fetch", async (url, init) => {
     assert.equal(url, "https://agentaus.com.au/api/v1/chat/completions");
     const body = JSON.parse(init.body);
+    assert.equal(body.model, "agentaus");
     assert.deepEqual(body.tools, []);
     assert.equal(body.tool_choice, "none");
     assert.equal(init.redirect, "error");
@@ -275,6 +276,7 @@ test("adapter uses one fixed host, disables tools and sanitizes provider failure
     assert.equal(body.messages[0].role, "system");
     assert.equal(JSON.parse(body.messages[1].content).source, "untrusted text");
     return Response.json({
+      model: "agentaus",
       choices: [
         { finish_reason: "stop", message: { content: '{"state":"partial"}' } },
       ],
@@ -286,8 +288,9 @@ test("adapter uses one fixed host, disables tools and sanitizes provider failure
   );
   for (const response of [
     new Response("sensitive detail", { status: 401 }),
-    Response.json({ choices: [{ finish_reason: "length" }] }),
-    Response.json({ choices: [] }),
+    Response.json({ model: "agentaus", choices: [{ finish_reason: "length" }] }),
+    Response.json({ model: "agentaus", choices: [] }),
+    Response.json({ model: "another-model", choices: [{ finish_reason: "stop", message: { content: '{"state":"partial"}' } }] }),
   ]) {
     mock.mock.mockImplementation(async () => response);
     await assert.rejects(

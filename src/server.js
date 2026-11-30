@@ -1,11 +1,10 @@
 import { createServer } from "node:http";
 import { atlasApi } from "./atlas-api.js";
-import { localTutor } from "./local-tutor.js";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
-import { defaultLanguage, isLanguage, learningLanguageHeader } from "../public/languages.js";
+import { defaultLanguage } from "../public/languages.js";
 import { AppError, complete, configured } from "./agentaus.js";
 import { searchHints } from "./search-hints.js";
 import { analyze, assess, field } from "./learning.js";
@@ -87,7 +86,7 @@ async function payload(req) {
     throw new AppError(400, "Invalid JSON object.");
   }
 }
-export function buildServer({ dbPath = ":memory:", ask:provider = complete, offlineReplay=false, device=localTutor(process.env.OWNIT_LOCAL_ENGINE) } = {}) {
+export function buildServer({ dbPath = ":memory:", ask:provider = complete, offlineReplay=false } = {}) {
   const db = new DatabaseSync(dbPath);
   db.exec(
     "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, data TEXT NOT NULL)",
@@ -148,7 +147,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
     new URL("drain-"+process.pid,pathToFileURL(process.env.OWNIT_CONTROL+"/")))));
   const gate=sharingGate();
   const runtime={name:"Agentaus",complete:provider,available:provider===complete?configured:()=>true};
-  const library=atlasApi(db,{busy,draining,payload,gate,runtime,device,headers});
+  const library=atlasApi(db,{busy,draining,payload,gate,runtime,headers});
   const reviewSharing=provider===complete || !offlineReplay;
   const server = createServer(async (req, res) => {
     const json = (code, body) => {
@@ -280,9 +279,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       if (req.headers.origin !== "http://" + req.headers.host)
         throw new AppError(403, "Open OwnIt in its local browser tab.");
       const input = await payload(req);
-      const requestedLanguage = req.headers[learningLanguageHeader];
-      const language = requestedLanguage ?? defaultLanguage;
-      if (!isLanguage(language)) throw new AppError(400, "Choose English or Simplified Chinese for learning.");
+      const language = defaultLanguage;
       const consent=path.match(/^\/api\/sharing\/([0-9a-f-]{36})$/);
       if(consent){
         if(input.revoke===true)return json(200,{revoked:gate.revoke(consent[1])});
@@ -313,7 +310,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
           throw new AppError(503, "Connect Agentaus in the OwnIt source folder and restart the local server. Your draft stays in this tab.");
         if(reviewSharing){
           if(req.headers["x-ownit-preview"]!=="1")throw new AppError(428,"Use the local sharing preview before sending material to Agentaus.");
-          await gate.authorize(res,args[1],args[2],headers,importScope,requestedLanguage);
+          await gate.authorize(res,args[1],args[2],headers,importScope,language);
         }
         if(res.destroyed)throw new AppError(409,"Sharing stopped when this connection closed.");
         const start=performance.now();
@@ -611,7 +608,6 @@ if (
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const server = buildServer({
     dbPath: process.env.OWNIT_DB || fileURLToPath(new URL("ownit.sqlite", directory)),
-    device:localTutor(process.env.OWNIT_LOCAL_ENGINE || fileURLToPath(new URL("../.local/zip-engine",import.meta.url))),
   });
   const port = Number(process.env.PORT || 4328);
   server.on("error", (e) => {
