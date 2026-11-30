@@ -1,4 +1,6 @@
 import { createServer } from "node:http";
+import { atlasApi } from "./atlas-api.js";
+import { localTutor } from "./local-tutor.js";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
@@ -27,6 +29,8 @@ import { baseline, lastExposure, openRevisit, revisitResult, initActivity, recor
 const assets = new Map(
   Object.entries({
     "/": ["index.html", "text/html"],
+    "/library.js": ["library.js", "text/javascript"],
+    "/library.css": ["library.css", "text/css"],
     "/transfer-replay.js": ["transfer-replay.js","text/javascript"],
     "/change-replay.js": ["change-replay.js", "text/javascript"],
     "/continuity-view.js": ["continuity-view.js", "text/javascript"],
@@ -83,7 +87,7 @@ async function payload(req) {
     throw new AppError(400, "Invalid JSON object.");
   }
 }
-export function buildServer({ dbPath = ":memory:", ask:provider = complete, offlineReplay=false } = {}) {
+export function buildServer({ dbPath = ":memory:", ask:provider = complete, offlineReplay=false, device=localTutor(process.env.OWNIT_LOCAL_ENGINE) } = {}) {
   const db = new DatabaseSync(dbPath);
   db.exec(
     "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, data TEXT NOT NULL)",
@@ -143,6 +147,8 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
   const draining=()=>Boolean(process.env.OWNIT_CONTROL && existsSync(fileURLToPath(
     new URL("drain-"+process.pid,pathToFileURL(process.env.OWNIT_CONTROL+"/")))));
   const gate=sharingGate();
+  const runtime={name:"Agentaus",complete:provider,available:provider===complete?configured:()=>true};
+  const library=atlasApi(db,{busy,draining,payload,gate,runtime,device,headers});
   const reviewSharing=provider===complete || !offlineReplay;
   const server = createServer(async (req, res) => {
     const json = (code, body) => {
@@ -160,6 +166,7 @@ export function buildServer({ dbPath = ":memory:", ask:provider = complete, offl
       if (!allowed.includes(req.headers.host))
         throw new AppError(403, "Use the local OwnIt address.");
       const path = req.url.split("?")[0];
+      if(path.startsWith("/api/library"))return await library(path,req,res,json);
       if(req.method==="GET" && path==="/api/maintainer")return json(200,currentRoles());
       const role=path.match(/^\/api\/maintainer\/([a-z]+)$/);
       if(req.method==="GET" && role)return json(200,await currentRole(role[1]));
@@ -604,6 +611,7 @@ if (
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const server = buildServer({
     dbPath: process.env.OWNIT_DB || fileURLToPath(new URL("ownit.sqlite", directory)),
+    device:localTutor(process.env.OWNIT_LOCAL_ENGINE || fileURLToPath(new URL("../.local/zip-engine",import.meta.url))),
   });
   const port = Number(process.env.PORT || 4328);
   server.on("error", (e) => {

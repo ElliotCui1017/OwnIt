@@ -1,0 +1,3339 @@
+{
+  "agentaus": {
+    "first": {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "importMs": 394,
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "cases": [
+        {
+          "question": "Why can an early preview be left out even if the numbers look inside the range?",
+          "localMs": 14,
+          "local": [
+            [
+              "CHANGELOG.md",
+              240,
+              262
+            ],
+            [
+              "bin/semver.js",
+              171,
+              192
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              257,
+              279
+            ],
+            [
+              "package.json",
+              1,
+              23
+            ],
+            [
+              "internal/parse-options.js",
+              1,
+              18
+            ],
+            [
+              "test/internal/constants.js",
+              1,
+              13
+            ],
+            [
+              "README.md",
+              340,
+              362
+            ]
+          ],
+          "model": {
+            "error": "OwnIt could not save or complete this request."
+          }
+        },
+        {
+          "question": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "localMs": 4,
+          "local": [
+            [
+              "README.md",
+              1,
+              23
+            ],
+            [
+              "package.json",
+              1,
+              23
+            ],
+            [
+              "index.js",
+              1,
+              23
+            ],
+            [
+              "test/bin/semver.js",
+              3,
+              25
+            ],
+            [
+              "test/map.js",
+              5,
+              27
+            ],
+            [
+              "bin/semver.js",
+              1,
+              23
+            ],
+            [
+              "internal/re.js",
+              1,
+              23
+            ]
+          ],
+          "model": {
+            "error": "OwnIt could not save or complete this request."
+          }
+        }
+      ]
+    },
+    "resumed": {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "importMs": 348,
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "cases": [
+        {
+          "question": "Why can an early preview be left out even if the numbers look inside the range?",
+          "localMs": 13,
+          "local": [
+            [
+              "CHANGELOG.md",
+              240,
+              262
+            ],
+            [
+              "bin/semver.js",
+              171,
+              192
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              257,
+              279
+            ],
+            [
+              "package.json",
+              1,
+              23
+            ],
+            [
+              "internal/parse-options.js",
+              1,
+              18
+            ],
+            [
+              "test/internal/constants.js",
+              1,
+              13
+            ],
+            [
+              "README.md",
+              340,
+              362
+            ]
+          ],
+          "model": {
+            "error": "Agentaus reached the response token limit. Try a shorter excerpt or answer."
+          }
+        },
+        {
+          "question": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "localMs": 5,
+          "local": [
+            [
+              "README.md",
+              1,
+              23
+            ],
+            [
+              "package.json",
+              1,
+              23
+            ],
+            [
+              "index.js",
+              1,
+              23
+            ],
+            [
+              "test/bin/semver.js",
+              3,
+              25
+            ],
+            [
+              "test/map.js",
+              5,
+              27
+            ],
+            [
+              "bin/semver.js",
+              1,
+              23
+            ],
+            [
+              "internal/re.js",
+              1,
+              23
+            ]
+          ],
+          "model": {
+            "error": "Agentaus did not return usable Chinese learning text. Your previous work is saved."
+          }
+        }
+      ]
+    },
+    "calls": [
+      {
+        "phase": "route",
+        "lang": "en",
+        "model": "agentaus",
+        "tokens": 7960,
+        "ms": 6054
+      },
+      {
+        "phase": "route",
+        "lang": "zh-CN",
+        "model": "agentaus",
+        "tokens": 8355,
+        "ms": 9620
+      },
+      {
+        "phase": "explain",
+        "lang": "en",
+        "model": "agentaus",
+        "tokens": 10068,
+        "error": "Agentaus reached the response token limit. Try a shorter excerpt or answer.",
+        "ms": 38444
+      },
+      {
+        "phase": "explain",
+        "lang": "zh-CN",
+        "model": "agentaus",
+        "tokens": 9622,
+        "error": "Agentaus did not return usable Chinese learning text. Your previous work is saved.",
+        "ms": 31729
+      }
+    ]
+  },
+  "device": [
+    {
+      "archive": "25702360dab0bfaad65870d8ac936de8c3eb8c8d0a5ec2631a7bbe4125ce1a78",
+      "coverage": {
+        "members": 131,
+        "included": 68,
+        "excluded": {
+          "private_or_generated": 28,
+          "sensitive_or_binary": 7,
+          "non_source": 26,
+          "special": 2
+        },
+        "parsed": 31,
+        "fallback": 0,
+        "text": 37,
+        "edges": 129,
+        "unresolved": 141,
+        "missing": [
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 2,
+            "name": "pygments.style"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 68,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "pyproject.toml",
+        "src/requests/compat.py",
+        "tests/__init__.py",
+        "AUTHORS.rst"
+      ],
+      "questions": [
+        {
+          "q": "如果网站一直说地址搬了，让我去另一个地址，程序靠什么停下来？",
+          "elapsedMs": 36621,
+          "sources": [
+            [
+              "src/requests/utils.py",
+              207,
+              229
+            ],
+            [
+              "src/requests/exceptions.py",
+              1,
+              23
+            ],
+            [
+              "src/requests/hooks.py",
+              1,
+              23
+            ],
+            [
+              "src/requests/certs.py",
+              1,
+              18
+            ],
+            [
+              "src/requests/__version__.py",
+              1,
+              15
+            ],
+            [
+              "src/requests/_internal_utils.py",
+              1,
+              23
+            ],
+            [
+              "src/requests/compat.py",
+              1,
+              23
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当网站不断提示地址搬迁时，程序可能通过检测URL是否发生变化来决定是否停止。在`src/requests/utils.py`中，`get_netrc_auth`函数尝试从`.netrc`文件中获取认证信息，这可能用于处理URL变化的场景。",
+              "path": "src/requests/utils.py",
+              "line": 207,
+              "quote": "def get_netrc_auth(url, raise_errors=False):"
+            },
+            {
+              "explanation": "如果URL发生变化，程序可能无法找到有效的认证信息，从而触发异常。在`src/requests/exceptions.py`中，`RequestException`类处理请求过程中出现的异常，可能包括URL变化导致的错误。",
+              "path": "src/requests/exceptions.py",
+              "line": 12,
+              "quote": "class RequestException(IOError):"
+            },
+            {
+              "explanation": "当URL变化导致无法找到有效的认证信息时，`get_netrc_auth`函数会返回None，这可能导致后续的请求处理失败，从而触发异常。",
+              "path": "src/requests/utils.py",
+              "line": 229,
+              "quote": "            return"
+            },
+            {
+              "explanation": "在`src/requests/exceptions.py`中，`RequestException`类的`__init__`方法会捕获并处理异常，包括URL变化导致的错误，从而可能停止程序的执行。",
+              "path": "src/requests/exceptions.py",
+              "line": 21,
+              "quote": "        self.request = kwargs.pop(\"request\", None)"
+            }
+          ],
+          "gap": "证据中没有明确说明程序如何检测URL变化并停止执行的具体机制，需要进一步查找相关代码或文档。",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 21209
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 15368
+            }
+          ]
+        },
+        {
+          "q": "那如果地址只改了一次呢？",
+          "elapsedMs": 17464,
+          "sources": [
+            [
+              "src/requests/utils.py",
+              239,
+              261
+            ],
+            [
+              "src/requests/exceptions.py",
+              1,
+              23
+            ],
+            [
+              "src/requests/hooks.py",
+              22,
+              34
+            ],
+            [
+              "src/requests/certs.py",
+              1,
+              18
+            ],
+            [
+              "src/requests/__version__.py",
+              1,
+              15
+            ],
+            [
+              "src/requests/_internal_utils.py",
+              38,
+              51
+            ],
+            [
+              "src/requests/compat.py",
+              62,
+              84
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当网站不断提示地址搬迁时，程序可能通过检测URL是否发生变化来决定是否停止。在`src/requests/utils.py`中，`get_netrc_auth`函数尝试从`.netrc`文件中获取认证信息，这可能用于处理URL变化的场景。",
+              "path": "src/requests/utils.py",
+              "line": 239,
+              "quote": "                return (_netrc[login_i], _netrc[2])"
+            },
+            {
+              "explanation": "如果URL发生变化，程序可能无法找到有效的认证信息，从而触发异常。在`src/requests/exceptions.py`中，`RequestException`类处理请求过程中出现的异常，可能包括URL变化导致的错误。",
+              "path": "src/requests/exceptions.py",
+              "line": 12,
+              "quote": "class RequestException(IOError):"
+            },
+            {
+              "explanation": "当URL变化导致无法找到有效的认证信息时，`get_netrc_auth`函数会返回None，这可能导致后续的请求处理失败，从而触发异常。",
+              "path": "src/requests/utils.py",
+              "line": 240,
+              "quote": "        except (NetrcParseError, OSError):"
+            },
+            {
+              "explanation": "在`src/requests/exceptions.py`中，`RequestException`类的`__init__`方法会捕获并处理异常，包括URL变化导致的错误，从而可能停止程序的执行。",
+              "path": "src/requests/exceptions.py",
+              "line": 17,
+              "quote": "    def __init__(self, *args, **kwargs):"
+            }
+          ],
+          "gap": "需要明确`get_netrc_auth`函数在URL变化时的具体行为，以及`RequestException`类如何处理URL变化导致的异常。",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 4920
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 12503
+            }
+          ]
+        }
+      ],
+      "run": "device-requests",
+      "project": "requests",
+      "originalQuotesVerified": 8
+    },
+    {
+      "archive": "25702360dab0bfaad65870d8ac936de8c3eb8c8d0a5ec2631a7bbe4125ce1a78",
+      "coverage": {
+        "members": 131,
+        "included": 71,
+        "excluded": {
+          "private_or_generated": 28,
+          "sensitive_or_binary": 4,
+          "non_source": 26,
+          "special": 2
+        },
+        "parsed": 34,
+        "fallback": 0,
+        "text": 37,
+        "edges": 196,
+        "unresolved": 173,
+        "missing": [
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 2,
+            "name": "pygments.style"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 71,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "pyproject.toml",
+        "src/requests/compat.py",
+        "tests/__init__.py",
+        "AUTHORS.rst"
+      ],
+      "questions": [
+        {
+          "q": "如果网站一直说地址搬了，让我去另一个地址，程序靠什么停下来？",
+          "elapsedMs": 19460,
+          "sources": [
+            [
+              "src/requests/adapters.py",
+              162,
+              184
+            ],
+            [
+              "src/requests/sessions.py",
+              127,
+              149
+            ],
+            [
+              "src/requests/utils.py",
+              251,
+              273
+            ],
+            [
+              "tests/test_hooks.py",
+              17,
+              23
+            ],
+            [
+              "tests/test_lowlevel.py",
+              308,
+              330
+            ],
+            [
+              "tests/test_adapters.py",
+              1,
+              9
+            ],
+            [
+              "src/requests/auth.py",
+              169,
+              191
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当网站不断提示地址搬迁时，程序会尝试重新连接到新地址。如果多次尝试后仍无法成功，程序会抛出异常并停止。",
+              "path": "src/requests/adapters.py",
+              "line": 164,
+              "quote": "        raise NotImplementedError"
+            },
+            {
+              "explanation": "HTTPAdapter 类负责管理 HTTP 请求的连接池和重试策略。当连接失败时，它会根据配置的重试次数进行重试。",
+              "path": "src/requests/adapters.py",
+              "line": 176,
+              "quote": "    :param pool_maxsize: The maximum number of connections to save in the pool."
+            },
+            {
+              "explanation": "当重定向发生时，程序会检查新旧地址的主机名和端口是否变化。如果主机名变化，程序会停止重定向并停止请求。",
+              "path": "src/requests/sessions.py",
+              "line": 131,
+              "quote": "        if old_parsed.hostname != new_parsed.hostname:"
+            },
+            {
+              "explanation": "当请求失败时，程序会调用钩子函数进行处理。如果钩子函数返回错误，程序会停止请求。",
+              "path": "tests/test_hooks.py",
+              "line": 18,
+              "quote": "    assert hooks.dispatch_hook(\"response\", {\"response\": hooks_list}, \"Data\") == result"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 8391
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 11019
+            }
+          ]
+        },
+        {
+          "q": "那如果地址只改了一次呢？",
+          "elapsedMs": 17637,
+          "sources": [
+            [
+              "src/requests/adapters.py",
+              162,
+              184
+            ],
+            [
+              "src/requests/sessions.py",
+              127,
+              149
+            ],
+            [
+              "src/requests/utils.py",
+              1071,
+              1087
+            ],
+            [
+              "tests/test_adapters.py",
+              1,
+              9
+            ],
+            [
+              "src/requests/models.py",
+              770,
+              792
+            ],
+            [
+              "src/requests/auth.py",
+              169,
+              191
+            ],
+            [
+              "src/requests/compat.py",
+              1,
+              23
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当网站多次提示地址搬迁时，HTTPAdapter 会根据配置的重试次数进行重试。如果重定向发生时主机名变化，程序会停止重定向并停止请求。",
+              "path": "src/requests/sessions.py",
+              "line": 131,
+              "quote": "        if old_parsed.hostname != new_parsed.hostname:"
+            },
+            {
+              "explanation": "如果重定向发生时主机名没有变化，但端口或协议变化，程序会继续尝试重定向。如果端口变化，程序会检查是否为默认端口，并决定是否继续重定向。",
+              "path": "src/requests/sessions.py",
+              "line": 146,
+              "quote": "        changed_port = old_parsed.port != new_parsed.port"
+            },
+            {
+              "explanation": "当请求失败时，程序会调用钩子函数进行处理。如果钩子函数返回错误，程序会停止请求。",
+              "path": "src/requests/adapters.py",
+              "line": 164,
+              "quote": "        raise NotImplementedError"
+            },
+            {
+              "explanation": "当连接失败时，HTTPAdapter 会根据配置的重试次数进行重试。如果多次尝试后仍无法成功，程序会抛出异常并停止。",
+              "path": "src/requests/adapters.py",
+              "line": 179,
+              "quote": "        connections and connection timeouts, never to requests where data has"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 5242
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 12346
+            }
+          ]
+        }
+      ],
+      "run": "device-requests-recheck",
+      "project": "requests",
+      "originalQuotesVerified": 8
+    },
+    {
+      "archive": "9138600c2bf9e2eee9906d0e391988f6ab1615322c3a0530324bfceca5c3b693",
+      "coverage": {
+        "members": 13,
+        "included": 7,
+        "excluded": {
+          "private_or_generated": 6
+        },
+        "parsed": 4,
+        "fallback": 0,
+        "text": 3,
+        "edges": 3,
+        "unresolved": 8,
+        "missing": [
+          {
+            "path": "index.js",
+            "line": 1,
+            "name": "yocto-queue"
+          },
+          {
+            "path": "index.test-d.ts",
+            "line": 1,
+            "name": "tsd"
+          },
+          {
+            "path": "test.js",
+            "line": 6,
+            "name": "random-int"
+          },
+          {
+            "path": "test.js",
+            "line": 5,
+            "name": "time-span"
+          },
+          {
+            "path": "test.js",
+            "line": 4,
+            "name": "in-range"
+          },
+          {
+            "path": "test.js",
+            "line": 3,
+            "name": "delay"
+          },
+          {
+            "path": "test.js",
+            "line": 2,
+            "name": "ava"
+          },
+          {
+            "path": "test.js",
+            "line": 1,
+            "name": "node:async_hooks"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 7,
+        "removed": 0
+      },
+      "overview": [
+        "readme.md",
+        "package.json",
+        "index.js",
+        "index.d.ts"
+      ],
+      "questions": [
+        {
+          "q": "我同时交给它十件事，只允许同时做两件。为什么第三件不会马上开始？做完一件后怎么办？",
+          "elapsedMs": 23991,
+          "sources": [
+            [
+              "index.js",
+              23,
+              45
+            ],
+            [
+              "test.js",
+              222,
+              236
+            ],
+            [
+              "index.d.ts",
+              1,
+              23
+            ],
+            [
+              "readme.md",
+              13,
+              35
+            ],
+            [
+              "package.json",
+              33,
+              55
+            ],
+            [
+              "index.test-d.ts",
+              1,
+              21
+            ],
+            [
+              "license",
+              1,
+              10
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当同时提交十件事，但只能同时处理两件时，第三件事不会立即开始，因为队列是按顺序处理的。只有在前一个任务完成或被取消后，下一个任务才会开始。",
+              "path": "index.js",
+              "line": 23,
+              "quote": "\tconst run = async (function_, resolve, arguments_) => {"
+            },
+            {
+              "explanation": "做完一件后，队列会检查是否有其他待处理的任务。如果有，会立即开始处理下一个任务，直到达到并发限制。",
+              "path": "test.js",
+              "line": 225,
+              "quote": "\tconst limitedFunction = limitFunction(async () => {"
+            },
+            {
+              "explanation": "队列会确保在达到并发限制之前不会开始新的任务。当一个任务完成，队列会检查是否有待处理的任务，并立即开始处理下一个。",
+              "path": "index.d.ts",
+              "line": 15,
+              "quote": "\tconcurrency: number;"
+            },
+            {
+              "explanation": "队列会持续监控当前运行的任务数量和待处理的任务数量，确保不会超过并发限制。",
+              "path": "readme.md",
+              "line": 23,
+              "quote": "\tlimit(() => doSomething())"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 9102
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 14840
+            }
+          ]
+        },
+        {
+          "q": "那正在做的有几件，它在哪儿记？",
+          "elapsedMs": 16688,
+          "sources": [
+            [
+              "index.js",
+              23,
+              45
+            ],
+            [
+              "test.js",
+              54,
+              76
+            ],
+            [
+              "index.d.ts",
+              1,
+              23
+            ],
+            [
+              "readme.md",
+              68,
+              90
+            ],
+            [
+              "package.json",
+              33,
+              55
+            ],
+            [
+              "index.test-d.ts",
+              1,
+              21
+            ],
+            [
+              "license",
+              1,
+              10
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "当同时提交十件事，但只能同时处理两件时，第三件事不会立即开始，因为队列是按顺序处理的。只有在前一个任务完成或被取消后，下一个任务才会开始。",
+              "path": "index.d.ts",
+              "line": 10,
+              "quote": "\treadonly pendingCount: number;"
+            },
+            {
+              "explanation": "队列会确保在达到并发限制之前不会开始新的任务。当一个任务完成，队列会检查是否有待处理的任务，并立即开始处理下一个任务。",
+              "path": "index.d.ts",
+              "line": 12,
+              "quote": "\t/**"
+            },
+            {
+              "explanation": "队列会持续监控当前运行的任务数量和待处理的任务数量，确保不会超过并发限制。",
+              "path": "index.d.ts",
+              "line": 15,
+              "quote": "\tconcurrency: number;"
+            },
+            {
+              "explanation": "limit.concurrency 是用于设置或获取并发限制的属性，它决定了同时可以处理的任务数量。",
+              "path": "readme.md",
+              "line": 78,
+              "quote": "Get or set the concurrency limit."
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 4540
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 12101
+            }
+          ]
+        }
+      ],
+      "run": "device-final",
+      "project": "p-limit",
+      "originalQuotesVerified": 8
+    },
+    {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "questions": [
+        {
+          "q": "Why can an early preview be left out even if the numbers look inside the range?",
+          "elapsedMs": 26120,
+          "sources": [
+            [
+              "bin/semver.js",
+              14,
+              36
+            ],
+            [
+              "test/internal/re.js",
+              1,
+              23
+            ],
+            [
+              "test/internal/parse-options.js",
+              33,
+              46
+            ],
+            [
+              "test/functions/inc.js",
+              10,
+              32
+            ],
+            [
+              "index.js",
+              43,
+              65
+            ],
+            [
+              "package.json",
+              1,
+              23
+            ],
+            [
+              "internal/parse-options.js",
+              1,
+              18
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "The `inc` function in `test/functions/inc.js` is used to increment a version number. It checks if the version number is within a certain range and whether to include prereleases. If the version is not within the range, it may skip the prerelease part.",
+              "path": "test/functions/inc.js",
+              "line": 10,
+              "quote": "    const found = inc(pre, what, options, id, base)"
+            },
+            {
+              "explanation": "The `parseOptions` function in `internal/parse-options.js` is responsible for parsing options for versioning. It handles options like `loose`, `includePrerelease`, and `rtl`, which determine how version numbers are parsed and compared.",
+              "path": "internal/parse-options.js",
+              "line": 6,
+              "quote": "const parseOptions = options => {"
+            },
+            {
+              "explanation": "The `parseOptions` function in `test/internal/parse-options.js` tests how options are parsed. It ensures that options like `includePrerelease` are correctly handled, which affects whether prereleases are included in version comparisons.",
+              "path": "test/internal/parse-options.js",
+              "line": 33,
+              "quote": "  t.strictSame(parseOptions({ rtl: true }), { rtl: true })"
+            },
+            {
+              "explanation": "The `semver` module in `bin/semver.js` is the core of the versioning logic. It uses the `parseOptions` function to determine how to handle version numbers, including whether to include prereleases in comparisons.",
+              "path": "bin/semver.js",
+              "line": 20,
+              "quote": "let includePrerelease = false"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 13218
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 12846
+            }
+          ]
+        },
+        {
+          "q": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "elapsedMs": 16854,
+          "sources": [
+            [
+              "internal/parse-options.js",
+              1,
+              18
+            ],
+            [
+              "functions/inc.js",
+              1,
+              22
+            ],
+            [
+              "functions/compare.js",
+              1,
+              8
+            ],
+            [
+              "test/functions/inc.js",
+              10,
+              32
+            ],
+            [
+              "classes/comparator.js",
+              36,
+              58
+            ],
+            [
+              "test/internal/parse-options.js",
+              2,
+              24
+            ],
+            [
+              "benchmarks/bench-parse-options.js",
+              2,
+              24
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "版本号的排序取决于解析选项中的 `loose` 和 `includePrerelease` 设置。`loose` 选项允许更宽松的版本号格式，而 `includePrerelease` 决定是否包含预发布版本。",
+              "path": "internal/parse-options.js",
+              "line": 4,
+              "quote": "const looseOption = Object.freeze({ loose: true })"
+            },
+            {
+              "explanation": "在 `inc.js` 中，`inc` 函数使用 `SemVer` 类来解析和比较版本号。它会根据 `options` 中的设置来决定如何处理版本号的范围和预发布版本。",
+              "path": "functions/inc.js",
+              "line": 5,
+              "quote": "const inc = (version, release, options, identifier, identifierBase) => {"
+            },
+            {
+              "explanation": "`parseOptions` 函数负责解析选项，包括 `loose`、`includePrerelease` 和 `rtl`，这些选项会影响版本号的解析和比较方式。",
+              "path": "test/internal/parse-options.js",
+              "line": 16,
+              "quote": "t.test('truthy non-objects always loose mode, for backwards comp', t => {"
+            },
+            {
+              "explanation": "`compare` 函数使用 `SemVer` 类来比较版本号，它会根据 `loose` 选项来决定如何解析和比较版本号。",
+              "path": "functions/compare.js",
+              "line": 4,
+              "quote": "const compare = (a, b, loose) =>"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 5885
+            },
+            {
+              "model": "Qwen3-4B-Q4_K_M",
+              "ms": 10927
+            }
+          ]
+        }
+      ],
+      "run": "device-semver",
+      "project": "node-semver",
+      "originalQuotesVerified": 8
+    },
+    {
+      "archive": "5b0d06894e6b9bdbcd129d729bd2ec1d47335cc7bcceaa513c6aaa78084329e7",
+      "coverage": {
+        "members": 42,
+        "included": 28,
+        "excluded": {
+          "private_or_generated": 6,
+          "non_source": 4,
+          "special": 4
+        },
+        "parsed": 19,
+        "fallback": 0,
+        "text": 9,
+        "edges": 29,
+        "unresolved": 91,
+        "missing": [
+          {
+            "path": "setup.py",
+            "line": 1,
+            "name": "setuptools"
+          },
+          {
+            "path": "src/dotenv/__init__.py",
+            "line": 1,
+            "name": "typing"
+          },
+          {
+            "path": "src/dotenv/__init__.py",
+            "line": 1,
+            "name": "typing"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 1,
+            "name": "json"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 2,
+            "name": "os"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 3,
+            "name": "shlex"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 4,
+            "name": "sys"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 5,
+            "name": "contextlib"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 6,
+            "name": "typing"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 6,
+            "name": "typing"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 6,
+            "name": "typing"
+          },
+          {
+            "path": "src/dotenv/cli.py",
+            "line": 6,
+            "name": "typing"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 28,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "src/dotenv/main.py",
+        "tests/__init__.py",
+        "CHANGELOG.md"
+      ],
+      "questions": [
+        {
+          "q": "我电脑上已经设置了一个值，打开项目时会被配置文件里的值覆盖吗？",
+          "elapsedMs": 106713,
+          "sources": [
+            [
+              "src/dotenv/main.py",
+              232,
+              263
+            ],
+            [
+              "tests/test_main.py",
+              170,
+              201
+            ],
+            [
+              "src/dotenv/cli.py",
+              1,
+              32
+            ],
+            [
+              "src/dotenv/__init__.py",
+              39,
+              50
+            ],
+            [
+              "CHANGELOG.md",
+              86,
+              117
+            ],
+            [
+              "tests/test_is_interactive.py",
+              2,
+              33
+            ],
+            [
+              "src/dotenv/parser.py",
+              74,
+              105
+            ],
+            [
+              "src/dotenv/main.py",
+              200,
+              231
+            ],
+            [
+              "tests/test_main.py",
+              64,
+              95
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这表明`set_key`和`unset_key`函数支持指定编码参数，这可能影响文件读写时的字符处理。",
+              "path": "CHANGELOG.md",
+              "quote": "- Add `encoding` (`Optional[str]`) parameter to `get_key`, `set_key` and `unset_key`.",
+              "line": 90
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 23030
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 83478
+            }
+          ]
+        },
+        {
+          "q": "那如果我想优先用文件里的值，应该改什么？",
+          "elapsedMs": 86876,
+          "sources": [
+            [
+              "src/dotenv/main.py",
+              232,
+              263
+            ],
+            [
+              "tests/test_main.py",
+              271,
+              302
+            ],
+            [
+              "src/dotenv/cli.py",
+              130,
+              161
+            ],
+            [
+              "tests/test_ipython.py",
+              27,
+              55
+            ],
+            [
+              "README.md",
+              202,
+              233
+            ],
+            [
+              "tests/test_is_interactive.py",
+              2,
+              33
+            ],
+            [
+              "src/dotenv/parser.py",
+              1,
+              32
+            ],
+            [
+              "src/dotenv/main.py",
+              359,
+              390
+            ],
+            [
+              "tests/test_main.py",
+              261,
+              292
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这行代码展示了如何通过设置`override=True`参数来优先使用`.env`文件中的值，覆盖环境变量。",
+              "path": "tests/test_main.py",
+              "quote": "    result = dotenv.load_dotenv(dotenv_path, override=True)",
+              "line": 274
+            },
+            {
+              "explanation": "此行显示了`dotenv_values`函数的参数，其中`encoding`参数用于指定文件读取时的编码方式，这可能影响字符处理。",
+              "path": "src/dotenv/main.py",
+              "quote": "    encoding: Optional[str] = \"utf-8\",",
+              "line": 372
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 25280
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 61369
+            }
+          ]
+        }
+      ],
+      "run": "witness-holdout",
+      "project": "dotenv",
+      "originalQuotesVerified": 3
+    },
+    {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "questions": [
+        {
+          "q": "Why can an early preview be left out even if the numbers look inside the range?",
+          "elapsedMs": 126523,
+          "sources": [
+            [
+              "test/ranges/subset.js",
+              116,
+              145
+            ],
+            [
+              "test/ranges/valid.js",
+              1,
+              15
+            ],
+            [
+              "test/fixtures/range-exclude.js",
+              65,
+              96
+            ],
+            [
+              "ranges/min-satisfying.js",
+              7,
+              27
+            ],
+            [
+              "ranges/subset.js",
+              1,
+              32
+            ],
+            [
+              "classes/range.js",
+              233,
+              264
+            ],
+            [
+              "ranges/valid.js",
+              1,
+              14
+            ],
+            [
+              "test/ranges/subset.js",
+              1,
+              32
+            ]
+          ],
+          "steps": [],
+          "gap": "The question is answered with the provided evidence.",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 26472
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 99910
+            }
+          ]
+        },
+        {
+          "q": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "elapsedMs": 77733,
+          "sources": [
+            [
+              "test/ranges/max-satisfying.js",
+              13,
+              28
+            ],
+            [
+              "test/functions/compare.js",
+              7,
+              38
+            ],
+            [
+              "ranges/max-satisfying.js",
+              1,
+              28
+            ],
+            [
+              "test/integration/whitespace.js",
+              7,
+              38
+            ],
+            [
+              "classes/semver.js",
+              1,
+              32
+            ],
+            [
+              "functions/compare.js",
+              1,
+              8
+            ],
+            [
+              "test/fixtures/comparisons.js",
+              1,
+              32
+            ],
+            [
+              "test/ranges/max-satisfying.js",
+              1,
+              28
+            ],
+            [
+              "test/functions/compare.js",
+              1,
+              32
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这个函数定义了maxSatisfying，它接受一个版本号列表、一个范围和选项。",
+              "path": "ranges/max-satisfying.js",
+              "quote": "const maxSatisfying = (versions, range, options) => {",
+              "line": 6
+            },
+            {
+              "explanation": "尝试将传入的范围转换为Range对象，如果失败则返回null。",
+              "path": "ranges/max-satisfying.js",
+              "quote": "    rangeObj = new Range(range, options)",
+              "line": 11
+            },
+            {
+              "explanation": "检查每个版本号是否满足给定的范围条件。",
+              "path": "ranges/max-satisfying.js",
+              "quote": "    if (rangeObj.test(v)) {",
+              "line": 16
+            },
+            {
+              "explanation": "如果当前最大版本号不存在或当前版本号比最大版本号大，则更新最大版本号。",
+              "path": "ranges/max-satisfying.js",
+              "quote": "      if (!max || maxSV.compare(v) === -1) {",
+              "line": 18
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 29889
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 47630
+            }
+          ]
+        }
+      ],
+      "run": "witness-semver",
+      "project": "node-semver",
+      "originalQuotesVerified": 4
+    },
+    {
+      "archive": "25702360dab0bfaad65870d8ac936de8c3eb8c8d0a5ec2631a7bbe4125ce1a78",
+      "coverage": {
+        "members": 131,
+        "included": 71,
+        "excluded": {
+          "private_or_generated": 28,
+          "sensitive_or_binary": 4,
+          "non_source": 26,
+          "special": 2
+        },
+        "parsed": 34,
+        "fallback": 0,
+        "text": 37,
+        "edges": 196,
+        "unresolved": 173,
+        "missing": [
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 2,
+            "name": "pygments.style"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          },
+          {
+            "path": "docs/_themes/flask_theme_support.py",
+            "line": 3,
+            "name": "pygments.token"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 71,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "pyproject.toml",
+        "src/requests/compat.py",
+        "tests/__init__.py",
+        "AUTHORS.rst"
+      ],
+      "questions": [
+        {
+          "q": "如果网站一直说地址搬了，让我去另一个地址，程序靠什么停下来？",
+          "elapsedMs": 78330,
+          "sources": [
+            [
+              "src/requests/models.py",
+              771,
+              779
+            ],
+            [
+              "src/requests/exceptions.py",
+              92,
+              100
+            ],
+            [
+              "tests/test_lowlevel.py",
+              333,
+              341
+            ],
+            [
+              "docs/user/quickstart.rst",
+              478,
+              486
+            ],
+            [
+              "src/requests/sessions.py",
+              733,
+              741
+            ],
+            [
+              "src/requests/models.py",
+              725,
+              733
+            ],
+            [
+              "src/requests/models.py",
+              680,
+              688
+            ],
+            [
+              "tests/test_lowlevel.py",
+              397,
+              405
+            ],
+            [
+              "docs/user/quickstart.rst",
+              206,
+              214
+            ],
+            [
+              "src/requests/models.py",
+              1023,
+              1031
+            ],
+            [
+              "src/requests/sessions.py",
+              337,
+              345
+            ],
+            [
+              "src/requests/sessions.py",
+              347,
+              355
+            ],
+            [
+              "tests/test_lowlevel.py",
+              33,
+              41
+            ],
+            [
+              "src/requests/hooks.py",
+              1,
+              32
+            ],
+            [
+              "src/requests/_internal_utils.py",
+              1,
+              32
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这行代码检查响应头中是否包含'location'字段，并且状态码属于重定向状态码，这是判断响应是否为有效重定向的基础。",
+              "path": "src/requests/models.py",
+              "quote": "        return \"location\" in self.headers and self.status_code in REDIRECT_STATI",
+              "line": 774
+            },
+            {
+              "explanation": "这行代码将历史重定向记录存储在响应对象的history属性中，用于跟踪重定向路径。",
+              "path": "src/requests/sessions.py",
+              "quote": "            r.history = history",
+              "line": 734
+            },
+            {
+              "explanation": "此条件判断响应状态码是否为303（See Other），并根据方法类型决定是否改变请求方法，这是处理重定向的一部分逻辑。",
+              "path": "src/requests/sessions.py",
+              "quote": "        if response.status_code == codes.see_other and method != \"HEAD\":",
+              "line": 340
+            },
+            {
+              "explanation": "此条件判断响应状态码是否为301（Moved Permanently），并根据方法类型将POST请求改为GET，这是处理重定向的另一部分逻辑。",
+              "path": "src/requests/sessions.py",
+              "quote": "        if response.status_code == codes.moved and method == \"POST\":",
+              "line": 350
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 29977
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 48139
+            }
+          ]
+        },
+        {
+          "q": "那如果地址只改了一次呢？",
+          "elapsedMs": 78933,
+          "sources": [
+            [
+              "src/requests/models.py",
+              771,
+              779
+            ],
+            [
+              "tests/test_lowlevel.py",
+              332,
+              340
+            ],
+            [
+              "docs/user/quickstart.rst",
+              478,
+              486
+            ],
+            [
+              "tests/test_lowlevel.py",
+              363,
+              371
+            ],
+            [
+              "tests/test_lowlevel.py",
+              185,
+              193
+            ],
+            [
+              "tests/test_lowlevel.py",
+              231,
+              239
+            ],
+            [
+              "src/requests/sessions.py",
+              121,
+              129
+            ],
+            [
+              "src/requests/sessions.py",
+              178,
+              186
+            ],
+            [
+              "src/requests/sessions.py",
+              187,
+              195
+            ],
+            [
+              "src/requests/sessions.py",
+              710,
+              718
+            ],
+            [
+              "src/requests/models.py",
+              455,
+              463
+            ],
+            [
+              "src/requests/models.py",
+              673,
+              681
+            ],
+            [
+              "src/requests/models.py",
+              647,
+              655
+            ],
+            [
+              "src/requests/exceptions.py",
+              1,
+              32
+            ],
+            [
+              "src/requests/status_codes.py",
+              33,
+              64
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这行代码检查响应头中是否包含'location'字段，并且状态码属于重定向状态码，这是判断响应是否为有效重定向的基础。",
+              "path": "src/requests/models.py",
+              "quote": "        return \"location\" in self.headers and self.status_code in REDIRECT_STATI",
+              "line": 774
+            },
+            {
+              "explanation": "这行文档说明了Response对象的history属性用于跟踪重定向路径，存储了重定向的历史记录。",
+              "path": "docs/user/quickstart.rst",
+              "quote": "The :attr:`Response.history <requests.Response.history>` list contains the",
+              "line": 486
+            },
+            {
+              "explanation": "这行代码更新了响应对象的history属性，用于跟踪重定向路径，每次重定向时会将新的响应添加到历史记录中。",
+              "path": "src/requests/sessions.py",
+              "quote": "            resp.history = hist[1:]",
+              "line": 183
+            },
+            {
+              "explanation": "这行代码检查重定向历史记录的长度是否超过最大允许的重定向次数，如果超过则抛出TooManyRedirects异常。",
+              "path": "src/requests/sessions.py",
+              "quote": "            if len(resp.history) >= self.max_redirects:",
+              "line": 190
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 25325
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 53388
+            }
+          ]
+        }
+      ],
+      "run": "witness-requests",
+      "project": "requests",
+      "originalQuotesVerified": 8
+    },
+    {
+      "archive": "537412a06529532ef6ff079a6a39a4cd49c0f2836890c74672a226a492f99352",
+      "coverage": {
+        "members": 83,
+        "included": 27,
+        "excluded": {
+          "private_or_generated": 20,
+          "non_source": 36
+        },
+        "parsed": 12,
+        "fallback": 0,
+        "text": 15,
+        "edges": 35,
+        "unresolved": 59,
+        "missing": [
+          {
+            "path": "src/humanize/__init__.py",
+            "line": 3,
+            "name": "__future__"
+          },
+          {
+            "path": "src/humanize/__init__.py",
+            "line": 26,
+            "name": "._version"
+          },
+          {
+            "path": "src/humanize/filesize.py",
+            "line": 3,
+            "name": "__future__"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 3,
+            "name": "__future__"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 5,
+            "name": "gettext"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 6,
+            "name": "threading"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 10,
+            "name": "os"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 11,
+            "name": "pathlib"
+          },
+          {
+            "path": "src/humanize/i18n.py",
+            "line": 45,
+            "name": "importlib.resources"
+          },
+          {
+            "path": "src/humanize/lists.py",
+            "line": 3,
+            "name": "__future__"
+          },
+          {
+            "path": "src/humanize/lists.py",
+            "line": 7,
+            "name": "typing"
+          },
+          {
+            "path": "src/humanize/number.py",
+            "line": 3,
+            "name": "__future__"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 27,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "pyproject.toml",
+        "src/humanize/__init__.py",
+        "tests/__init__.py"
+      ],
+      "questions": [
+        {
+          "q": "我传入一千个字节，默认会把它显示成一千字节还是一个千字节？换成按 1024 计算会怎样？",
+          "elapsedMs": 122106,
+          "error": "The tutor could not tie its explanation to a unique original line. The local reading is saved.",
+          "sources": [
+            [
+              "docs/filesize.md",
+              1,
+              4
+            ],
+            [
+              "src/humanize/filesize.py",
+              98,
+              106
+            ],
+            [
+              "tests/test_filesize.py",
+              84,
+              92
+            ],
+            [
+              "README.md",
+              122,
+              130
+            ],
+            [
+              "tests/test_filesize.py",
+              92,
+              96
+            ],
+            [
+              "tests/test_time.py",
+              343,
+              351
+            ],
+            [
+              "tests/test_time.py",
+              413,
+              421
+            ],
+            [
+              "tests/test_time.py",
+              508,
+              516
+            ],
+            [
+              "tests/test_time.py",
+              564,
+              572
+            ],
+            [
+              "src/humanize/filesize.py",
+              37,
+              45
+            ],
+            [
+              "src/humanize/filesize.py",
+              82,
+              90
+            ],
+            [
+              "src/humanize/filesize.py",
+              90,
+              98
+            ],
+            [
+              "src/humanize/time.py",
+              133,
+              141
+            ],
+            [
+              "src/humanize/__init__.py",
+              3,
+              34
+            ],
+            [
+              "docs/css/code_select.css",
+              1,
+              11
+            ]
+          ]
+        },
+        {
+          "q": "那如果正好是一千零二十四个字节呢？",
+          "elapsedMs": 78790,
+          "sources": [
+            [
+              "src/humanize/filesize.py",
+              98,
+              106
+            ],
+            [
+              "docs/filesize.md",
+              1,
+              4
+            ],
+            [
+              "tests/test_filesize.py",
+              83,
+              91
+            ],
+            [
+              "README.md",
+              122,
+              130
+            ],
+            [
+              "tests/test_filesize.py",
+              92,
+              96
+            ],
+            [
+              "src/humanize/filesize.py",
+              37,
+              45
+            ],
+            [
+              "src/humanize/filesize.py",
+              82,
+              90
+            ],
+            [
+              "src/humanize/filesize.py",
+              90,
+              98
+            ],
+            [
+              "tests/test_time.py",
+              343,
+              351
+            ],
+            [
+              "tests/test_time.py",
+              413,
+              421
+            ],
+            [
+              "tests/test_time.py",
+              508,
+              516
+            ],
+            [
+              "tests/test_time.py",
+              564,
+              572
+            ],
+            [
+              "tests/test_filesize.py",
+              1,
+              9
+            ],
+            [
+              "src/humanize/__init__.py",
+              1,
+              32
+            ],
+            [
+              "docs/index.md",
+              1,
+              17
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "这行代码确定了计算单位的基础值。如果启用了 GNU 模式或二进制模式，则使用 1024 作为基础单位，否则使用 1000。",
+              "path": "src/humanize/filesize.py",
+              "quote": "    base = 1024 if (gnu or binary) else 1000",
+              "line": 85
+            },
+            {
+              "explanation": "这行代码计算了最终的显示值。它将字节数除以当前单位，乘以基础单位，然后格式化为字符串并加上相应的单位后缀。",
+              "path": "src/humanize/filesize.py",
+              "quote": "    ret: str = format % (base * (bytes_ / unit)) + s",
+              "line": 104
+            },
+            {
+              "explanation": "这个测试用例展示了当字节数为 1.123456789 * 10^6 时，输出为 \"1.1M\"，表明使用了 1024 作为基础单位进行计算。",
+              "path": "tests/test_filesize.py",
+              "quote": "        ([1.123456789 * 10**6, False, True], \"1.1M\"),",
+              "line": 83
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 20752
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 57906
+            }
+          ]
+        }
+      ],
+      "run": "release-holdout",
+      "project": "humanize",
+      "originalQuotesVerified": 3
+    },
+    {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "questions": [
+        {
+          "q": "Why can an early preview be left out even if the numbers look inside the range?",
+          "elapsedMs": 66885,
+          "sources": [
+            [
+              "functions/satisfies.js",
+              1,
+              9
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              98,
+              106
+            ],
+            [
+              "README.md",
+              488,
+              496
+            ],
+            [
+              "ranges/outside.js",
+              35,
+              43
+            ],
+            [
+              "bin/semver.js",
+              116,
+              124
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              159,
+              167
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              220,
+              228
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              281,
+              289
+            ],
+            [
+              "test/fixtures/range-exclude.js",
+              1,
+              9
+            ],
+            [
+              "README.md",
+              126,
+              134
+            ],
+            [
+              "bin/semver.js",
+              180,
+              188
+            ],
+            [
+              "README.md",
+              307,
+              315
+            ],
+            [
+              "README.md",
+              524,
+              532
+            ],
+            [
+              "test/ranges/subset.js",
+              116,
+              145
+            ],
+            [
+              "test/ranges/valid.js",
+              1,
+              15
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "This quote establishes that the version in the test case is explicitly excluded by the range, indicating that the range does not include it.",
+              "path": "test/fixtures/range-exclude.js",
+              "quote": "// version should not be included by range",
+              "line": 4
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 24291
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 42495
+            }
+          ]
+        },
+        {
+          "q": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "elapsedMs": 60564,
+          "sources": [
+            [
+              "test/ranges/max-satisfying.js",
+              14,
+              22
+            ],
+            [
+              "ranges/max-satisfying.js",
+              3,
+              11
+            ],
+            [
+              "README.md",
+              490,
+              498
+            ],
+            [
+              "README.md",
+              69,
+              77
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              61,
+              69
+            ],
+            [
+              "bin/semver.js",
+              116,
+              124
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              122,
+              130
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              183,
+              191
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              244,
+              252
+            ],
+            [
+              "README.md",
+              653,
+              661
+            ],
+            [
+              "README.md",
+              91,
+              99
+            ],
+            [
+              "bin/semver.js",
+              143,
+              151
+            ],
+            [
+              "test/ranges/max-satisfying.js",
+              1,
+              9
+            ],
+            [
+              "test/functions/compare.js",
+              7,
+              38
+            ],
+            [
+              "test/integration/whitespace.js",
+              7,
+              38
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "maxSatisfying函数接收一个版本列表、一个范围和选项。这表明函数的职责是找到满足范围的版本，并返回其中最新的一个。",
+              "path": "ranges/max-satisfying.js",
+              "quote": "const maxSatisfying = (versions, range, options) => {",
+              "line": 6
+            },
+            {
+              "explanation": "这个测试用例显示，当只有一个版本满足范围时，maxSatisfying函数直接返回该版本，这进一步说明函数内部已经处理了版本的比较和选择，不需要外部排序。",
+              "path": "test/integration/whitespace.js",
+              "quote": "  t.equal(maxSatisfying(['1.2.3'], r), '1.2.3')",
+              "line": 25
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 15571
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 44943
+            }
+          ]
+        }
+      ],
+      "run": "release-semver",
+      "project": "node-semver",
+      "originalQuotesVerified": 3
+    },
+    {
+      "archive": "a3011b03622c89dd15dd8880d23eeb66a7cfee0a5e3ada7d4a4a37e19e0365b9",
+      "coverage": {
+        "members": 14,
+        "included": 7,
+        "excluded": {
+          "private_or_generated": 7
+        },
+        "parsed": 4,
+        "fallback": 0,
+        "text": 3,
+        "edges": 2,
+        "unresolved": 2,
+        "missing": [
+          {
+            "path": "index.test-d.ts",
+            "line": 1,
+            "name": "tsd"
+          },
+          {
+            "path": "test.js",
+            "line": 1,
+            "name": "ava"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 7,
+        "removed": 0
+      },
+      "overview": [
+        "readme.md",
+        "package.json",
+        "index.js",
+        "index.d.ts"
+      ],
+      "questions": [
+        {
+          "q": "我把一段三行文字统一向右挪两格，中间那行是空的。默认情况下，空行也会多出两个空格吗？",
+          "elapsedMs": 42082,
+          "sources": [
+            [
+              "index.js",
+              1,
+              9
+            ],
+            [
+              "index.d.ts",
+              31,
+              39
+            ],
+            [
+              "test.js",
+              1,
+              9
+            ],
+            [
+              "readme.md",
+              22,
+              30
+            ],
+            [
+              "index.test-d.ts",
+              1,
+              8
+            ],
+            [
+              "test.js",
+              9,
+              17
+            ],
+            [
+              "test.js",
+              17,
+              25
+            ],
+            [
+              "test.js",
+              25,
+              33
+            ],
+            [
+              "index.js",
+              34,
+              39
+            ],
+            [
+              "index.d.ts",
+              22,
+              30
+            ],
+            [
+              "readme.md",
+              13,
+              21
+            ],
+            [
+              "index.js",
+              22,
+              30
+            ],
+            [
+              "readme.md",
+              64,
+              72
+            ],
+            [
+              "package.json",
+              1,
+              32
+            ],
+            [
+              "license",
+              1,
+              10
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "函数定义中，count 默认值为 1，表示每行缩进的空格数。",
+              "path": "index.js",
+              "line": 1,
+              "quote": "export default function indentString(string, count = 1, options = {}) {"
+            },
+            {
+              "explanation": "函数返回 string.replace(regex, indent.repeat(count))，其中 regex 控制匹配的行。",
+              "path": "index.js",
+              "line": 37,
+              "quote": "\treturn string.replace(regex, indent.repeat(count));"
+            },
+            {
+              "explanation": "regex 的定义为 includeEmptyLines ? /^/gm : /^(?!\\s*$)/gm，表示是否匹配空行。",
+              "path": "index.js",
+              "line": 35,
+              "quote": "\tconst regex = includeEmptyLines ? /^/gm : /^(?!\\s*$)/gm;"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 14842
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 27188
+            }
+          ]
+        },
+        {
+          "q": "那想让空行也一起缩进，该怎么改？",
+          "elapsedMs": 27683,
+          "sources": [
+            [
+              "index.js",
+              32,
+              39
+            ],
+            [
+              "index.d.ts",
+              11,
+              19
+            ],
+            [
+              "test.js",
+              48,
+              56
+            ],
+            [
+              "readme.md",
+              48,
+              56
+            ],
+            [
+              "index.test-d.ts",
+              4,
+              8
+            ],
+            [
+              "index.js",
+              1,
+              9
+            ],
+            [
+              "index.d.ts",
+              31,
+              39
+            ],
+            [
+              "test.js",
+              39,
+              47
+            ],
+            [
+              "readme.md",
+              22,
+              30
+            ],
+            [
+              "test.js",
+              3,
+              11
+            ],
+            [
+              "test.js",
+              17,
+              25
+            ],
+            [
+              "index.js",
+              22,
+              30
+            ],
+            [
+              "index.d.ts",
+              22,
+              30
+            ],
+            [
+              "license",
+              1,
+              10
+            ],
+            [
+              "package.json",
+              1,
+              32
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "代码中定义了 regex 变量，当 includeEmptyLines 为 true 时，使用 /^/gm 匹配所有行，包括空行。",
+              "path": "index.js",
+              "line": 35,
+              "quote": "\tconst regex = includeEmptyLines ? /^/gm : /^(?!\\s*$)/gm;"
+            },
+            {
+              "explanation": "默认情况下，includeEmptyLines 被设置为 false，这意味着空行不会被缩进。",
+              "path": "index.js",
+              "line": 4,
+              "quote": "\t\tincludeEmptyLines = false"
+            },
+            {
+              "explanation": "在类型定义中，includeEmptyLines 被标记为可选参数，默认值为 false。",
+              "path": "index.d.ts",
+              "line": 14,
+              "quote": "\treadonly includeEmptyLines?: boolean;"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 8962
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 18680
+            }
+          ]
+        }
+      ],
+      "run": "final-indent",
+      "project": "indent",
+      "originalQuotesVerified": 6
+    },
+    {
+      "archive": "a0ed1048985f015557f45e2963f40e0e2b1b5c12677a737fe3efe1b95f86221e",
+      "coverage": {
+        "members": 151,
+        "included": 127,
+        "excluded": {
+          "private_or_generated": 22,
+          "non_source": 1,
+          "sensitive_or_binary": 1
+        },
+        "parsed": 119,
+        "fallback": 0,
+        "text": 8,
+        "edges": 250,
+        "unresolved": 62,
+        "missing": [
+          {
+            "path": "benchmarks/bench-compare.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-diff.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse-options.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-parse.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-satisfies.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "benchmarks/bench-subset.js",
+            "line": 3,
+            "name": "benchmark"
+          },
+          {
+            "path": "bin/semver.js",
+            "line": 30,
+            "name": "../"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 8,
+            "name": "child_process"
+          },
+          {
+            "path": "test/bin/semver.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/comparator.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/index.js",
+            "line": 3,
+            "name": "tap"
+          },
+          {
+            "path": "test/classes/range.js",
+            "line": 3,
+            "name": "tap"
+          }
+        ],
+        "reused": 0,
+        "changed": 0,
+        "added": 127,
+        "removed": 0
+      },
+      "overview": [
+        "README.md",
+        "package.json",
+        "index.js",
+        "classes/semver.js",
+        "tap-snapshots/test/bin/semver.js.test.cjs"
+      ],
+      "questions": [
+        {
+          "q": "Why can an early preview be left out even if the numbers look inside the range?",
+          "elapsedMs": 32865,
+          "sources": [
+            [
+              "functions/satisfies.js",
+              1,
+              9
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              98,
+              106
+            ],
+            [
+              "README.md",
+              488,
+              496
+            ],
+            [
+              "ranges/outside.js",
+              35,
+              43
+            ],
+            [
+              "bin/semver.js",
+              116,
+              124
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              159,
+              167
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              220,
+              228
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              281,
+              289
+            ],
+            [
+              "test/fixtures/range-exclude.js",
+              1,
+              9
+            ],
+            [
+              "README.md",
+              126,
+              134
+            ],
+            [
+              "bin/semver.js",
+              180,
+              188
+            ],
+            [
+              "README.md",
+              307,
+              315
+            ],
+            [
+              "README.md",
+              524,
+              532
+            ],
+            [
+              "test/ranges/subset.js",
+              116,
+              145
+            ],
+            [
+              "test/ranges/valid.js",
+              1,
+              15
+            ]
+          ],
+          "steps": [
+            {
+              "explanation": "The test case shows that a version may not be included by a range even if its numeric values fall within the range. This is because ranges in semver can have additional constraints.",
+              "path": "test/fixtures/range-exclude.js",
+              "line": 4,
+              "quote": "// version should not be included by range"
+            },
+            {
+              "explanation": "The `satisfies(version, range)` function is used to determine if a version meets the range criteria. This function considers more than just numeric values.",
+              "path": "README.md",
+              "line": 527,
+              "quote": "If you want to know if a version satisfies or does not satisfy a"
+            },
+            {
+              "explanation": "The `*` range includes any non-prerelease version, but if `includePrerelease` is not specified, prerelease versions are excluded, even if their numeric values match.",
+              "path": "README.md",
+              "line": 310,
+              "quote": "* `*` := `>=0.0.0` (Any non-prerelease version satisfies, unless"
+            }
+          ],
+          "gap": "",
+          "usage": [
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 11764
+            },
+            {
+              "model": "Qwen3-8B-Q4_K_M",
+              "ms": 21053
+            }
+          ]
+        },
+        {
+          "q": "我有一串版本号，只想挑一个符合条件的最新版。它需要把整个列表排好序吗？",
+          "elapsedMs": 29419,
+          "error": "The on-device tutor did not produce usable Chinese.",
+          "sources": [
+            [
+              "test/ranges/max-satisfying.js",
+              14,
+              22
+            ],
+            [
+              "ranges/max-satisfying.js",
+              3,
+              11
+            ],
+            [
+              "README.md",
+              490,
+              498
+            ],
+            [
+              "README.md",
+              69,
+              77
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              61,
+              69
+            ],
+            [
+              "bin/semver.js",
+              116,
+              124
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              122,
+              130
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              183,
+              191
+            ],
+            [
+              "tap-snapshots/test/bin/semver.js.test.cjs",
+              244,
+              252
+            ],
+            [
+              "README.md",
+              653,
+              661
+            ],
+            [
+              "README.md",
+              91,
+              99
+            ],
+            [
+              "bin/semver.js",
+              143,
+              151
+            ],
+            [
+              "test/ranges/max-satisfying.js",
+              1,
+              9
+            ],
+            [
+              "test/functions/compare.js",
+              7,
+              38
+            ],
+            [
+              "test/integration/whitespace.js",
+              7,
+              38
+            ]
+          ]
+        }
+      ],
+      "run": "final-semver",
+      "project": "node-semver",
+      "originalQuotesVerified": 3
+    }
+  ]
+}

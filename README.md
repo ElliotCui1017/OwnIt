@@ -8,7 +8,11 @@
 
 OwnIt helps you manage **Understanding Debt**, the gap between what your AI-assisted work can do and what you can explain, predict or safely change. Bring a function, analysis or decision memo and say what you are responsible for. Learn the decision that matters, leave a check for work you delegate, and stop when your evidence covers your goal. When the work changes, reopen the original answer and see which decisions need a fresh check.
 
-## Start with one question
+## Learn an entire project ZIP
+
+Open **Open project ZIP** on the home page. OwnIt builds a local project reading from the original documentation, definitions, imports and tests. Ask in ordinary language, continue the discussion and save your own explanation when you wish. Upload later revisions inside the same project to revisit earlier lessons and their sources. ZIP import uses Python 3.9+ and Node 24 with SQLite FTS5. Windows users can install an optional on-device Chinese/English tutor. Agentaus remains available with exact previews. [Getting started, checks and limits](docs/ZIP-TUTOR.md)
+
+## Study a selected excerpt
 
 Open the workspace and write the decision in your own words. Choose **Use an excerpt** if you have the material, or **Find material in a folder** if you still need to locate the rule. Both carry your question forward. To see an example first, choose **See a worked example**. When you pause, the workspace reopens the decision you last visited. **My evidence** links each saved answer to the original attempt. [Workspace](http://127.0.0.1:4328/) · [Browser observations and tradeoffs](docs/WORKSPACE-QUALITY.md)
 
@@ -26,7 +30,7 @@ Open `docs/try/index.html` in a browser. If you are reading this on GitHub, use 
 
 ## Try your own work locally
 
-Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Node provides all runtime dependencies. [Download V1.14.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v1.14.0.zip)
+Install Node.js 24 or later with npm. Download and extract the source ZIP, or clone this repository. Open a terminal in the folder containing `package.json`. Install Python 3.9+ for ZIP import. [Download V2.0.0](https://github.com/ElliotCui1017/OwnIt/archive/refs/tags/v2.0.0.zip)
 
 ```sh
 npm start

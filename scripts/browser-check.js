@@ -182,7 +182,7 @@ try {
   await page
     .getByRole("button", { name: "Delete session", exact: true })
     .click();
-  await page.getByRole("heading", { name: "What do you need to decide?" }).waitFor();
+  await page.getByRole("heading", { name: "Learn your project" }).waitFor();
   await page.locator("#startExcerpt").click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({

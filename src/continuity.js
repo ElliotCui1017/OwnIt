@@ -105,6 +105,8 @@ export function interpret(report, previous, current) {
     const exact = sameContext && r.relation === "same" && oldLines[r.oldLine-1] === newLines[r.newLine-1] &&
       lineText(old.sourceQuote) === oldLines[r.oldLine-1] && lineText(node.sourceQuote) === lineText(old.sourceQuote) && h?.basisSource === "Artifact" &&
       lineText(h.basisQuote) === oldLines[r.oldLine-1] && (!h.task.context || (h.task.mode==="source" && h.review?.grounded));
+    const depthSupported = targetOf(node)==="explain" || (old && targetOf(old)==="adapt" &&
+      previous.source===current.source && goalEvidence(old,previous.goal).transfer && h?.task.kind==="Transfer");
     let action = "study";
     if (stale) action = "review";
     else if (r.relation === "different") action = "separate";
@@ -115,7 +117,7 @@ export function interpret(report, previous, current) {
       if (r.relation==="related") action="partial";
     }
     else if (valid && r.covers && ["same","related"].includes(r.relation))
-      action = report.kind === "version" && explained && sameDependencies(r.index) && exact && previous.goal === current.goal && targetOf(node) === "explain" ? "carry" : "verify";
+      action = report.kind === "version" && explained && sameDependencies(r.index) && exact && previous.goal === current.goal && depthSupported ? "carry" : "verify";
     const unchangedScope = sameContext && !stale && report.kind==="version" && r.relation==="same" &&
       explained && sameDependencies(r.index) && oldLines[r.oldLine-1]===newLines[r.newLine-1] &&
       lineText(node.sourceQuote)===newLines[r.newLine-1] && previous.goal===current.goal && targetOf(node)==="explain";

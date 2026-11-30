@@ -47,15 +47,15 @@ export async function complete(instructions, data, schema, observe = () => {}, l
         tools: [],
         tool_choice: "none",
         temperature: 0.2,
-        reasoning_effort: bilingual ? "low" :
+        reasoning_effort: schema.properties?.steps || schema.properties?.paths ? "none" : bilingual ? "low" :
           schema.properties?.status || schema.properties?.concepts ||
           schema.properties?.plans || schema.properties?.foundation || schema.properties?.question ||
           (schema.properties?.transferQuestion &&
             data.task?.kind === "Transfer")
             ? "none"
             : "low",
-        max_completion_tokens: 4000,
-        response_format: !bilingual && (schema.properties?.status || schema.properties?.concepts?.minItems || schema.properties?.signal || schema.properties?.quality || schema.properties?.foundation || schema.properties?.question)
+        max_completion_tokens: schema.properties?.steps ? 1600 : 4000,
+        response_format: !bilingual && (schema.properties?.steps || schema.properties?.status || schema.properties?.concepts?.minItems || schema.properties?.signal || schema.properties?.quality || schema.properties?.foundation || schema.properties?.question)
           ? { type: "json_schema", json_schema: { name: "assessment", strict: true, schema } }
           : { type: "json_object" },
         messages: [

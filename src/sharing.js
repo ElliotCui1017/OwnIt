@@ -3,6 +3,8 @@ import { AppError } from "./agentaus.js";
 
 function purpose(schema) {
   const p=schema.properties;
+  if(p.paths)return "Locate relevant project sources";
+  if(p.steps)return "Explain the project using the selected sources";
   if(p.phrases)return "Suggest search terms from the learning goal alone";
   if(p.status)return "Check whether the chosen sources resolve the goal or leave a material gap";
   if(p.concepts)return "Map decisions and their source basis";

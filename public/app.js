@@ -6,6 +6,7 @@ import {
   reference,
 } from "./study-panels.js";
 import { scanView } from "./scan-view.js";
+import { libraryRoom,libraryShelf } from "./library.js";
 import { projectLink, projectView } from "./project-view.js";
 import { comparisonHelp, currentHelp, promptFor } from "./checks.js";
 import { focusPanel, learningSummary, tutorPanel } from "./learning-view.js";
@@ -1040,10 +1041,12 @@ const activeNav = projectRoute ? document.querySelector("a.nav") : $("#homeNav")
 $("#homeNav").classList.toggle("active", !projectRoute);
 activeNav.classList.add("active");
 activeNav.setAttribute("aria-current", "page");
-if(initialLocation.has("scan") || initialLocation.has("rescan")) {
+if(initialLocation.has("library")) {
+  libraryRoom({main,api,id:initialLocation.get("library"),revision:initialLocation.get("version")}).catch(e=>errorbox(e.message));
+} else if(initialLocation.has("scan") || initialLocation.has("rescan")) {
   scanView({main,api,html,submit,params:initialLocation}).catch(e=>errorbox(e.message));
 } else if (initialLocation.has("project") || initialLocation.has("projects")) {
-  projectView({main,api,html,submit,params:initialLocation}).catch(e=>errorbox(e.message));
+  projectView({main,api,html,submit,params:initialLocation}).then(()=>{if(initialLocation.has("projects"))return libraryShelf(main,api);}).catch(e=>errorbox(e.message));
 } else if(initialLocation.get("return")==="1"){
   document.title=ui("Return to your work · OwnIt");
   api("/api/return").then(data=>{showReturn(data,true);}).catch(e=>errorbox(e.message));
@@ -1069,6 +1072,7 @@ if(initialLocation.has("scan") || initialLocation.has("rescan")) {
     connected=data.configured;
     if(data.current.length) showReturn(data);
     else startWorkspace(data.projects);
+    return libraryShelf(main,api);
   }).catch(e=>errorbox(e.message));
 } else if(initialLocation.has("session")){
   const requested=initialLocation.get("session");
